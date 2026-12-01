@@ -113,3 +113,14 @@ These demos started as assignments for the game AI course of my degree in game d
 - **Sound effects** (06) from [SoundBible.com](https://soundbible.com): "40 Smith Wesson 8x Gunshot" by Mike Koenig and "Battle Axe Swing".
 
 Everything else: Miguel Rodríguez Gallego, [MIT License](LICENSE).
+
+
+## Publishing to itch.io
+
+`.github/workflows/publish-itch.yml` uploads the game to itch.io with [butler](https://itch.io/docs/butler/) on every push to main (the GitHub Pages web build) and for releases, if you make any (or by hand from **Actions > Publish to itch.io**). Every file of the release goes to its channel (web build -> `html5`, Windows -> `windows`, Linux -> `linux`, APK -> `android`).
+
+One-time setup in **Settings > Secrets and variables > Actions**:
+
+- Secret `BUTLER_API_KEY`: an API key from https://itch.io/user/settings/api-keys
+- Variable `ITCH_GAME`: the itch.io page as `user/game`, e.g. `miguel-rg14/ai-cookbook`
+
