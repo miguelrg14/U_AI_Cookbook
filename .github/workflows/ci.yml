@@ -1,5 +1,9 @@
 # Runs the EditMode tests on every push and pull request, and on pushes to main
 # also builds the WebGL player and publishes it to GitHub Pages.
+# On a v* tag it also builds the Windows player and attaches both builds
+# (AICookbook-<tag>-Windows.zip and AICookbook-<tag>-WebGL.zip) to the GitHub release,
+# creating the release if it does not exist yet. A manual run builds Windows too,
+# downloadable from the run's artifacts.
 #
 # Required repository secrets (Settings > Secrets and variables > Actions):
 #   UNITY_LICENSE   contents of the Unity_lic.ulf file of a Personal license
@@ -12,6 +16,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -107,6 +112,95 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/WebGL/AICookbook
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: WebGL
+          path: build/WebGL/AICookbook
+          retention-days: 7
+
+  build-windows:
+    name: Windows build
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      # The Unity Docker image needs more disk than the runner has free.
+      - uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.PROJECT_PATH }}/Library
+          key: Library-StandaloneWindows64-${{ hashFiles('Proyecto/Assets/**', 'Proyecto/Packages/**', 'Proyecto/ProjectSettings/**') }}
+          restore-keys: Library-StandaloneWindows64-
+
+      # Standalone uses the Mono scripting backend, so the Linux runner can build the Windows player.
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: ${{ env.PROJECT_PATH }}
+          targetPlatform: StandaloneWindows64
+          buildName: AICookbook
+
+      # Unity debug folders (*_DoNotShip, *_ButDontShipItWithYourGame) are not for players.
+      - name: Remove debug folders
+        run: sudo find build/StandaloneWindows64 -maxdepth 1 -type d \( -name '*_DoNotShip' -o -name '*_ButDontShipItWithYourGame' \) -exec rm -rf {} +
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: build/StandaloneWindows64
+          retention-days: 7
+
+  release:
+    name: Attach builds to the GitHub release
+    needs: [build, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows
+          path: AICookbook-Windows/AICookbook
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: WebGL
+          path: AICookbook-WebGL/AICookbook
+
+      # Each zip holds a single AICookbook folder, so unzipping it does not scatter files.
+      - name: Zip the builds
+        run: |
+          set -euo pipefail
+          (cd AICookbook-Windows && zip -qr "../AICookbook-$TAG-Windows.zip" AICookbook)
+          (cd AICookbook-WebGL && zip -qr "../AICookbook-$TAG-WebGL.zip" AICookbook)
+          ls -lh ./*.zip
+
+      - name: Create or update the release
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
+          fi
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber \
+            "AICookbook-$TAG-Windows.zip" "AICookbook-$TAG-WebGL.zip"
 
   deploy:
     name: Deploy to GitHub Pages
