@@ -26,6 +26,10 @@ concurrency:
 
 env:
   PROJECT_PATH: Proyecto
+  # GameCI picks Docker images with the "-3" suffix, but newer editors (6000.7+) only have
+  # "-4" images, so every Unity step names its image explicitly. Keep this in step with
+  # Proyecto/ProjectSettings/ProjectVersion.txt when the editor is updated.
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.7.0f1
 
 jobs:
   test:
@@ -55,6 +59,7 @@ jobs:
         with:
           projectPath: ${{ env.PROJECT_PATH }}
           testMode: editmode
+          customImage: ${{ env.UNITY_IMAGE }}-base-4
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: EditMode test results
 
@@ -107,6 +112,7 @@ jobs:
         with:
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: WebGL
+          customImage: ${{ env.UNITY_IMAGE }}-webgl-4
           buildName: AICookbook
 
       - uses: actions/upload-pages-artifact@v3
@@ -152,6 +158,7 @@ jobs:
         with:
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: StandaloneWindows64
+          customImage: ${{ env.UNITY_IMAGE }}-windows-mono-4
           buildName: AICookbook
 
       # Unity debug folders (*_DoNotShip, *_ButDontShipItWithYourGame) are not for players.
