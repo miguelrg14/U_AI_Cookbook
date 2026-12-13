@@ -95,6 +95,16 @@ namespace AICookbook.Menu
                 "The values spread backwards from the goal episode after episode until the cyan path is the shortest one. " +
                 "In 'Cliff walking', compare both algorithms: Q-Learning learns the risky path along the edge and " +
                 "SARSA a safer one, because it accounts for its own exploration."),
+
+            new DemoInfo("08", "Flocking", "Steering Behaviours",
+                "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
+                "SB_Flocking",
+                new[] { "Right panel: mode, weight of each rule, speed and number of boids",
+                        "Left click: select a boid  ·  Right click: obstacle on/off",
+                        "G: AI debug view (neighbours and every force acting on the selected boid)" },
+                "Nobody leads the flock: each boid adds up three forces, separation (keep its distance), alignment " +
+                "(fly like its neighbours) and cohesion (stay with them). Set one weight to zero to see what it contributes. " +
+                "In Predator mode the hunter aims where its prey will be, not where it is, and the flock splits and joins again."),
         };
 
         /// <summary>

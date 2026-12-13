@@ -1,10 +1,10 @@
 # AI Cookbook
 
 [![CI](https://github.com/miguelrg14/U_AI_Cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/miguelrg14/U_AI_Cookbook/actions/workflows/ci.yml)
-[![Unity 6000.6.8f1](https://img.shields.io/badge/Unity-6000.6.8f1-black?logo=unity)](https://unity.com/releases/editor/archive)
+[![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Seven classic game AI techniques implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, genetic algorithms and reinforcement learning.
+Eight classic game AI techniques implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, genetic algorithms, reinforcement learning and steering behaviours.
 
 ### ▶ [Play it in the browser](https://miguelrg14.github.io/U_AI_Cookbook/)
 
@@ -21,6 +21,7 @@ Seven classic game AI techniques implemented in Unity (C#), all in one project a
 | 05 | Minimax · Negamax α-β · Aspiration | Connect Four | Pit the algorithms against each other and press **G** to compare positions searched and time |
 | 06 | Genetic Algorithms | Launch to target | Shots evolve through selection, crossover and mutation until they hit |
 | 07 | Q-Learning · SARSA | Maze and cliff walking | Draw walls, move the goal and watch the values spread from it |
+| 08 | Steering Behaviours | Flocking | Change the weight of each boid rule live, unleash a predator or lead the flock with the mouse |
 
 Every demo has a help panel (**H**) explaining what is happening and its controls, an AI debug view (**G**) showing each agent's current decision, detection ranges and target, and **Esc** to return to the menu.
 
@@ -40,6 +41,7 @@ The longer demos are sped up: Connect Four ×4, genetic algorithms ×3 and reinf
 
 - **Adversarial search (05).** Minimax, Negamax with alpha-beta pruning and aspiration windows share one board model and one symmetric evaluation function. Tests check that all three pick a move with the same value on random positions, and that alpha-beta searches far fewer positions to get it.
 - **Reinforcement learning (07).** Tabular Q-Learning and SARSA on an editable grid, with a value heatmap, the greedy policy, a learning curve and live α/γ/ε controls. The cliff-walking map reproduces the textbook result (Sutton & Barto, example 6.6): Q-Learning learns the shortest path along the edge, while SARSA learns a safer route and earns more reward while it keeps exploring.
+- **Steering behaviours (08).** Reynolds' boids from scratch: seek, flee, arrive, pursuit, wander, obstacle avoidance and the three flocking rules, combined as weighted forces. A spatial grid keeps the neighbour search linear, so a few hundred boids run in the browser on the CPU. The debug view breaks down every force acting on the selected boid.
 - **Shared agent architecture (01–03).** The three agent demos are built from the same pieces: stats, a two-range target detector with hysteresis so agents don't flicker between behaviours, a motor and a wander routine. Only the decision layer changes between them (behaviour tree, decision tree or state machine).
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace. Demos only depend on `AICookbook.Shared`, never on each other.
 - **Tested and built automatically.** EditMode tests run on every push with GitHub Actions ([GameCI](https://game.ci)), and pushes to `main` build the WebGL player and publish it to GitHub Pages.
@@ -50,7 +52,7 @@ The longer demos are sped up: Connect Four ×4, genetic algorithms ×3 and reinf
 
 **In Unity:**
 
-1. Open the `Proyecto/` folder with Unity Hub (Unity 6000.6.8f1).
+1. Open the `Proyecto/` folder with Unity Hub (Unity 6000.7.0f1).
 2. Open `Assets/_Menu/Scenes/MainMenu.unity` and press Play.
 
 ## Tests
@@ -63,6 +65,7 @@ Window → General → Test Runner → EditMode → Run All.
 | `AICookbook.Minimax.Tests` | Connect Four rules; the search takes wins and blocks losses; Minimax, Negamax and Aspiration agree; alpha-beta visits fewer positions |
 | `AICookbook.GeneticAlgorithms.Tests` | Population, selection, crossover (including a BLX-α regression test), mutation ranges, and a full run that must improve the population |
 | `AICookbook.ReinforcementLearning.Tests` | Grid world rules, the Q-Learning update, the shortest path through the maze, and the cliff-walking result |
+| `AICookbook.SteeringBehaviours.Tests` | Each steering behaviour and flocking rule, force and speed limits, the spatial grid against brute force, and whole-flock runs (stays in its area, aligns, the predator catches boids, same seed gives the same result) |
 
 ## Project structure
 
@@ -87,7 +90,8 @@ AICookbook.BehaviourTrees         ─┤
 AICookbook.DecisionTrees          ─┤
 AICookbook.FiniteStateMachines    ─┼─►  AICookbook.Shared
 AICookbook.Minimax                ─┤
-AICookbook.ReinforcementLearning  ─┘
+AICookbook.ReinforcementLearning  ─┤
+AICookbook.SteeringBehaviours     ─┘
 
 AICookbook.ProceduralGeneration, AICookbook.GeneticAlgorithms: standalone
 ```
@@ -109,6 +113,7 @@ These demos started as assignments for the game AI course of my degree in game d
 - **Decision system** (`_Shared/Scripts/DecisionSystem`): framework provided by the course for the decision tree and state machine assignments.
 - **Connect Four base** (board and game manager): Martín Pérez Villabrille, as credited in the source files.
 - **[SimpleJSON](https://github.com/Bunny83/SimpleJSON)** by Markus Göbel (Bunny83), MIT License.
+- **Steering behaviours (08)**: inspired by [Sebastian Lague's Boids](https://github.com/SebLague/Boids) (MIT) and Craig Reynolds' [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/). The implementation is my own.
 - **Kenvector Future font** by [Kenney](https://kenney.nl), CC0.
 - **Sound effects** (06) from [SoundBible.com](https://soundbible.com): "40 Smith Wesson 8x Gunshot" by Mike Koenig and "Battle Axe Swing".
 
