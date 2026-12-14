@@ -59,7 +59,7 @@ namespace AICookbook.ReinforcementLearning
         ///     SARSA a safer one away from it, because SARSA learns the value of the exploring policy it follows.
         /// </summary>
         public static readonly GridMap Cliff = new GridMap(
-            "Cliff walking", "Q-Learning walks the edge, SARSA keeps away from it",
+            "Cliff walking", "Q-Learning walks the edge, SARSA and Expected SARSA keep away from it",
             new[]
             {
                 "............",

@@ -7,7 +7,7 @@ using AICookbook.Shared;
 namespace AICookbook.ReinforcementLearning
 {
     /// <summary>
-    ///     Visual demo of Q-Learning and SARSA on a grid. Everything is built and drawn at runtime:
+    ///     Visual demo of Q-Learning, SARSA, Expected SARSA and Double Q-Learning on a grid. Everything is built and drawn at runtime:
     ///     <list type="bullet">
     ///         <item>each cell is coloured by the value the agent has learned for it (heat map of max Q)</item>
     ///         <item>arrows show the best action learned in each cell (the policy)</item>
@@ -18,7 +18,7 @@ namespace AICookbook.ReinforcementLearning
     /// </summary>
     public class ReinforcementLearningDemo : MonoBehaviour
     {
-        enum Algorithm { QLearning, Sarsa }
+        enum Algorithm { QLearning, Sarsa, ExpectedSarsa, DoubleQLearning }
 
         [SerializeField] int seed = 0;
 
@@ -47,7 +47,16 @@ namespace AICookbook.ReinforcementLearning
         float stylesScale = -1f;
         static readonly Color Accent = new Color32(110, 205, 165, 255);
 
-        static readonly string[] AlgorithmNames = { "Q-Learning", "SARSA" };
+        static readonly string[] AlgorithmNames = { "Q-Learning", "SARSA", "Exp. SARSA", "Double Q" };
+        static readonly string[] AlgorithmDescriptions =
+        {
+            "Off-policy: learns the value of the best next action, whatever it really does next. Walks the edge of the cliff.",
+            "On-policy: learns the value of the action it really takes next, exploration included. Keeps away from the cliff.",
+            "On-policy like SARSA, but uses the average value of the next state under its exploring policy instead of one " +
+            "sampled action: the same safe path with less noise, so it learns faster.",
+            "Two Q tables: one picks the best next action, the other values it, so an estimate that is high by chance is not " +
+            "trusted twice (maximization bias). Each table gets half the updates, so it learns more slowly.",
+        };
 
         void Start()
         {
@@ -81,7 +90,13 @@ namespace AICookbook.ReinforcementLearning
                 alpha = learner.Alpha; gamma = learner.Gamma; epsilon = learner.Epsilon;
             }
 
-            learner = algorithm == Algorithm.QLearning ? new QLearning(world, seed) : (TabularLearner)new Sarsa(world, seed);
+            learner = algorithm switch
+            {
+                Algorithm.Sarsa => new Sarsa(world, seed),
+                Algorithm.ExpectedSarsa => new ExpectedSarsa(world, seed),
+                Algorithm.DoubleQLearning => new DoubleQLearning(world, seed),
+                _ => (TabularLearner)new QLearning(world, seed),
+            };
             learner.Alpha = alpha;
             learner.Gamma = gamma;
             learner.Epsilon = epsilon;
@@ -356,12 +371,13 @@ namespace AICookbook.ReinforcementLearning
             if (newMap != mapIndex) LoadMap(newMap);
 
             GUILayout.Label("ALGORITHM", headerStyle);
-            int newAlgorithm = GUILayout.Toolbar((int)algorithm, AlgorithmNames, buttonStyle);
+            int newAlgorithm = GUILayout.SelectionGrid((int)algorithm, AlgorithmNames, 2, buttonStyle);
             if (newAlgorithm != (int)algorithm)
             {
                 algorithm = (Algorithm)newAlgorithm;
                 CreateLearner();
             }
+            GUILayout.Label(AlgorithmDescriptions[(int)algorithm], smallStyle);
 
             GUILayout.Space(6 * scale);
             GUILayout.Label("PARAMETERS", headerStyle);

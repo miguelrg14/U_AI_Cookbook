@@ -5,9 +5,9 @@ using System.Collections.Generic;
 namespace AICookbook.ReinforcementLearning
 {
     /// <summary>
-    ///     Common part of Q-Learning and SARSA: a Q table with the value of each action in each cell,
+    ///     Common part of Q-Learning, SARSA, Expected SARSA and Double Q-Learning: a Q table with the value of each action in each cell,
     ///     epsilon-greedy action selection and the episode loop. Subclasses only decide how the Q value
-    ///     is updated after each step (<see cref="Learn"/>), which is exactly where both algorithms differ.
+    ///     is updated after each step (<see cref="Learn"/>), which is exactly where the algorithms differ.
     ///     It can run a whole episode at once (fast training) or one step at a time (to watch the agent).
     /// </summary>
     public abstract class TabularLearner
@@ -87,6 +87,9 @@ namespace AICookbook.ReinforcementLearning
             }
             return chosen;
         }
+
+        /// <summary> True half of the time (Double Q-Learning picks which table to update with it) </summary>
+        protected bool CoinFlip() => random.Next(2) == 0;
 
         /// <summary> With probability epsilon a random possible action (explore), otherwise the best one (exploit) </summary>
         protected int EpsilonGreedy(GridPos p)
@@ -199,7 +202,7 @@ namespace AICookbook.ReinforcementLearning
         }
 
         /// <summary> Forgets what was learned in a cell (e.g. it became a wall) </summary>
-        public void ClearCell(GridPos p)
+        public virtual void ClearCell(GridPos p)
         {
             for (int action = 0; action < GridWorld.ActionCount; action++)
                 SetQ(p, action, 0f);
