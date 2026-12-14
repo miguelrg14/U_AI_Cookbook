@@ -1,4 +1,4 @@
-// Miguel Rodríguez Gallego
+// Miguel Rodrï¿½guez Gallego
 using UnityEngine;
 
 namespace AICookbook.BehaviourTrees
@@ -16,6 +16,9 @@ namespace AICookbook.BehaviourTrees
         [SerializeField] GameObject zombiePrefab;
 
 
+        /// <summary> Citizens the player can still infect </summary>
+        public int InfectionsLeft => citizensPlayerCanInfect;
+
         void Start() => camera = Camera.main;
         void Update() => DetectObjectWithRaycast();
 
@@ -28,7 +31,7 @@ namespace AICookbook.BehaviourTrees
             if (citizensPlayerCanInfect == 0)
                 return;
 
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && !BehaviourTreeDemo.IsOverPanel(Input.mousePosition))
             {
                 Ray ray = camera.ScreenPointToRay(Input.mousePosition);
                 RaycastHit hit;

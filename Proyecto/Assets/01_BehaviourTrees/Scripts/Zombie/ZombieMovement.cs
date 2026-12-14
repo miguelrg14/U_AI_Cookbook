@@ -1,126 +1,162 @@
-// Miguel Rodr�guez Gallego
+// Miguel Rodríguez Gallego
+using System.Collections.Generic;
 using UnityEngine;
+using AICookbook.Shared;
 
 namespace AICookbook.BehaviourTrees
 {
-    using AICookbook.Shared;
-
-
     /// <summary>
-    ///     Zombie movement depending on if there's a citizen to infect nearby or not
-    ///         2 tipes of movement mainly: 
-    ///             - Chill Routine
-    ///             - Chase
+    ///     Zombie driven by a behaviour tree, ticked every frame from the root:
+    ///     <code>
+    ///     Selector  Zombie
+    ///       Sequence  Hunt          Citizen in sight? → Chase it
+    ///       Sequence  Search        Remembers where one was? → Go where it was seen
+    ///       Action    Wander
+    ///     </code>
+    ///     When a citizen gets out of sight the zombie keeps its last position and goes there before giving up.
+    ///     A citizen it touches becomes a zombie.
     /// </summary>
     public class ZombieMovement : MonoBehaviour, IAIDebugLabel
     {
+        public static readonly List<ZombieMovement> All = new List<ZombieMovement>();
+        static int nextId;
+
         TargetDetector_Zombie targetDetectorZombie;
         Rigidbody rb;
 
-        /// <summary>
-        ///     Target to be looking at
-        /// </summary>
+        /// <summary> Closest citizen in sight (shown in the inspector) </summary>
         [SerializeField] GameObject target;
 
-        /// <summary>
-        ///     Movement values towards Citizen - Zombie => Chase - Escape
-        /// </summary>
         [Header("Movement values")]
         public float rotationSpeed = 500;
-        public float movementSpeed = 500;
+        [Tooltip("Speed while chasing or searching")]
+        public float movementSpeed = 300;
+        [Tooltip("Speed while wandering")]
+        public float wanderSpeed = 200;
         public float maxSpeed = 10f;
         [SerializeField] bool randmRotateOnStart = false;
 
-        /// <summary>
-        ///     Prefab to instantiate when infecting a citizen
-        /// </summary>
+        [Header("Search")]
+        [Tooltip("Seconds it keeps looking for a citizen it lost before giving up")]
+        public float searchTime = 6f;
+
         [Header("Infection Info")]
+        [Tooltip("Prefab to instantiate when infecting a citizen")]
         [SerializeField] GameObject zombiePrefab;
 
-        /// <summary>
-        ///     Idle wandering when there is nothing else to do
-        /// </summary>
-        readonly WanderRoutine wander = new WanderRoutine();
-
-        /// <summary>
-        ///     State icon shown above the agent, always facing the camera
-        /// </summary>
         [Header("State icons")]
         [SerializeField] Sprite wanderIcon;
         [SerializeField] Sprite chaseIcon;
+        [SerializeField] Sprite searchIcon;
         StateIcon stateIcon;
+
+        readonly WanderRoutine wander = new WanderRoutine();
+        bool hasLead;
+        Vector3 lead;
+        float searchTimer;
+
+        public int Id { get; private set; }
+        public BehaviourTree Tree { get; private set; }
+        /// <summary> Where it last saw a citizen, while it still looks for it </summary>
+        public Vector3? Lead => hasLead ? lead : (Vector3?)null;
 
         void Awake()
         {
+            Id = ++nextId;
             rb = GetComponent<Rigidbody>();
             targetDetectorZombie = GetComponent<TargetDetector_Zombie>();
             if (!TryGetComponent(out stateIcon)) stateIcon = gameObject.AddComponent<StateIcon>();
+
+            Tree = new BehaviourTree(
+                new Selector("Zombie",
+                    new Sequence("Hunt",
+                        new Condition("Citizen in sight?", () => target != null),
+                        new ActionNode("Chase it", Chase)),
+                    new Sequence("Search",
+                        new Condition("Remembers where one was?", () => hasLead),
+                        new ActionNode("Go where it was seen", GoToLead)),
+                    new ActionNode("Wander", Wander)));
         }
+
         void Start()
         {
             if (randmRotateOnStart)
                 transform.Rotate(transform.up * Random.Range(-180, 180));
         }
-        /// <summary>
-        ///     Target - Action control methods
-        /// </summary>
-        /// <summary>
-        ///     What the agent is doing this frame (shown by the AI debug view)
-        /// </summary>
-        string currentBehaviour;
 
-        void OnEnable() => AIDebugView.Register(this);
-        void OnDisable() => AIDebugView.Unregister(this);
+        void OnEnable()
+        {
+            All.Add(this);
+            AIDebugView.Register(this);
+        }
+
+        void OnDisable()
+        {
+            All.Remove(this);
+            AIDebugView.Unregister(this);
+        }
 
         public Vector3 LabelPosition => transform.position + Vector3.up * 2.2f;
-        public string DebugLabel => currentBehaviour;
+        public string DebugLabel => Tree.ActiveAction()?.Name;
 
         void Update()
         {
-            target = GetComponent<TargetDetector_Zombie>().target;
+            target = targetDetectorZombie.target;
+            Tree.Tick();
 
-            if (target == null)
+            var action = Tree.ActiveAction();
+            stateIcon.Show(action == null ? null : action.Name switch
             {
-                currentBehaviour = "Wander";
-                stateIcon.Show(wanderIcon);
-                ChillRoutineLogic();
-                return;
-            }
-
-            currentBehaviour = "Chase citizen";
-            stateIcon.Show(chaseIcon);
-            MoveTowardsCitizen();        
+                "Chase it" => chaseIcon,
+                "Go where it was seen" => searchIcon,
+                _ => wanderIcon,
+            });
         }
 
-        /// <summary>
-        ///     Infect citizen when zombie collides with it
-        /// </summary>
-        void OnCollisionEnter(Collision collision)
+        // ---------------------------------------------------------------- actions
+
+        NodeStatus Chase()
         {
-            ConvertToZombie(collision.collider.gameObject);
+            wander.Restart();
+            hasLead = true;
+            lead = target.transform.position;
+            searchTimer = 0f;
+            AgentMotor.MoveTowards(rb, lead, movementSpeed, maxSpeed, rotationSpeed);
+            return NodeStatus.Running;
         }
+
+        NodeStatus GoToLead()
+        {
+            searchTimer += Time.deltaTime;
+            Vector3 toLead = lead - rb.position;
+            toLead.y = 0f;
+            if (toLead.magnitude < 1.5f || searchTimer > searchTime)
+            {
+                // Reached the place (or gave up) without finding anyone
+                hasLead = false;
+                return NodeStatus.Failure;
+            }
+            AgentMotor.MoveTowards(rb, lead, movementSpeed, maxSpeed, rotationSpeed);
+            return NodeStatus.Running;
+        }
+
+        NodeStatus Wander()
+        {
+            wander.Tick(rb, wanderSpeed);
+            return NodeStatus.Running;
+        }
+
+        // ---------------------------------------------------------------- infection
+
+        /// <summary> A citizen the zombie touches becomes a zombie </summary>
+        void OnCollisionEnter(Collision collision) => ConvertToZombie(collision.collider.gameObject);
+
         void ConvertToZombie(GameObject hit)
         {
-            if (hit.tag == "Citizen")
-            {
-                Destroy(hit);
-                Instantiate(zombiePrefab, hit.transform.position, hit.transform.rotation, hit.transform.parent);
-                target = null;  // To eliminate it from the collider[] targets list and search for another 
-            }
+            if (!hit.CompareTag("Citizen")) return;
+            Destroy(hit);
+            Instantiate(zombiePrefab, hit.transform.position, hit.transform.rotation, hit.transform.parent);
+            target = null;
         }
-
-        /// <summary>
-        ///     Make zombie move directly towards citizen
-        /// </summary>
-        public void MoveTowardsCitizen()
-        {
-            AgentMotor.MoveTowards(rb, target.transform.position, movementSpeed, maxSpeed, rotationSpeed);
-        }
-
-
-        /// <summary>
-        ///     Wanders around while idle
-        /// </summary>
-        void ChillRoutineLogic() => wander.Tick(rb, movementSpeed);
     }
 }

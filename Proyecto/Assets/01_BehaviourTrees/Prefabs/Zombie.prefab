@@ -133,12 +133,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 6235471518401041345, guid: fee2f32cff1e0994d8436e5cfc2994c3, type: 3}
   rotationSpeed: 500
-  movementSpeed: 500
+  movementSpeed: 300
   maxSpeed: 10
   randmRotateOnStart: 0
   zombiePrefab: {fileID: 2023389515305329297}
-  wanderIcon: {fileID: 21300000, guid: 961f3a0a01d73854ba246ec6ae31982f, type: 3}
+  wanderIcon: {fileID: 21300000, guid: 68825af2bbc83424daa18ebd3eb31328, type: 3}
   chaseIcon: {fileID: 21300000, guid: 881d1cc4d8cb5c24fb80cf9c3045fcb8, type: 3}
+  searchIcon: {fileID: 21300000, guid: 961f3a0a01d73854ba246ec6ae31982f, type: 3}
 --- !u!114 &-6125538439409753555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,7 +157,7 @@ MonoBehaviour:
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 1024
-  seeTargetRange: 150
+  seeTargetRange: 12
   targetsCollider: []
 --- !u!1 &2023389515690134281
 GameObject:
