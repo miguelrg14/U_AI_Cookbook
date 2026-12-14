@@ -6,10 +6,11 @@ using AICookbook.Shared;
 
 namespace AICookbook.Chess
 {
-    public enum ChessPlayer { Human, Engine }
+    public enum ChessPlayer { Human, Engine, Minimax, Greedy, Random }
 
     /// <summary>
-    ///     Chess against the engine, or engine against engine. Everything is built and drawn at runtime:
+    ///     Chess against the engine, engine against engine, or either against simpler players (plain minimax, greedy,
+    ///     random) to see what each idea of the engine is worth. Everything is built and drawn at runtime:
     ///     <list type="bullet">
     ///         <item>a human moves by clicking a piece and then one of the marked squares</item>
     ///         <item>the engine thinks on a background thread (in WebGL, where there are no threads, on the main one)</item>
@@ -30,6 +31,9 @@ namespace AICookbook.Chess
 
         readonly ChessPlayer[] players = { ChessPlayer.Human, ChessPlayer.Engine };
         readonly ChessEngine[] engines = new ChessEngine[2];
+        readonly MinimaxPlayer[] minimaxPlayers = new MinimaxPlayer[2];
+        readonly GreedyPlayer[] greedyPlayers = new GreedyPlayer[2];
+        readonly RandomPlayer[] randomPlayers = new RandomPlayer[2];
         readonly EngineStats[] stats = { new EngineStats(), new EngineStats() };
         readonly int[] wins = new int[3]; // [0] draws, [1] white, [2] black
 
@@ -69,6 +73,8 @@ namespace AICookbook.Chess
         class SearchReport
         {
             public int Side;
+            /// <summary> "Engine", "Minimax"... </summary>
+            public string Who;
             public bool FromBook;
             public string MoveSan;
             public readonly List<(int depth, string move, string score, long nodes)> Rows = new List<(int, string, string, long)>();
@@ -109,7 +115,13 @@ namespace AICookbook.Chess
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = new Color32(17, 19, 27, 255);
             }
-            for (int i = 0; i < 2; i++) engines[i] = new ChessEngine(seed + i);
+            for (int i = 0; i < 2; i++)
+            {
+                engines[i] = new ChessEngine(seed + i);
+                minimaxPlayers[i] = new MinimaxPlayer(seed + 10 + i) { NodeLimit = 3_000_000 };
+                greedyPlayers[i] = new GreedyPlayer(seed + 20 + i);
+                randomPlayers[i] = new RandomPlayer(seed + 30 + i);
+            }
             NewGame();
         }
 
@@ -123,6 +135,15 @@ namespace AICookbook.Chess
 
         static int SideIndex(int colour) => colour == Piece.White ? 0 : 1;
         bool IsHuman(int colour) => players[SideIndex(colour)] == ChessPlayer.Human;
+
+        /// <summary> The simple player of <paramref name="side"/>, or null when it is a human or the engine </summary>
+        SimplePlayer Bot(int side) => players[side] switch
+        {
+            ChessPlayer.Minimax => minimaxPlayers[side],
+            ChessPlayer.Greedy => greedyPlayers[side],
+            ChessPlayer.Random => randomPlayers[side],
+            _ => null,
+        };
 
         // ---------------------------------------------------------------- game
 
@@ -229,13 +250,23 @@ namespace AICookbook.Chess
         void StartSearch()
         {
             int side = SideIndex(position.SideToMove);
-            ChessEngine engine = engines[side];
             Position snapshot = position.Clone();
             searchSide = side;
+            System.Func<ChessSearchResult> think;
+            SimplePlayer bot = Bot(side);
+            if (bot == null)
+            {
+                ChessEngine engine = engines[side];
+                think = () => engine.Search(snapshot);
+            }
+            else
+            {
+                think = () => new ChessSearchResult { Move = bot.Choose(snapshot), Score = bot.Score, Nodes = bot.Nodes };
+            }
 #if UNITY_WEBGL && !UNITY_EDITOR
-            search = Task.FromResult(engine.Search(snapshot)); // no threads in WebGL: think on the main thread
+            search = Task.FromResult(think()); // no threads in WebGL: think on the main thread
 #else
-            search = Task.Run(() => engine.Search(snapshot));
+            search = Task.Run(think);
 #endif
         }
 
@@ -245,8 +276,25 @@ namespace AICookbook.Chess
             int side = searchSide;
             search = null;
             searchSide = -1;
-            ChessEngine engine = engines[side];
+            SimplePlayer bot = Bot(side);
+            if (bot != null)
+            {
+                if (bot.HasScore && !found.Move.IsNone)
+                {
+                    lastScoreWhite = found.Score * position.SideToMove;
+                    hasScore = true;
+                }
+                var botStats = stats[side];
+                botStats.Decisions++;
+                botStats.Nodes += found.Nodes;
+                botStats.Milliseconds += bot.Milliseconds;
+                botStats.DepthSum += bot.Depth;
+                report = BuildBotReport(side, bot, found.Move);
+                if (!found.Move.IsNone) Play(found.Move);
+                return;
+            }
 
+            ChessEngine engine = engines[side];
             if (!engine.FromBook && engine.Iterations.Count > 0)
             {
                 lastScoreWhite = found.Score * position.SideToMove;
@@ -264,7 +312,11 @@ namespace AICookbook.Chess
         void StopSearch()
         {
             if (search == null) return;
-            if (searchSide >= 0) engines[searchSide].Stop();
+            if (searchSide >= 0)
+            {
+                engines[searchSide].Stop();
+                Bot(searchSide)?.Stop();
+            }
             try { search.Wait(); }
             catch (System.AggregateException) { }
             search = null;
@@ -522,7 +574,7 @@ namespace AICookbook.Chess
                 if (report == null) return null;
                 string side = SideNames[report.Side];
                 if (report.FromBook) return $"{side} engine: {report.MoveSan} from the opening book";
-                if (report.Rows.Count == 0) return null;
+                if (report.Rows.Count == 0) return report.Summary == null ? null : $"{side} {report.Who.ToLowerInvariant()}: {report.MoveSan}. {report.Summary}";
                 var last = report.Rows[report.Rows.Count - 1];
                 return $"{side} engine: {report.MoveSan}, depth {last.depth}, score {last.score}, expects {report.Line}";
             }
@@ -551,7 +603,8 @@ namespace AICookbook.Chess
 
             GUILayout.Label("Chess", titleStyle);
             GUILayout.Label("The engine searches the game tree with alpha-beta pruning, plus the techniques real engines use " +
-                            "to play in real time. Switch them off and compare how deep it gets in the same time.", smallStyle);
+                            "to play in real time. Switch them off and compare how deep it gets in the same time, or set it " +
+                            "against plain minimax, a greedy player or a random one.", smallStyle);
             GUILayout.Space(8 * scale);
 
             GUILayout.Label(StatusText(), labelStyle);
@@ -574,9 +627,9 @@ namespace AICookbook.Chess
             GUI.enabled = true;
             if (GUILayout.Button("Flip board", buttonStyle)) flipped = !flipped;
             GUILayout.EndHorizontal();
-            GUILayout.Label($"Pause before an engine move  {moveDelay:F1} s", labelStyle);
+            GUILayout.Label($"Pause before a computer move  {moveDelay:F1} s", labelStyle);
             moveDelay = GUILayout.HorizontalSlider(moveDelay, 0f, 2f);
-            autoRestart = GUILayout.Toggle(autoRestart, " New game after each engine vs engine game");
+            autoRestart = GUILayout.Toggle(autoRestart, " New game after each game between two computer players");
             GUILayout.Label("Click one of your pieces and then a marked square to move it.", smallStyle);
 
             GUILayout.EndVertical();
@@ -590,8 +643,9 @@ namespace AICookbook.Chess
             string side = Piece.ColourName(position.SideToMove);
             string what;
             if (IsHuman(position.SideToMove)) what = position.InCheck() ? "in check, your move" : "your move";
-            else if (search != null) what = $"thinking... depth {engines[SideIndex(position.SideToMove)].CurrentDepth}";
-            else what = "engine";
+            else if (search != null && Bot(SideIndex(position.SideToMove)) == null) what = $"thinking... depth {engines[SideIndex(position.SideToMove)].CurrentDepth}";
+            else if (search != null) what = "thinking...";
+            else what = players[SideIndex(position.SideToMove)].ToString().ToLowerInvariant();
             return $"Move {position.FullmoveNumber} · {side} ({what})";
         }
 
@@ -628,7 +682,25 @@ namespace AICookbook.Chess
             foreach (ChessPlayer player in System.Enum.GetValues(typeof(ChessPlayer)))
                 if (GUILayout.Button(player.ToString(), players[side] == player ? selectedStyle : buttonStyle)) SetPlayer(side, player);
             GUILayout.EndHorizontal();
-            if (players[side] != ChessPlayer.Engine) return;
+            switch (players[side])
+            {
+                case ChessPlayer.Minimax:
+                {
+                    MinimaxPlayer minimax = minimaxPlayers[side];
+                    GUILayout.Label($"Depth  {minimax.SearchDepth} plies", labelStyle);
+                    minimax.SearchDepth = Mathf.RoundToInt(GUILayout.HorizontalSlider(minimax.SearchDepth, 1f, 4f));
+                    GUILayout.Label("Every position of the tree down to that depth, with no pruning: each ply costs about thirty times more.", smallStyle);
+                    return;
+                }
+                case ChessPlayer.Greedy:
+                    GUILayout.Label("Plays the move that leaves the best position by the evaluation, without looking at the answer.", smallStyle);
+                    return;
+                case ChessPlayer.Random:
+                    GUILayout.Label("Any legal move: the floor every other player should beat.", smallStyle);
+                    return;
+                case ChessPlayer.Human:
+                    return;
+            }
 
             ChessEngine engine = engines[side];
             GUILayout.Label($"Time per move  {engine.TimeBudgetMs / 1000f:0.0#} s", labelStyle);
@@ -659,7 +731,7 @@ namespace AICookbook.Chess
         /// <summary> Writes out what the engine did, in the position it searched, so the panel only has to draw it </summary>
         SearchReport BuildReport(int side, ChessEngine engine, Move chosen)
         {
-            var built = new SearchReport { Side = side, FromBook = engine.FromBook };
+            var built = new SearchReport { Side = side, Who = "Engine", FromBook = engine.FromBook };
             if (chosen.IsNone) return built;
             built.MoveSan = position.ToSan(chosen);
             if (engine.FromBook) return built;
@@ -686,12 +758,31 @@ namespace AICookbook.Chess
             return built;
         }
 
+        /// <summary> What a simple player did: how much of the tree it looked at and what it thought of its move </summary>
+        SearchReport BuildBotReport(int side, SimplePlayer bot, Move chosen)
+        {
+            var built = new SearchReport { Side = side, Who = bot.Name };
+            if (chosen.IsNone) return built;
+            built.MoveSan = position.ToSan(chosen);
+            string score = bot.HasScore ? $", score {ChessEngine.ScoreText(bot.Score)}" : "";
+            string ties = bot.Ties > 1 ? $" (picked at random among {bot.Ties} equally good moves)" : "";
+            built.Summary = bot.Depth == 0
+                ? $"Picked at random among {bot.Ties} legal moves."
+                : $"Looked {bot.Depth} {(bot.Depth == 1 ? "ply" : "plies")} ahead: {bot.Nodes:N0} positions in {bot.Milliseconds:F0} ms{score}{ties}.";
+            return built;
+        }
+
         /// <summary> What the engine that moved last did: each iteration of the deepening, the line it expects, its costs </summary>
         void LastSearch(float scale)
         {
             if (report == null) return;
             GUILayout.Space(6 * scale);
-            GUILayout.Label($"{SideNames[report.Side].ToUpperInvariant()} ENGINE · LAST MOVE {report.MoveSan}", headerStyle);
+            GUILayout.Label($"{SideNames[report.Side].ToUpperInvariant()} {report.Who.ToUpperInvariant()} · LAST MOVE {report.MoveSan}", headerStyle);
+            if (report.Who != "Engine")
+            {
+                if (report.Summary != null) GUILayout.Label(report.Summary, labelStyle);
+                return;
+            }
             if (report.FromBook)
             {
                 GUILayout.Label($"{report.MoveSan} from the opening book: no search needed.", labelStyle);
@@ -738,26 +829,26 @@ namespace AICookbook.Chess
 
         void StatsTable()
         {
-            if (players[0] != ChessPlayer.Engine && players[1] != ChessPlayer.Engine) return;
+            if (players[0] == ChessPlayer.Human && players[1] == ChessPlayer.Human) return;
             GUILayout.Space(6);
             GUILayout.Label("COST OF EACH DECISION (AVERAGE)", headerStyle);
             float w = panelRect.width;
             GUILayout.BeginHorizontal();
-            GUILayout.Label("", cellStyle, GUILayout.Width(w * 0.2f));
-            GUILayout.Label("Depth", smallStyle, GUILayout.Width(w * 0.15f));
-            GUILayout.Label("Positions", smallStyle, GUILayout.Width(w * 0.25f));
-            GUILayout.Label("Time", smallStyle, GUILayout.Width(w * 0.18f));
+            GUILayout.Label("", cellStyle, GUILayout.Width(w * 0.3f));
+            GUILayout.Label("Depth", smallStyle, GUILayout.Width(w * 0.12f));
+            GUILayout.Label("Positions", smallStyle, GUILayout.Width(w * 0.22f));
+            GUILayout.Label("Time", smallStyle, GUILayout.Width(w * 0.16f));
             GUILayout.Label("Wins", smallStyle);
             GUILayout.EndHorizontal();
             for (int side = 0; side < 2; side++)
             {
                 var s = stats[side];
-                bool any = players[side] == ChessPlayer.Engine && s.Decisions > 0;
+                bool any = players[side] != ChessPlayer.Human && s.Decisions > 0;
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(SideNames[side], cellStyle, GUILayout.Width(w * 0.2f));
-                GUILayout.Label(any ? $"{(float)s.DepthSum / s.Decisions:F1}" : "-", cellStyle, GUILayout.Width(w * 0.15f));
-                GUILayout.Label(any ? $"{s.Nodes / s.Decisions:N0}" : "-", cellStyle, GUILayout.Width(w * 0.25f));
-                GUILayout.Label(any ? $"{s.Milliseconds / s.Decisions:F0} ms" : "-", cellStyle, GUILayout.Width(w * 0.18f));
+                GUILayout.Label($"{SideNames[side]} · {players[side]}", cellStyle, GUILayout.Width(w * 0.3f));
+                GUILayout.Label(any ? $"{(float)s.DepthSum / s.Decisions:F1}" : "-", cellStyle, GUILayout.Width(w * 0.12f));
+                GUILayout.Label(any ? $"{s.Nodes / s.Decisions:N0}" : "-", cellStyle, GUILayout.Width(w * 0.22f));
+                GUILayout.Label(any ? $"{s.Milliseconds / s.Decisions:F0} ms" : "-", cellStyle, GUILayout.Width(w * 0.16f));
                 GUILayout.Label(wins[side + 1].ToString(), cellStyle);
                 GUILayout.EndHorizontal();
             }
