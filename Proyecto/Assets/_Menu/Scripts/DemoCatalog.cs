@@ -113,6 +113,18 @@ namespace AICookbook.Menu
                 "Switch the avoidance: with none the agents walk through each other, with separation they jostle, with ORCA " +
                 "they slip past each other and queue at the door."),
 
+            new DemoInfo("15", "Guards · Perception & Stealth", "Perception",
+                "Guards that see, hear and remember hunt an intruder, then share a map of where it could be hiding and search it.",
+                "Stealth_Guards",
+                new[] { "WASD or arrows: take control of the intruder (Shift to run)",
+                        "Left click: throw a stone to draw the guards",
+                        "Right panel: autopilot, the guards' senses, search time and what to show",
+                        "G: AI debug view (the state and awareness of the first guard)" },
+                "A guard is not sure at once: seeing you fills its awareness, faster up close or when you run, and it goes from " +
+                "patrolling to suspicious to chasing, calling the others. Break the line of sight and the purple map shows where " +
+                "you could be: it spreads every moment and is wiped wherever a guard looks, so the search goes to the places " +
+                "nobody has checked. Hide in a bush, or throw a stone to send them the wrong way."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -222,7 +234,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };
