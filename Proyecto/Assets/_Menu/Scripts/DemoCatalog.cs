@@ -136,6 +136,16 @@ namespace AICookbook.Menu
                 "up where both sides are strong. Select a unit near a point to see the cells its tactical query scored. Wall off " +
                 "a route and watch the influence and the paths go round. Turn off safe paths and units walk across enemy ground."),
 
+            new DemoInfo("17", "Kitchen · HTN Planning", "HTN",
+                "A cook plans with a hierarchical task network: each job breaks down into smaller ones until only actions are left.",
+                "HTN_Kitchen",
+                new[] { "Right panel: add orders, then empty the fridge, break the grill or smash the plates",
+                        "Right panel: the plan, step by step, and every method the planner tried to find it",
+                        "G: AI debug view (the cook's current step)" },
+                "The cook knows how each job is done, in order of preference: a patty is grilled, or the grill cleaned first, " +
+                "or it is fried on the stove. Break the grill mid-order and the next step fails its check, so the cook plans " +
+                "again and fries it. In the tree, red methods were tried and given up: the planner backed up to the next one."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -245,7 +255,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };

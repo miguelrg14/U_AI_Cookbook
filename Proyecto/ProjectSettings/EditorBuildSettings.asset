@@ -62,5 +62,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/16_InfluenceMaps/Scenes/IM_Skirmish.unity
     guid: 675790171ebaef70f715a0c887df0f5a
+  - enabled: 1
+    path: Assets/17_HTN/Scenes/HTN_Kitchen.unity
+    guid: f058d46a0d04c15fb4b4db598586d6ab
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
