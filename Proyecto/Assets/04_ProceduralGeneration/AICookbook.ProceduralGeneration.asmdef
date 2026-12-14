@@ -1,7 +1,9 @@
 {
     "name": "AICookbook.ProceduralGeneration",
     "rootNamespace": "AICookbook.ProceduralGeneration",
-    "references": [],
+    "references": [
+        "AICookbook.Shared"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
