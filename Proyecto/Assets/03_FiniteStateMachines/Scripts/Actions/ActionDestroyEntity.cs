@@ -16,7 +16,7 @@ namespace AICookbook.FiniteStateMachines
         Rigidbody rb;
         VisualFeedback visualFeedback;
 
-        void Start()
+        void Awake()
         {
             entityStats = GetComponentInParent<FsmEntityStats>();
             rb = GetComponentInParent<Rigidbody>();

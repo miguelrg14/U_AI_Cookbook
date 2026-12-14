@@ -32,7 +32,7 @@ namespace AICookbook.FiniteStateMachines
         readonly WanderRoutine wander = new WanderRoutine();
 
 
-        void Start()
+        void Awake()
         {
             entityStats = GetComponentInParent<FsmEntityStats>();
             rb = GetComponentInParent<Rigidbody>();

@@ -20,7 +20,7 @@ namespace AICookbook.FiniteStateMachines
         [Header("Movement values")]
         public float rotationSpeed = 500;
 
-        void Start()
+        void Awake()
         {
             entityStats = GetComponentInParent<FsmEntityStats>();
             rb = GetComponentInParent<Rigidbody>();

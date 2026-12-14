@@ -23,7 +23,7 @@ namespace AICookbook.FiniteStateMachines
         public float escapeSpeed = 500;
         public float maxSpeed = 10f;
 
-        void Start()
+        void Awake()
         {
             entityStats = GetComponentInParent<FsmEntityStats>();
             rb = GetComponentInParent<Rigidbody>();

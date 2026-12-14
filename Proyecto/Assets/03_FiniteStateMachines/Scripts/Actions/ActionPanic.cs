@@ -24,7 +24,7 @@ namespace AICookbook.FiniteStateMachines
 
         Vector3 targetLastPosition;
 
-        void Start()
+        void Awake()
         {
             entityStats = GetComponentInParent<FsmEntityStats>();
             rb = GetComponentInParent<Rigidbody>();
