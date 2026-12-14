@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Twelve game AI demos implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, a chess engine, genetic algorithms, reinforcement learning, steering behaviours, pathfinding, utility AI and neuroevolution.
+Twenty game AI demos implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, a chess engine, genetic algorithms and evolutionary optimization, reinforcement learning, steering behaviours, pathfinding, utility AI, neuroevolution, goal-oriented action planning, flow fields and crowds, perception and stealth, influence maps, hierarchical task networks, an AI director, a navigation mesh and squad tactics. Each technique is written from scratch, measured and covered by tests.
 
 ### ▶ [Play it in the browser](https://miguelrg14.github.io/U_AI_Cookbook/)
 
@@ -14,27 +14,27 @@ Twelve game AI demos implemented in Unity (C#), all in one project and all launc
 
 | # | Technique | Demo | What to try |
 |---|-----------|------|-------------|
-| 01 | Behaviour Trees | Zombie infection | Infect a citizen and watch each node of the trees succeed, fail or keep running as the outbreak spreads |
-| 02 | Decision Trees | Predator & prey | Right click an agent to follow the yes/no path its tree takes every frame |
-| 03 | Finite State Machines | Predator & prey | Same hunt as 02, with the live state diagram and the conditions of every transition |
-| 04 | Noise · Cellular automata · Wave function collapse | Three map generators | Switch generator, turn its knobs and step it to see how each one builds a map |
-| 05 | Minimax · Negamax α-β · Aspiration · game engine · MCTS | Connect Four | Pit the algorithms against each other, then give the engine a time budget and switch its techniques on and off; MCTS plays without an evaluation |
-| 06 | Genetic Algorithms | Launch to target (2D) | The whole population fires at once; move the target or the wall and watch it adapt on the fitness map |
-| 06 | Evolutionary Optimization | Optimizers 3D | Random search, a GA, differential evolution, particle swarm and CMA-ES race to aim a cannon in 3D, with wind and a walled yard; drag the wall and the yard, raise the wall or take the roof away |
-| 07 | Q-Learning · SARSA · Expected SARSA · Double Q-Learning | Maze and cliff walking | Draw walls, move the goal and watch the values spread from it |
-| 08 | Steering Behaviours | Flocking | Change the weight of each boid rule live, unleash a predator or lead the flock with the mouse |
-| 09 | A* · Dijkstra · Greedy | Units crossing a 3D valley, and a 2D grid | Move the flag or drag the obstacles; the grid is rescanned and every unit finds a new path, follows it in curves and slows down at the end. On the 2D grid, draw walls and mud and compare how many cells each algorithm expands |
-| 10 | Utility AI | Rabbits and foxes | Select an animal and watch its needs and dangers change the score of every action |
-| 11 | Neuroevolution | Self-driving cars | Neural networks evolve until the cars complete laps; then try them on a new track |
-| 12 | Game tree search | Chess engine | Play against the engine or watch two engines play; switch its techniques off and see how much shallower it searches, or set it against plain minimax, a greedy or a random player |
-| 13 | Goal-Oriented Action Planning | Camper | Take the axe away, break the fishing rod or put out the fire and watch the camper plan a new way to stay warm, fed and rested; drag the sites to change what the walk costs |
-| 14 | Flow fields · ORCA | Crowds | Hundreds of agents cross the map on flow fields; paint walls and mud and watch the crowd turn, and compare no avoidance, separation and ORCA |
-| 15 | Perception · Occupancy maps | Guards | Sneak past guards that see, hear and remember (or let the autopilot do it); break their line of sight and watch them search the places you could be; throw a stone to send them the wrong way |
-| 16 | Influence maps · Tactical queries | Skirmish | Switch between the influence, tension and vulnerability maps of two sides fighting over five points; select a unit to see the positions it weighed, wall off a route, or turn each use of the maps off |
-| 17 | Hierarchical task networks | Kitchen | Order dishes, then empty the fridge, break the grill or smash the plates mid-order and watch the cook plan again; the tree shows every method the planner tried and which ones it gave up |
-| 18 | AI director | Survivor | Watch the director build the enemies up to a peak and then let the survivor rest; make the survivor weak or strong and compare with a fixed timer, or hurt it and send a mob yourself |
-| 19 | Navigation mesh · Funnel | Agent | Click a goal and watch the path cross the convex polygons of the mesh and get pulled tight; drag and turn the obstacles and the mesh is rebuilt at once; compare with the path through the middles and the shortest path of all |
-| 20 | Squad tactics | Squad | Watch four soldiers take a position as one: support pins the defenders down while the flankers go round the sandbags; switch suppressing fire or bounding overwatch off, or let every soldier fight on its own, and fight 40 battles of each in the background to compare |
+| [01](docs/demos/01-zombie-infection.md) | Behaviour Trees | Zombie infection | Infect a citizen and watch each node of the trees succeed, fail or keep running as the outbreak spreads |
+| [02](docs/demos/02-predator-prey.md) | Decision Trees | Predator & prey | Right click an agent to follow the yes/no path its tree takes every frame |
+| [03](docs/demos/03-predator-prey.md) | Finite State Machines | Predator & prey | Same hunt as 02, with the live state diagram and the conditions of every transition |
+| [04](docs/demos/04-three-map-generators.md) | Noise · Cellular automata · Wave function collapse | Three map generators | Switch generator, turn its knobs and step it to see how each one builds a map |
+| [05](docs/demos/05-connect-four-minimax-to-a-game-engine.md) | Minimax · Negamax α-β · Aspiration · game engine · MCTS | Connect Four | Pit the algorithms against each other, then give the engine a time budget and switch its techniques on and off; MCTS plays without an evaluation |
+| [06](docs/demos/06-genetic-algorithm-2d-launch-to-target.md) | Genetic Algorithms | Launch to target (2D) | The whole population fires at once; move the target or the wall and watch it adapt on the fitness map |
+| [06](docs/demos/06-optimizers-3d-ga-de-pso-cma-es.md) | Evolutionary Optimization | Optimizers 3D | Random search, a GA, differential evolution, particle swarm and CMA-ES race to aim a cannon in 3D, with wind and a walled yard; drag the wall and the yard, raise the wall or take the roof away |
+| [07](docs/demos/07-q-learning-sarsa-in-a-maze.md) | Q-Learning · SARSA · Expected SARSA · Double Q-Learning | Maze and cliff walking | Draw walls, move the goal and watch the values spread from it |
+| [08](docs/demos/08-flocking-boids.md) | Steering Behaviours | Flocking | Change the weight of each boid rule live, unleash a predator or lead the flock with the mouse |
+| [09](docs/demos/09-pathfinding-3d-units-in-a-valley.md) | A* · Dijkstra · Greedy | Units crossing a 3D valley, and a 2D grid | Move the flag or drag the obstacles; the grid is rescanned and every unit finds a new path, follows it in curves and slows down at the end. On the 2D grid, draw walls and mud and compare how many cells each algorithm expands |
+| [10](docs/demos/10-rabbits-foxes.md) | Utility AI | Rabbits and foxes | Select an animal and watch its needs and dangers change the score of every action |
+| [11](docs/demos/11-self-driving-cars.md) | Neuroevolution | Self-driving cars | Neural networks evolve until the cars complete laps; then try them on a new track |
+| [12](docs/demos/12-chess-engine.md) | Game tree search | Chess engine | Play against the engine or watch two engines play; switch its techniques off and see how much shallower it searches, or set it against plain minimax, a greedy or a random player |
+| [13](docs/demos/13-camper-goal-oriented-action-planning.md) | Goal-Oriented Action Planning | Camper | Take the axe away, break the fishing rod or put out the fire and watch the camper plan a new way to stay warm, fed and rested; drag the sites to change what the walk costs |
+| [14](docs/demos/14-crowds-flow-fields-orca.md) | Flow fields · ORCA | Crowds | Hundreds of agents cross the map on flow fields; paint walls and mud and watch the crowd turn, and compare no avoidance, separation and ORCA |
+| [15](docs/demos/15-guards-perception-stealth.md) | Perception · Occupancy maps | Guards | Sneak past guards that see, hear and remember (or let the autopilot do it); break their line of sight and watch them search the places you could be; throw a stone to send them the wrong way |
+| [16](docs/demos/16-skirmish-influence-maps.md) | Influence maps · Tactical queries | Skirmish | Switch between the influence, tension and vulnerability maps of two sides fighting over five points; select a unit to see the positions it weighed, wall off a route, or turn each use of the maps off |
+| [17](docs/demos/17-kitchen-htn-planning.md) | Hierarchical task networks | Kitchen | Order dishes, then empty the fridge, break the grill or smash the plates mid-order and watch the cook plan again; the tree shows every method the planner tried and which ones it gave up |
+| [18](docs/demos/18-survivor-ai-director.md) | AI director | Survivor | Watch the director build the enemies up to a peak and then let the survivor rest; make the survivor weak or strong and compare with a fixed timer, or hurt it and send a mob yourself |
+| [19](docs/demos/19-agent-navigation-mesh.md) | Navigation mesh · Funnel | Agent | Click a goal and watch the path cross the convex polygons of the mesh and get pulled tight; drag and turn the obstacles and the mesh is rebuilt at once; compare with the path through the middles and the shortest path of all |
+| [20](docs/demos/20-squad-coordinated-tactics.md) | Squad tactics | Squad | Watch four soldiers take a position as one: support pins the defenders down while the flankers go round the sandbags; switch suppressing fire or bounding overwatch off, or let every soldier fight on its own, and fight 40 battles of each in the background to compare |
 
 Every demo has a help panel (**H**) explaining what is happening and its controls, an AI debug view (**G**) showing each agent's current decision, detection ranges and target, and **Esc** to return to the menu.
 
@@ -51,8 +51,18 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 | ![Five units follow their paths across the valley, over the bridges and through the gap in the wall](docs/media/09_pathfinding.png) | ![Rabbits and foxes choose what to do from their needs, with the AI debug view on](docs/media/10_utility_ai.png) |
 | **11 · Neuroevolution** | **12 · Chess engine** |
 | ![Evolved cars race around the circuit, showing their sensors and the network of the leader](docs/media/11_neuroevolution.png) | ![Two engines play the Caro-Kann, with the depth-by-depth search and the expected line in the panel](docs/media/12_chess.png) |
+| **13 · Goal-oriented action planning** | **14 · Flow fields and ORCA** |
+| ![The camper walks between the camp, the forest and the river while the panel shows its needs, its plan and the search behind it](docs/media/13_goap.png) | ![Two crowds cross through the gaps of a wall on one flow field each, avoiding one another with ORCA](docs/media/14_flow_fields.png) |
+| **15 · Perception and stealth** | **16 · Influence maps** |
+| ![Guards with their cones of sight patrol the level while the intruder sneaks between the bushes](docs/media/15_stealth.png) | ![Blue and red influence spread over the field from two sides fighting over five points](docs/media/16_influence_maps.png) |
+| **17 · HTN planning** | **18 · AI director** |
+| ![The cook works through an order in the kitchen while the panel shows the plan and the task tree that produced it](docs/media/17_htn.png) | ![The survivor walks the corridor as a wave arrives, with the intensity graph and the director's phase below](docs/media/18_ai_director.png) |
+| **19 · Navigation mesh** | **20 · Squad tactics** |
+| ![The agent's path crosses the convex polygons of the mesh, pulled tight round the corners of the obstacles](docs/media/19_navigation_mesh.png) | ![Support soldiers pin the defenders down behind their sandbags while two flankers shoot them from the side](docs/media/20_squad_tactics.png) |
 
 The reinforcement learning clip is sped up ×5.
+
+**[A page for every demo](docs/demos/README.md)**: what it shows, a short clip, how it works, what was measured, its tests and its code.
 
 ## Highlights
 
@@ -124,6 +134,8 @@ Proyecto/                       Unity project
       Scripts/Debug/            AI debug view (G) and GL line drawing
       Scripts/UI/               Resolution-independent scale for IMGUI overlays
     01_BehaviourTrees/ ...      One folder per demo: scenes, scripts, prefabs, art and tests
+docs/demos/                     One page per demo: clip, how it works, measurements, tests, code
+docs/media/                     Screenshots and clips used by the README and the demo pages
 Documentacion/                  Original course reports (Spanish) and the original console version of 07
 .github/workflows/ci.yml        Tests, WebGL build and GitHub Pages deploy
 ```
@@ -177,13 +189,12 @@ These demos started as assignments for the game AI course of my degree in game d
 - Amanatides and Woo, "A Fast Voxel Traversal Algorithm for Ray Tracing" (1987): line of sight over the grid in demo 15.
 - Paul Tozour, "Influence Mapping" (Game Programming Gems 2, 2001): influence, tension and vulnerability maps in demo 16.
 - Dana Nau, Yue Cao, Amnon Lotem and Héctor Muñoz-Avila, "SHOP: Simple Hierarchical Ordered Planner" (IJCAI 1999): the ordered, forward task decomposition of demo 17.
-- Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R." (GDC 2006): squad behaviours such as suppressing fire and flanking, in demo 20.
 - Remco Straatman, William van der Sterren and Arjen Beij, "Killzone's AI: Dynamic Procedural Combat Tactics" (GDC 2005): reading cover and danger from the ground, in demo 20.
 - Mikko Mononen, "Simple Stupid Funnel Algorithm" (2010): the funnel that pulls paths tight in demo 19.
 - Hertel and Mehlhorn, "Fast Triangulation of Simple Polygons" (1983): merging triangles into convex polygons in demo 19.
 - David Eberly, "Triangulation by Ear Clipping" (Geometric Tools, 2002): ear clipping with holes joined by bridges in demo 19.
 - Michael Booth, "The AI Systems of Left 4 Dead" (AIIDE 2009): the director's intensity and its build up, peak, fade and relax cycle in demo 18.
-- Jeff Orkin, "Three States and a Plan: The AI of F.E.A.R." (GDC 2006): goal-oriented action planning, demo 13.
+- Jeff Orkin, "Three States and a Plan: The AI of F.E.A.R." (GDC 2006): goal-oriented action planning in demo 13, and squad behaviours such as suppressing fire and flanking in demo 20.
 - Dave Mark, "Building a Better Centaur: AI at Massive Scale" (GDC 2015): considerations, response curves and the compensation factor of demo 10.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
