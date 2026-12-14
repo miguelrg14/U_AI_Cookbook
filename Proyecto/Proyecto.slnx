@@ -20,7 +20,7 @@
   <Project Path="AICookbook.UtilityAI.csproj" />
   <Project Path="AICookbook.ProceduralGeneration.csproj" />
   <Project Path="AICookbook.Stealth.Tests.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="AICookbook.NavMesh.csproj" />
   <Project Path="AICookbook.FlowFields.csproj" />
   <Project Path="AICookbook.SteeringBehaviours.Tests.csproj" />
   <Project Path="AICookbook.ReinforcementLearning.csproj" />
@@ -35,6 +35,9 @@
   <Project Path="AICookbook.Shared.Tests.csproj" />
   <Project Path="AICookbook.Htn.Tests.csproj" />
   <Project Path="AICookbook.Director.Tests.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="AICookbook.GeneticAlgorithms.Tests.csproj" />
   <Project Path="AICookbook.ProceduralGeneration.Tests.csproj" />
+  <Project Path="AICookbook.NavMesh.Tests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

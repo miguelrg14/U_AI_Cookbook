@@ -156,6 +156,17 @@ namespace AICookbook.Menu
                 "until it peaks, then sends nothing until the survivor has rested, and sizes the next wave by what the last one " +
                 "cost. Set the skill low, then high, with each pacer: the timer overwhelms one and bores the other."),
 
+            new DemoInfo("19", "Agent · Navigation Mesh", "Navigation Mesh",
+                "A navigation mesh built from scratch: triangulate the free space, merge it into convex polygons, then A* and the funnel.",
+                "NavMesh_Agent",
+                new[] { "Left click: a new goal for the agent",
+                        "Drag an obstacle to move it  ·  Right click: turn it (the mesh is rebuilt at once)",
+                        "Right panel: triangles or polygons, Delaunay flips, the agent's radius, what to show",
+                        "G: AI debug view (the agent's polygon and corner)" },
+                "The obstacles grow by the agent's radius, so its centre can be treated as a point. The free space is cut " +
+                "into triangles and merged into convex polygons; A* picks which polygons to cross and the funnel pulls the " +
+                "line through their shared edges tight. Compare it with the path through the middles and with the shortest of all."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -264,7 +275,7 @@ namespace AICookbook.Menu
 
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
-            "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
+            "Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",

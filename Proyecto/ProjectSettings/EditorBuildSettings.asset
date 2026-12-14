@@ -68,5 +68,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/18_Director/Scenes/Director_Run.unity
     guid: 11ebd7aabcc8da2a7d84360d184051d0
+  - enabled: 1
+    path: Assets/19_NavMesh/Scenes/NavMesh_Agent.unity
+    guid: 37cfd7c467c410a1f87b3a0771de0f79
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

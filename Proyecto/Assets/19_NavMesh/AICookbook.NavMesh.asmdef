@@ -1,0 +1,16 @@
+{
+    "name": "AICookbook.NavMesh",
+    "rootNamespace": "AICookbook.NavMesh",
+    "references": [
+        "AICookbook.Shared"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
