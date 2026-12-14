@@ -91,6 +91,16 @@ namespace AICookbook.Menu
                 "into a score. Select a rabbit and watch drinking overtake eating as its thirst grows, or fleeing win the moment " +
                 "a fox appears. Raise the metabolism or add foxes to see the population react."),
 
+            new DemoInfo("13", "Camper · Goal-Oriented Action Planning", "GOAP",
+                "A camper plans its own way to stay warm, fed and rested from actions with preconditions, effects and costs.",
+                "GOAP_Camp",
+                new[] { "Right panel: needs, current plan, the search behind it and buttons that change the world",
+                        "Left drag: move a site (walking is part of every plan's cost)",
+                        "G: AI debug view (what the camper is doing)" },
+                "Nobody wrote the sequence 'take the axe, chop wood, light the fire'. A* finds it by chaining actions whose " +
+                "effects meet the next one's preconditions. Take the axe away and the camper gathers branches instead; break the " +
+                "rod and it picks berries; let the rain put the fire out and it plans again from where it stands."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -145,14 +155,15 @@ namespace AICookbook.Menu
                 "its inputs are the five sensors and its outputs the steering and the throttle."),
 
             new DemoInfo("07", "Q-Learning & SARSA in a Maze", "Reinforcement Learning",
-                "Q-Learning and SARSA learn by trial and error which way to go; watch the values spread from the goal.",
+                "Q-Learning, SARSA and two variants learn by trial and error which way to go; watch the values spread from the goal.",
                 "RL_GridWorld",
                 new[] { "Right panel: map, algorithm, parameters and speed", "Left click on a cell: wall on/off",
                         "Right click: move the goal  ·  Shift + click: move the start" },
                 "Each cell's colour is the value learned for it and the arrows are the best action found so far. " +
                 "The values spread backwards from the goal episode after episode until the cyan path is the shortest one. " +
                 "In 'Cliff walking', compare both algorithms: Q-Learning learns the risky path along the edge and " +
-                "SARSA a safer one, because it accounts for its own exploration."),
+                "SARSA a safer one, because it accounts for its own exploration. Expected SARSA learns the safe path faster; " +
+                "Double Q-Learning splits its estimates in two tables and learns more slowly."),
 
             new DemoInfo("06", "Optimizers 3D · GA · DE · PSO · CMA-ES", "Evolutionary Optimization",
                 "Five optimizers race to aim a cannon at a target in a walled yard, learning only how close each shot got.",
@@ -199,7 +210,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };
