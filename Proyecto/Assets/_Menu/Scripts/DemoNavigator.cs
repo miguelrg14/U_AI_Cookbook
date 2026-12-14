@@ -115,7 +115,7 @@ namespace AICookbook.Menu
             helpScroll = GUILayout.BeginScrollView(helpScroll, false, false, GUIStyle.none, GUI.skin.verticalScrollbar, GUIStyle.none);
             GUILayout.BeginVertical(panelStyle);
 
-            GUILayout.Label($"{currentDemo.Number}  ·  {currentDemo.Title.ToUpperInvariant()}", accentStyle);
+            GUILayout.Label(currentDemo.Title.ToUpperInvariant(), accentStyle);
             GUILayout.Label(currentDemo.Technique, titleStyle);
             GUILayout.Label(currentDemo.Description, textStyle);
 

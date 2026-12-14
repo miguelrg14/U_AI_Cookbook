@@ -250,7 +250,7 @@ namespace AICookbook.Menu
 
             // Tag and title keep their height; only the description shrinks when the card is narrow
             // The technique is the title: it is what each demo is about. The scenario goes in the tag above it
-            var tagText = CreateText(card.transform, $"{demo.Number}  ·  {demo.Title.ToUpperInvariant()}", 20, FontStyles.Bold, accentColor, TextAlignmentOptions.TopLeft);
+            var tagText = CreateText(card.transform, demo.Title.ToUpperInvariant(), 20, FontStyles.Bold, accentColor, TextAlignmentOptions.TopLeft);
             tagText.gameObject.AddComponent<LayoutElement>().minHeight = 26;
             tagText.overflowMode = TextOverflowModes.Ellipsis;
             var titleText = CreateText(card.transform, demo.Technique, 38, FontStyles.Bold, Color.white, TextAlignmentOptions.TopLeft);
