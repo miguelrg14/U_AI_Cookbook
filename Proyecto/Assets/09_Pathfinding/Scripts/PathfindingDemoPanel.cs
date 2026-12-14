@@ -38,7 +38,7 @@ namespace AICookbook.Pathfinding
             panelScroll = GUILayout.BeginScrollView(panelScroll, false, false, GUIStyle.none, GUI.skin.verticalScrollbar, GUIStyle.none);
             GUILayout.BeginVertical(panelStyle);
 
-            GUILayout.Label("Pathfinding in 3D", titleStyle);
+            GUILayout.Label("Pathfinding 3D", titleStyle);
             GUILayout.Label("Five units cross a valley to the flag. Roads are fast, grass is slower, mud and slopes are slow; water, cliffs and obstacles are blocked.", smallStyle);
             GUILayout.Space(8 * scale);
 

@@ -344,7 +344,7 @@ namespace AICookbook.Pathfinding
             panelScroll = GUILayout.BeginScrollView(panelScroll, false, false, GUIStyle.none, GUI.skin.verticalScrollbar, GUIStyle.none);
             GUILayout.BeginVertical(panelStyle);
 
-            GUILayout.Label("Pathfinding on a grid", titleStyle);
+            GUILayout.Label("Pathfinding 2D", titleStyle);
             GUILayout.Label(PathMaps.All[mapIndex].Description, smallStyle);
             GUILayout.Space(8 * scale);
 

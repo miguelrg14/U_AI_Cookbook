@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace AICookbook.Pathfinding
+namespace AICookbook.Shared
 {
     /// <summary>
     ///     Builds flat-shaded meshes with vertex colours out of triangles, boxes and prisms. Every triangle has its own

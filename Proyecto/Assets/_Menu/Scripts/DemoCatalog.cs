@@ -42,7 +42,7 @@ namespace AICookbook.Menu
         public static readonly DemoInfo[] Demos =
         {
             // Ordered by importance: the techniques games use every day first, then search and learning methods
-            new DemoInfo("09", "A* in a 3D Valley", "Pathfinding",
+            new DemoInfo("09", "Pathfinding 3D · Units in a Valley", "Pathfinding",
                 "Five units cross a valley of roads, mud, hills and a river. Move the flag or the obstacles and watch them find a new way.",
                 "PF_GridPathfinding",
                 new[] { "Left click: move the flag (drag it to keep moving)",
@@ -54,7 +54,7 @@ namespace AICookbook.Menu
                 "stick to roads and keep away from walls; Search shows how much A* explores compared with Dijkstra. " +
                 "Raise the turn distance and the units cut their corners in curves."),
 
-            new DemoInfo("09", "A* · Dijkstra · Greedy on a Grid", "Pathfinding",
+            new DemoInfo("09", "Pathfinding 2D · A* · Dijkstra · Greedy", "Pathfinding",
                 "Watch three search algorithms explore a grid you can edit, and compare how much work each one does.",
                 "PF_Grid2D",
                 new[] { "Right panel: map, algorithm, heuristic, diagonals and animation",
@@ -154,7 +154,18 @@ namespace AICookbook.Menu
                 "In 'Cliff walking', compare both algorithms: Q-Learning learns the risky path along the edge and " +
                 "SARSA a safer one, because it accounts for its own exploration."),
 
-            new DemoInfo("06", "Launch to Target", "Genetic Algorithms",
+            new DemoInfo("06", "Optimizers 3D · GA · DE · PSO · CMA-ES", "Evolutionary Optimization",
+                "Five optimizers race to aim a cannon at a target in a walled yard, learning only how close each shot got.",
+                "GA_Optimizers3D",
+                new[] { "Left click on the field: move the target",
+                        "Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom",
+                        "Right panel: the race, each optimizer's settings, wind, shots per round and speed",
+                        "G: AI debug view (the selected optimizer's best shot)" },
+                "All five get the same number of shots per round. Random search rarely hits; the genetic algorithm gets close fast; " +
+                "differential evolution and the swarm keep improving; CMA-ES reshapes its cloud of shots to the narrow band that scores. " +
+                "Move the target and watch who adapts and who has to start over."),
+
+            new DemoInfo("06", "Genetic Algorithm 2D · Launch to Target", "Genetic Algorithms",
                 "A whole population of shots fires at once and evolves, generation after generation, until it lands in the target.",
                 "GA_LaunchTarget",
                 new[] { "Left click: move the target", "Right click: move and resize the wall", "Panel: operators, mutation, population, wind" },
@@ -189,7 +200,7 @@ namespace AICookbook.Menu
         {
             "Pathfinding" or "Steering Behaviours" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" => "Deciding",
-            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Neuroevolution" => "Searching & learning",
+            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };
 
