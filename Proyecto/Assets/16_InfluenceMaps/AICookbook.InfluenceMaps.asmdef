@@ -1,0 +1,16 @@
+{
+    "name": "AICookbook.InfluenceMaps",
+    "rootNamespace": "AICookbook.InfluenceMaps",
+    "references": [
+        "AICookbook.Shared"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

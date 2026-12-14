@@ -125,6 +125,17 @@ namespace AICookbook.Menu
                 "you could be: it spreads every moment and is wiped wherever a guard looks, so the search goes to the places " +
                 "nobody has checked. Hide in a bush, or throw a stone to send them the wrong way."),
 
+            new DemoInfo("16", "Skirmish · Influence Maps", "Influence Maps",
+                "Two sides fight over five points and decide with influence maps: who controls each cell, where the front runs, where to stand.",
+                "IM_Skirmish",
+                new[] { "Left click: select a unit (its path and the positions it weighed)",
+                        "Right drag: build or knock down walls",
+                        "Right panel: the map shown, its reach and momentum, and each use of it",
+                        "G: AI debug view (what the selected unit is doing)" },
+                "Switch between influence, tension and vulnerability: the first shows who holds the ground, the last only lights " +
+                "up where both sides are strong. Select a unit near a point to see the cells its tactical query scored. Wall off " +
+                "a route and watch the influence and the paths go round. Turn off safe paths and units walk across enemy ground."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -234,7 +245,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };

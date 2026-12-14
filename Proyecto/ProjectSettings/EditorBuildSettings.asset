@@ -59,5 +59,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/15_Stealth/Scenes/Stealth_Guards.unity
     guid: 04a198ae16a08f3580b724b0c3d5ed3e
+  - enabled: 1
+    path: Assets/16_InfluenceMaps/Scenes/IM_Skirmish.unity
+    guid: 675790171ebaef70f715a0c887df0f5a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
