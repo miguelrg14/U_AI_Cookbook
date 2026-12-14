@@ -14,12 +14,12 @@ Eleven classic game AI techniques implemented in Unity (C#), all in one project 
 
 | # | Technique | Demo | What to try |
 |---|-----------|------|-------------|
-| 01 | Behaviour Trees | Zombie infection | Click a citizen to infect it and watch the infection spread |
-| 02 | Decision Trees | Predator & prey | Watch the prey's stamina decide between fleeing, watching and resting |
-| 03 | Finite State Machines | Predator & prey | Same scenario as 02, driven by states and transitions instead |
-| 04 | Procedural Generation | Perlin noise terrain | A terrain mesh built vertex by vertex at runtime |
+| 01 | Behaviour Trees | Zombie infection | Infect a citizen and watch each node of the trees succeed, fail or keep running as the outbreak spreads |
+| 02 | Decision Trees | Predator & prey | Right click an agent to follow the yes/no path its tree takes every frame |
+| 03 | Finite State Machines | Predator & prey | Same hunt as 02, with the live state diagram and the conditions of every transition |
+| 04 | Noise · Cellular automata · Wave function collapse | Three map generators | Switch generator, turn its knobs and step it to see how each one builds a map |
 | 05 | Minimax · Negamax α-β · Aspiration | Connect Four | Pit the algorithms against each other and press **G** to compare positions searched and time |
-| 06 | Genetic Algorithms | Launch to target | Shots evolve through selection, crossover and mutation until they hit |
+| 06 | Genetic Algorithms | Launch to target | The whole population fires at once; move the target or the wall and watch it adapt on the fitness map |
 | 07 | Q-Learning · SARSA | Maze and cliff walking | Draw walls, move the goal and watch the values spread from it |
 | 08 | Steering Behaviours | Flocking | Change the weight of each boid rule live, unleash a predator or lead the flock with the mouse |
 | 09 | A* · Dijkstra · Greedy | Grid pathfinding | Draw walls and mud, then compare how many cells each algorithm expands and what its path costs |
@@ -30,11 +30,11 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 
 | 01 · Behaviour trees | 02 · Decision trees |
 |---|---|
-| ![Zombies chase the citizens and the infection spreads](docs/media/01_behaviour_trees.gif) | ![A hunter chases the prey, which flees or rests depending on its stamina](docs/media/02_decision_trees.gif) |
+| ![Zombies chase the citizens while the panel shows the behaviour tree of one of each](docs/media/01_behaviour_trees.png) | ![Hunters chase the prey while the panel highlights the path through each decision tree](docs/media/02_decision_trees.png) |
 | **03 · Finite state machines** | **04 · Procedural generation** |
-| ![The same predator and prey scenario driven by state machines](docs/media/03_state_machines.gif) | ![A terrain mesh generated with Perlin noise](docs/media/04_procedural_generation.jpg) |
+| ![The same hunt driven by state machines, with the live state diagrams in the panel](docs/media/03_state_machines.png) | ![A road network half built by wave function collapse](docs/media/04_procedural_generation.png) |
 | **05 · Adversarial search** | **06 · Genetic algorithms** |
-| ![Minimax and Negamax play Connect Four, with the cost of each decision in the panel](docs/media/05_adversarial_search.png) | ![Generations of shots evolve until they hit the target](docs/media/06_genetic_algorithms.gif) |
+| ![Minimax and Negamax play Connect Four, with the cost of each decision in the panel](docs/media/05_adversarial_search.png) | ![A generation of shots arcs over the wall into the target, with the fitness map and chart in the panel](docs/media/06_genetic_algorithms.png) |
 | **07 · Q-Learning and SARSA** | **08 · Steering behaviours** |
 | ![The agent learns the maze and the values spread from the goal](docs/media/07_reinforcement_learning.gif) | ![Boids flock around the obstacles](docs/media/08_steering_behaviours.png) |
 | **09 · Pathfinding** | **10 · Utility AI** |
@@ -42,17 +42,19 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 | **11 · Neuroevolution** | |
 | ![Evolved cars race around the circuit, showing their sensors and the network of the leader](docs/media/11_neuroevolution.png) | |
 
-The longer demos are sped up: genetic algorithms ×3 and reinforcement learning ×5.
+The reinforcement learning clip is sped up ×5.
 
 ## Highlights
 
+- **Procedural generation (04).** Three generators on one panel, each written from scratch: fractal Perlin noise cut into biomes (every cell is computed alone), a cave-carving cellular automaton (every cell copies its neighbours) and wave function collapse with 16 road tiles (each choice rules out what can't fit next to it, so every road ends up connected). Tests check that WFC always finishes with a consistent map and that the automaton removes isolated cells.
 - **Adversarial search (05).** Minimax, Negamax with alpha-beta pruning and aspiration windows share one board model and one symmetric evaluation function. Tests check that all three pick a move with the same value on random positions, and that alpha-beta searches far fewer positions to get it.
 - **Reinforcement learning (07).** Tabular Q-Learning and SARSA on an editable grid, with a value heatmap, the greedy policy, a learning curve and live α/γ/ε controls. The cliff-walking map reproduces the textbook result (Sutton & Barto, example 6.6): Q-Learning learns the shortest path along the edge, while SARSA learns a safer route and earns more reward while it keeps exploring.
 - **Steering behaviours (08).** Reynolds' boids from scratch: seek, flee, arrive, pursuit, wander, obstacle avoidance and the three flocking rules, combined as weighted forces. A spatial grid keeps the neighbour search linear, so a few hundred boids run in the browser on the CPU. The debug view breaks down every force acting on the selected boid.
 - **Pathfinding (09).** A*, Dijkstra and greedy best-first are one best-first search with a different priority, on a binary heap. The search can be animated one expansion at a time, and tests check against Dijkstra on random grids that A* with an admissible heuristic always finds the cheapest path while expanding no more cells, and that Manhattan with diagonals breaks that guarantee.
 - **Utility AI (10).** Each action is a set of considerations (an input through a response curve) multiplied into a score, with the compensation factor for actions with many considerations and inertia against dithering. The panel shows why the selected animal does what it does.
+- **Genetic algorithms (06).** A problem-independent real-coded GA (tournament, roulette or truncation selection, blend or uniform crossover, gaussian mutation, elitism) learns to lob a ball over a wall and under a roof. The panel maps the whole search space with the population on it, so selection, convergence and lost diversity are visible.
 - **Neuroevolution (11).** A small feed-forward network (6-6-2, tanh) drives each car from five distance sensors; a genetic algorithm with elitism, tournament selection, uniform crossover and gaussian mutation evolves the weights. No training data and no gradients.
-- **Shared agent architecture (01–03).** The three agent demos are built from the same pieces: stats, a two-range target detector with hysteresis so agents don't flicker between behaviours, a motor and a wander routine. Only the decision layer changes between them (behaviour tree, decision tree or state machine).
+- **Shared agent architecture (01–03).** The three agent demos are built from the same pieces: stats, a two-range target detector with hysteresis so agents don't flicker between behaviours, a motor and a wander routine. Only the decision layer changes between them (behaviour tree, decision tree or state machine), and each one draws its decision live in the panel: the result of every behaviour tree node, the path through the decision tree, the state diagram with the conditions of each transition.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace. Demos only depend on `AICookbook.Shared`, never on each other.
 - **Tested and built automatically.** EditMode tests run on every push with GitHub Actions ([GameCI](https://game.ci)), and pushes to `main` build the WebGL player and publish it to GitHub Pages.
 
@@ -101,15 +103,15 @@ Documentacion/                  Original course reports (Spanish) and the origin
 AICookbook.Menu                   ─┐
 AICookbook.BehaviourTrees         ─┤
 AICookbook.DecisionTrees          ─┤
-AICookbook.FiniteStateMachines    ─┼─►  AICookbook.Shared
-AICookbook.Minimax                ─┤
+AICookbook.FiniteStateMachines    ─┤
+AICookbook.Minimax                ─┼─►  AICookbook.Shared
 AICookbook.ReinforcementLearning  ─┤
 AICookbook.SteeringBehaviours     ─┤
 AICookbook.Pathfinding            ─┤
 AICookbook.UtilityAI              ─┤
-AICookbook.Neuroevolution         ─┘
-
-AICookbook.ProceduralGeneration, AICookbook.GeneticAlgorithms: standalone
+AICookbook.Neuroevolution         ─┤
+AICookbook.ProceduralGeneration   ─┤
+AICookbook.GeneticAlgorithms      ─┘
 ```
 
 **Adding a demo:** create its folder with its own `.asmdef` (referencing `AICookbook.Shared` if needed), add its scene to the Build Profile scene list and register it in `Assets/_Menu/Scripts/DemoCatalog.cs`.
@@ -120,7 +122,8 @@ These demos started as assignments for the game AI course of my degree in game d
 
 - Rewrote Connect Four from scratch: rules, players and the drawn board, and a search that simulates the opponent's replies with a symmetric evaluation function (the original did neither).
 - Replaced the framework and assets the course provided with my own code and assets.
-- Fixed a bug in the BLX-α crossover interval of the genetic algorithm.
+- Rebuilt the procedural generation demo (originally a single Perlin noise mesh) as three generators compared side by side, and the genetic algorithm demo as a general GA with a visible population, a fitness map and live operators.
+- Rebuilt the zombie infection demo on a real behaviour tree, and made demos 01 to 03 draw their decisions live in the panel.
 - Fixed decision tree bugs: a hunter condition that always returned false, and the wrong prey being removed after a kill.
 - Ported the reinforcement learning assignment from a console application to an interactive Unity demo and added SARSA next to Q-Learning.
 - Extracted the code the demos had in common into a shared assembly, and added the menu, help panels, debug view, tests and CI.
@@ -128,6 +131,7 @@ These demos started as assignments for the game AI course of my degree in game d
 ## References
 
 - Craig Reynolds, [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/) (GDC 1999): the steering forces and flocking rules of demo 08.
+- Maxim Gumin, [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (2016): the algorithm behind the road generator of demo 04 (the implementation here is my own, with simple tiles).
 - Hart, Nilsson and Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (1968): A* in demo 09.
 - Dave Mark, "Building a Better Centaur: AI at Massive Scale" (GDC 2015): considerations, response curves and the compensation factor of demo 10.
 

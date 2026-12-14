@@ -54,18 +54,20 @@ namespace AICookbook.Menu
                 "in 'Trap' compare how many cells A* and Dijkstra expand to find the same path."),
 
             new DemoInfo("01", "Zombie Infection", "Behaviour Trees",
-                "Citizens flee and zombies chase the closest target they detect. Click a citizen to infect it.",
+                "Citizens and zombies decide with behaviour trees: watch each node succeed, fail or keep running as the outbreak spreads.",
                 "BT_ZombieInfection",
-                new[] { "Left click on a citizen: infect it", DebugView, FreeCamera },
-                "Zombies chase the closest citizen in range and citizens run away from the closest zombie. " +
-                "With nobody around, both wander. Every citizen a zombie touches becomes a zombie too."),
+                new[] { "Left click a citizen: infect it", "Right click an agent: show its tree in the panel", DebugView, FreeCamera },
+                "Citizens run from zombies until they are out of breath; then the Escape branch fails and they stop to recover, " +
+                "which is when zombies catch them. A zombie that loses a citizen goes to where it last saw it before wandering again. " +
+                "In the panel, the higher a branch is in its tree, the sooner it gets its chance."),
 
             new DemoInfo("03", "Predator & Prey", "Finite State Machines",
-                "The same scenario driven by state machines, with visual feedback of the current state of each agent.",
+                "The same hunt driven by state machines: watch the state diagram of a hunter and a prey change live.",
                 "FSM_Hunting",
-                new[] { DebugView, FreeCamera },
-                "The icon above each agent is its current state. Compare it with demo 02: here behaviour only changes " +
-                "through explicit transitions. Prey also watch each other, so when one escapes nearby ones panic."),
+                new[] { "Right click an agent: show its state machine in the panel", DebugView, FreeCamera },
+                "The filled circle is the current state and the bright arrows are the transitions it checks this frame; " +
+                "under the diagram, each condition turns green when it holds. Compare it with demo 02: here behaviour only " +
+                "changes through explicit transitions. Prey also watch each other, so when one flees nearby ones panic."),
 
             new DemoInfo("10", "Rabbits & Foxes", "Utility AI",
                 "Animals score every action from their hunger, thirst, tiredness and danger, and do the best one.",
@@ -88,12 +90,12 @@ namespace AICookbook.Menu
                 "In Predator mode the hunter aims where its prey will be, not where it is, and the flock splits and joins again."),
 
             new DemoInfo("02", "Predator & Prey", "Decision Trees",
-                "Hunters and prey decide whether to chase, flee, wander or rest depending on stamina and distance.",
+                "Hunters and prey answer a tree of yes/no questions every frame: see the path each one takes, live.",
                 "DT_Hunting",
-                new[] { DebugView, FreeCamera },
-                "The icon above each agent is the action its decision tree picked this frame. " +
-                "Watch the stamina bars: an agent that runs out of stamina must rest until it is full again, " +
-                "which gives the prey a chance to escape."),
+                new[] { "Right click an agent: show its tree in the panel", DebugView, FreeCamera },
+                "The panel highlights the questions asked this frame, their answers and the action they lead to; the icon " +
+                "above each agent is that action. Watch the stamina bars: an agent that runs out of stamina must rest " +
+                "until it is full again, which gives the prey a chance to escape."),
 
             new DemoInfo("05", "Connect Four · Minimax, Negamax, Aspiration", "Adversarial Search",
                 "Choose human or AI players and pit the search algorithms against each other.",
@@ -126,18 +128,20 @@ namespace AICookbook.Menu
                 "SARSA a safer one, because it accounts for its own exploration."),
 
             new DemoInfo("06", "Launch to Target", "Genetic Algorithms",
-                "A population of shots evolves through selection, crossover and mutation until it hits the target.",
+                "A whole population of shots fires at once and evolves, generation after generation, until it lands in the target.",
                 "GA_LaunchTarget",
-                new[] { "Space: shoot with the best individual found so far" },
-                "Every shot is an individual: two angles and a strength. After each generation the best ones are selected, " +
-                "crossed and mutated, so shots land closer and closer to the target."),
+                new[] { "Left click: move the target", "Right click: move and resize the wall", "Panel: operators, mutation, population, wind" },
+                "Each shot is two genes, angle and speed. The wall stops the flat shots and the roof the high ones, so only " +
+                "a narrow band of arcs gets in. Watch the white dots on the search-space map gather on the green band, and " +
+                "the diversity fall as they do. Move the target and the population has to find its way again."),
 
-            new DemoInfo("04", "Perlin Noise Terrain", "Procedural Generation",
-                "A terrain mesh generated at runtime using Perlin noise.",
+            new DemoInfo("04", "Three Map Generators", "Procedural Generation",
+                "The same map made three ways: fractal noise, a cave-carving cellular automaton and wave function collapse.",
                 "PCG_ProceduralGeneration",
-                new[] { FreeCamera },
-                "The mesh is built vertex by vertex when the scene starts: a grid whose heights come from Perlin noise, " +
-                "joined into triangles. Fly close to see its shape."),
+                new[] { "Panel: switch generator, change its parameters, step it", "Point at a cell: see its values" },
+                "Noise decides every cell on its own from its coordinates; the automaton lets each cell copy its neighbours " +
+                "until caverns appear; wave function collapse fixes road tiles one at a time and rules out whatever can't " +
+                "fit next to them, so every road ends up connected."),
         };
 
         /// <summary>
