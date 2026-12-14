@@ -42,10 +42,19 @@ namespace AICookbook.BehaviourTrees
             if (randmRotateOnStart)
                 transform.Rotate(transform.up * Random.Range(-180, 180));
         }
+        /// <summary>
+        ///     State icon shown above the agent, always facing the camera
+        /// </summary>
+        [Header("State icons")]
+        [SerializeField] Sprite wanderIcon;
+        [SerializeField] Sprite fleeIcon;
+        StateIcon stateIcon;
+
         void Awake()
         {
             rb = GetComponent<Rigidbody>();
             targetDetector = GetComponent<TargetDetector_Citizen>();
+            if (!TryGetComponent(out stateIcon)) stateIcon = gameObject.AddComponent<StateIcon>();
         }
         /// <summary>
         ///     Target - Action control methods
@@ -68,11 +77,13 @@ namespace AICookbook.BehaviourTrees
             if (target == null)
             {
                 currentBehaviour = "Wander";
+                stateIcon.Show(wanderIcon);
                 ChillRoutineLogic();
                 return;
             }
 
             currentBehaviour = "Flee zombie";
+            stateIcon.Show(fleeIcon);
             MoveOnOppositeDirectionToZombie();
         }
 

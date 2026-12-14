@@ -313,6 +313,8 @@ MonoBehaviour:
   movementSpeed: 200
   maxSpeed: 10
   randmRotateOnStart: 1
+  wanderIcon: {fileID: 21300000, guid: 23fb8aa17d329cc45ba42ee9c5bb3800, type: 3}
+  fleeIcon: {fileID: 21300000, guid: 8048958822b52ca4f8ce1bc61ae78bf8, type: 3}
 --- !u!114 &4300389519547867013
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -42,10 +42,19 @@ namespace AICookbook.BehaviourTrees
         /// </summary>
         readonly WanderRoutine wander = new WanderRoutine();
 
+        /// <summary>
+        ///     State icon shown above the agent, always facing the camera
+        /// </summary>
+        [Header("State icons")]
+        [SerializeField] Sprite wanderIcon;
+        [SerializeField] Sprite chaseIcon;
+        StateIcon stateIcon;
+
         void Awake()
         {
             rb = GetComponent<Rigidbody>();
             targetDetectorZombie = GetComponent<TargetDetector_Zombie>();
+            if (!TryGetComponent(out stateIcon)) stateIcon = gameObject.AddComponent<StateIcon>();
         }
         void Start()
         {
@@ -73,11 +82,13 @@ namespace AICookbook.BehaviourTrees
             if (target == null)
             {
                 currentBehaviour = "Wander";
+                stateIcon.Show(wanderIcon);
                 ChillRoutineLogic();
                 return;
             }
 
             currentBehaviour = "Chase citizen";
+            stateIcon.Show(chaseIcon);
             MoveTowardsCitizen();        
         }
 
