@@ -1,217 +1,197 @@
 // Miguel Rodríguez Gallego
-using System.Collections.Generic;
-using System.Linq;
+using System;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace AICookbook.GeneticAlgorithms.Tests
 {
-    /// <summary>
-    ///     Tests of the genetic algorithm without the scene: fitness is computed here as the distance
-    ///     from each individual's genes to a known ideal shot, instead of actually shooting.
-    /// </summary>
+    /// <summary> The genetic algorithm on its own (with simple fitness functions) and on the launch problem </summary>
     public class GeneticAlgorithmTests
     {
-        const int PopulationSize = 10;
-
-        // Valid gene ranges of a random individual
-        const float MinX = 0f, MaxX = 90f;
-        const float MinY = -45f, MaxY = 45f;
-        const float MinStrength = 0f, MaxStrength = 12f;
-
-        [SetUp]
-        public void SetUp() => Random.InitState(1234); // reproducible runs
-
-        static GeneticAlgorithm Create(int generations = 5,
-                                       Selections selection = Selections.ranking,
-                                       Crossovers crossover = Crossovers.real_uniform,
-                                       Mutations mutation = Mutations.uniform)
-            => new GeneticAlgorithm(generations, PopulationSize, selection, crossover, mutation);
-
-        /// <summary> Lower is better, like the distance to the target in the demo </summary>
-        static float DistanceToIdealShot(Individual individual)
-            => Mathf.Abs(individual.xDegree - 45f) + Mathf.Abs(individual.yDegree - 0f) + Mathf.Abs(individual.strength - 6f) * 5f;
-
-        static void AssertGenesInRange(Individual individual)
+        /// <summary> Best at genes (0.3, 0.7): 1 there, lower further away </summary>
+        static float Peak(float[] genes)
         {
-            Assert.That(individual.xDegree, Is.InRange(MinX, MaxX), "xDegree");
-            Assert.That(individual.yDegree, Is.InRange(MinY, MaxY), "yDegree");
-            Assert.That(individual.strength, Is.InRange(MinStrength, MaxStrength), "strength");
-        }
-
-        // ---------------------------------------------------------------- population
-
-        [Test]
-        public void RandomPopulation_HasRequestedSize_AndValidGenes()
-        {
-            var ga = Create();
-
-            Assert.AreEqual(PopulationSize, ga.Population.Count);
-            foreach (var individual in ga.Population)
-                AssertGenesInRange(individual);
+            float dx = genes[0] - 0.3f, dy = genes[1] - 0.7f;
+            return 1f - (float)Math.Sqrt(dx * dx + dy * dy);
         }
 
         [Test]
-        public void GetFittest_ReturnsLowestFitness()
+        public void RandomPopulation_HasTheRequestedSizeAndGenesInRange()
         {
-            var ga = Create();
-            for (int i = 0; i < ga.Population.Count; i++)
-                ga.Population[i].fitness = 100 - i * 7; // last one is the best
-            Individual best = ga.Population.Last();
-
-            Assert.AreSame(best, ga.GetFittest());
-        }
-
-        // ---------------------------------------------------------------- selection
-
-        [Test]
-        public void RankingSelection_PicksTheTwoBest()
-        {
-            var ga = Create();
-            for (int i = 0; i < ga.Population.Count; i++)
-                ga.Population[i].fitness = Random.Range(0f, 100f);
-            var expected = ga.Population.OrderBy(individual => individual.fitness).Take(2).ToList();
-
-            ga.Population.Sort(); // the algorithm sorts at the end of every generation
-            ga.Selection_Ranking();
-
-            Assert.AreSame(expected[0], ga.ind1);
-            Assert.AreSame(expected[1], ga.ind2);
-        }
-
-        [Test]
-        public void TournamentSelection_PicksParentsFromThePopulation()
-        {
-            var ga = Create();
-
-            for (int run = 0; run < 50; run++)
+            var ga = new GeneticAlgorithm(30, 3, 1);
+            Assert.AreEqual(30, ga.Population.Count);
+            foreach (var genome in ga.Population)
             {
-                ga.Selection_Tournament();
-                CollectionAssert.Contains(ga.Population, ga.ind1);
-                CollectionAssert.Contains(ga.Population, ga.ind2);
+                Assert.AreEqual(3, genome.Genes.Length);
+                foreach (float gene in genome.Genes) Assert.That(gene, Is.InRange(0f, 1f));
             }
         }
 
-        // ---------------------------------------------------------------- crossover
-
         [Test]
-        public void UniformCrossover_SwapsGenes_ReplacingTheWorstTwo()
+        public void Evaluate_SortsBestFirstAndRecordsHistory()
         {
-            var ga = Create();
-            ga.ind1 = new Individual(10f, 20f, 3f);
-            ga.ind2 = new Individual(80f, -30f, 9f);
-
-            ga.Crossover_Real_Uniform();
-
-            Assert.AreEqual(PopulationSize, ga.Population.Count);
-            Individual child1 = ga.Population[PopulationSize - 2];
-            Individual child2 = ga.Population[PopulationSize - 1];
-            Assert.AreEqual((10f, -30f, 9f), (child1.xDegree, child1.yDegree, child1.strength));
-            Assert.AreEqual((80f, 20f, 3f), (child2.xDegree, child2.yDegree, child2.strength));
+            var ga = new GeneticAlgorithm(20, 2, 2);
+            ga.Evaluate(Peak);
+            for (int i = 1; i < ga.Population.Count; i++)
+                Assert.GreaterOrEqual(ga.Population[i - 1].Fitness, ga.Population[i].Fitness);
+            Assert.AreEqual(1, ga.BestHistory.Count);
+            Assert.AreEqual(ga.Population[0].Fitness, ga.BestHistory[0]);
+            Assert.LessOrEqual(ga.MeanHistory[0], ga.BestHistory[0]);
         }
 
         [Test]
-        public void BlendCrossover_ChildGenesStayInsideTheBlendInterval()
+        public void NextGeneration_RequiresEvaluation()
         {
-            var ga = Create(crossover: Crossovers.real_combined);
-            float a = 20f, b = 60f;
-            float d = b - a;
-
-            for (int run = 0; run < 500; run++)
-            {
-                ga.ind1 = new Individual(a, -10f, 2f);
-                ga.ind2 = new Individual(b, 30f, 10f);
-                ga.Crossover_Real_Combined();
-
-                Individual child = ga.Population.Last();
-                Assert.That(child.xDegree, Is.InRange(a - GeneticAlgorithm.BlendAlpha * d, b + GeneticAlgorithm.BlendAlpha * d));
-                Assert.AreEqual(PopulationSize, ga.Population.Count);
-            }
-        }
-
-        /// <summary>
-        ///     Regression test: the interval used to be [min - alpha*d, max - alpha*d], so a child could
-        ///     never get past the higher parent and the search was biased towards low values.
-        /// </summary>
-        [Test]
-        public void BlendCrossover_ExploresBeyondBothParents()
-        {
-            var ga = Create(crossover: Crossovers.real_combined);
-            float a = 20f, b = 60f;
-            int belowBoth = 0, aboveBoth = 0;
-
-            for (int run = 0; run < 500; run++)
-            {
-                ga.ind1 = new Individual(a, 0f, 6f);
-                ga.ind2 = new Individual(b, 0f, 6f);
-                ga.Crossover_Real_Combined();
-
-                float x = ga.Population.Last().xDegree;
-                if (x < a) belowBoth++;
-                if (x > b) aboveBoth++;
-            }
-
-            Assert.Greater(belowBoth, 0, "No child below the lower parent");
-            Assert.Greater(aboveBoth, 0, "No child above the higher parent");
-        }
-
-        // ---------------------------------------------------------------- mutation
-
-        [Test]
-        public void Mutation_KeepsGenesInValidRanges([Values] Mutations mutation)
-        {
-            var ga = Create(mutation: mutation);
-
-            for (int run = 0; run < 1000; run++)
-            {
-                if (mutation == Mutations.uniform) ga.Mutation_Uniform();
-                else ga.Mutation_Swap();
-            }
-
-            foreach (var individual in ga.Population)
-                AssertGenesInRange(individual);
-        }
-
-        // ---------------------------------------------------------------- whole algorithm
-
-        [Test]
-        public void GetNext_ReturnsEveryIndividualOfEveryGeneration_ThenNull()
-        {
-            const int generations = 3;
-            var ga = Create(generations);
-            int evaluated = 0;
-
-            Individual individual;
-            while ((individual = ga.GetNext()) != null)
-            {
-                individual.fitness = DistanceToIdealShot(individual);
-                evaluated++;
-                Assert.Less(evaluated, 10000, "GetNext never finished");
-            }
-
-            Assert.AreEqual(PopulationSize * generations, evaluated);
-            Assert.AreEqual(PopulationSize, ga.Population.Count);
+            var ga = new GeneticAlgorithm(10, 2, 3);
+            Assert.Throws<InvalidOperationException>(ga.NextGeneration);
         }
 
         [Test]
-        public void Evolution_ImprovesTheAveragePopulation()
+        public void Elites_SurviveUnchanged()
         {
-            const int generations = 40;
-            var ga = Create(generations, Selections.ranking, Crossovers.real_uniform, Mutations.uniform);
-            var fitnessByGeneration = new Dictionary<int, List<float>>();
+            var ga = new GeneticAlgorithm(20, 2, 4) { Elites = 2, MutationRate = 1f };
+            ga.Evaluate(Peak);
+            var best = (float[])ga.Population[0].Genes.Clone();
+            ga.NextGeneration();
+            CollectionAssert.AreEqual(best, ga.Population[0].Genes);
+            Assert.AreEqual(2, ga.Generation);
+        }
 
-            Individual individual;
-            while ((individual = ga.GetNext()) != null)
+        [Test]
+        public void PopulationSize_ChangesOnTheNextGeneration()
+        {
+            var ga = new GeneticAlgorithm(20, 2, 5);
+            ga.PopulationSize = 35;
+            Assert.AreEqual(20, ga.Population.Count);
+            ga.Evaluate(Peak);
+            ga.NextGeneration();
+            Assert.AreEqual(35, ga.Population.Count);
+        }
+
+        [TestCase(SelectionMethod.Tournament)]
+        [TestCase(SelectionMethod.Roulette)]
+        [TestCase(SelectionMethod.Truncation)]
+        public void EverySelection_ClimbsToThePeak(SelectionMethod selection)
+        {
+            var ga = new GeneticAlgorithm(30, 2, 6) { Selection = selection };
+            ga.Evaluate(Peak);
+            float first = ga.MeanHistory[0];
+            for (int i = 0; i < 40; i++)
             {
-                individual.fitness = DistanceToIdealShot(individual);
-                if (!fitnessByGeneration.TryGetValue(ga.Generation, out var list))
-                    fitnessByGeneration[ga.Generation] = list = new List<float>();
-                list.Add(individual.fitness);
+                ga.NextGeneration();
+                ga.Evaluate(Peak);
             }
+            Assert.Greater(ga.BestEver.Fitness, 0.97f);
+            Assert.Greater(ga.MeanHistory[ga.MeanHistory.Count - 1], first, "the population as a whole got better");
+        }
 
-            float first = fitnessByGeneration[1].Average();
-            float last = fitnessByGeneration[generations].Average();
-            Assert.Less(last, first, $"Average fitness went from {first:F1} to {last:F1}");
+        [Test]
+        public void Selection_PrefersTheFittest()
+        {
+            var ga = new GeneticAlgorithm(20, 2, 7) { Selection = SelectionMethod.Tournament, TournamentSize = 4 };
+            ga.Evaluate(Peak);
+            float median = ga.Population[ga.Population.Count / 2].Fitness;
+            int above = 0;
+            for (int i = 0; i < 500; i++) if (ga.Select().Fitness >= median) above++;
+            Assert.Greater(above, 400);
+        }
+
+        [Test]
+        public void UniformCrossover_OnlyCopiesParentGenes()
+        {
+            var ga = new GeneticAlgorithm(4, 5, 8) { Crossover = CrossoverMethod.Uniform };
+            var a = new Genome(new[] { 0f, 0f, 0f, 0f, 0f });
+            var b = new Genome(new[] { 1f, 1f, 1f, 1f, 1f });
+            var child = ga.Cross(a, b);
+            foreach (float gene in child.Genes) Assert.That(gene == 0f || gene == 1f);
+        }
+
+        [Test]
+        public void BlendCrossover_StaysNearTheParents()
+        {
+            var ga = new GeneticAlgorithm(4, 1, 9) { Crossover = CrossoverMethod.Blend, BlendAlpha = 0.5f };
+            var a = new Genome(new[] { 0.4f });
+            var b = new Genome(new[] { 0.6f });
+            for (int i = 0; i < 200; i++)
+                Assert.That(ga.Cross(a, b).Genes[0], Is.InRange(0.3f, 0.7f));
+        }
+
+        [Test]
+        public void Mutation_KeepsGenesInRange()
+        {
+            var ga = new GeneticAlgorithm(4, 3, 10) { MutationRate = 1f, MutationStrength = 2f };
+            var genome = new Genome(new[] { 0.01f, 0.5f, 0.99f });
+            for (int i = 0; i < 100; i++)
+            {
+                ga.Mutate(genome);
+                foreach (float gene in genome.Genes) Assert.That(gene, Is.InRange(0f, 1f));
+            }
+        }
+
+        [Test]
+        public void Diversity_DropsWhenThePopulationConverges()
+        {
+            var ga = new GeneticAlgorithm(30, 2, 11) { MutationRate = 0.02f };
+            float start = ga.Diversity();
+            for (int i = 0; i < 30; i++)
+            {
+                ga.Evaluate(Peak);
+                ga.NextGeneration();
+            }
+            Assert.Less(ga.Diversity(), start * 0.5f);
+        }
+
+        [Test]
+        public void SameSeed_SameEvolution()
+        {
+            var a = new GeneticAlgorithm(20, 2, 12);
+            var b = new GeneticAlgorithm(20, 2, 12);
+            for (int i = 0; i < 5; i++)
+            {
+                a.Evaluate(Peak); a.NextGeneration();
+                b.Evaluate(Peak); b.NextGeneration();
+            }
+            for (int i = 0; i < 20; i++) CollectionAssert.AreEqual(a.Population[i].Genes, b.Population[i].Genes);
+        }
+
+        [Test]
+        public void Launch_TheWallStopsFlatShots()
+        {
+            var world = new LaunchWorld();
+            var shot = world.Fire(15f, 25f);
+            Assert.IsTrue(shot.HitWall);
+            Assert.IsFalse(shot.Hit);
+        }
+
+        [Test]
+        public void Launch_SomeArcHitsTheTarget()
+        {
+            var world = new LaunchWorld();
+            bool any = false;
+            for (int a = 0; a <= 100 && !any; a++)
+            for (int s = 0; s <= 100 && !any; s++)
+                any = world.Fire(new[] { a / 100f, s / 100f }).Hit;
+            Assert.IsTrue(any);
+        }
+
+        [Test]
+        public void Launch_FitnessIsOneOnTheBullseyeAndLowerAway()
+        {
+            Assert.AreEqual(1f, LaunchWorld.Fitness(new Shot { Miss = 0f }), 1e-5f);
+            Assert.Less(LaunchWorld.Fitness(new Shot { Miss = 5f }), LaunchWorld.Fitness(new Shot { Miss = 1f }));
+        }
+
+        [Test]
+        public void Launch_TheAlgorithmLearnsToHit()
+        {
+            var world = new LaunchWorld();
+            var ga = new GeneticAlgorithm(30, 2, 1);
+            for (int i = 0; i < 40; i++)
+            {
+                ga.Evaluate(world.Fitness);
+                ga.NextGeneration();
+            }
+            ga.Evaluate(world.Fitness);
+            Assert.IsTrue(world.Fire(ga.BestEver.Genes).Hit);
         }
     }
 }

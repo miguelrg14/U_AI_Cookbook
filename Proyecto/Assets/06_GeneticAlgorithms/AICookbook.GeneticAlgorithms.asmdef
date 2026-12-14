@@ -2,8 +2,7 @@
     "name": "AICookbook.GeneticAlgorithms",
     "rootNamespace": "AICookbook.GeneticAlgorithms",
     "references": [
-        "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "AICookbook.Shared"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
