@@ -54,6 +54,17 @@ namespace AICookbook.Menu
                 "stick to roads and keep away from walls; Search shows how much A* explores compared with Dijkstra. " +
                 "Raise the turn distance and the units cut their corners in curves."),
 
+            new DemoInfo("09", "A* · Dijkstra · Greedy on a Grid", "Pathfinding",
+                "Watch three search algorithms explore a grid you can edit, and compare how much work each one does.",
+                "PF_Grid2D",
+                new[] { "Right panel: map, algorithm, heuristic, diagonals and animation",
+                        "Left drag: walls  ·  Shift + left drag: mud  ·  Right drag: erase",
+                        "Drag the green and yellow cells: move start and goal",
+                        "G: AI debug view (g, h and f of the cell under the mouse)" },
+                "The three algorithms are the same loop with a different priority: Dijkstra expands the cheapest cell so far, " +
+                "Greedy the one that looks closest to the goal and A* adds both. In 'Swamp' Greedy wades through the mud; " +
+                "in 'Trap' compare how many cells A* and Dijkstra expand to find the same path."),
+
             new DemoInfo("01", "Zombie Infection", "Behaviour Trees",
                 "Citizens and zombies decide with behaviour trees: watch each node succeed, fail or keep running as the outbreak spreads.",
                 "BT_ZombieInfection",

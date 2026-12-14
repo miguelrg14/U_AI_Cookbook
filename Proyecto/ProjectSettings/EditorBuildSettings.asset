@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/09_Pathfinding/Scenes/PF_GridPathfinding.unity
     guid: 6abb2e5d54bf70bdd53238289f990011
   - enabled: 1
+    path: Assets/09_Pathfinding/Scenes/PF_Grid2D.unity
+    guid: a928f305fa5f85ee77a9d0778865cc29
+  - enabled: 1
     path: Assets/10_UtilityAI/Scenes/UAI_Ecosystem.unity
     guid: faa1079ab5aa7ce39e4fd5c8566cfbd3
   - enabled: 1

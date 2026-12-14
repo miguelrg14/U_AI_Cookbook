@@ -13,6 +13,14 @@ namespace AICookbook.Pathfinding
         Water,
     }
 
+    /// <summary> What a cell of a flat grid is, for grids drawn by hand: free ground (cost 1), mud or a wall </summary>
+    public enum Terrain : byte
+    {
+        Free,
+        Mud,
+        Wall,
+    }
+
     /// <summary> Why a cell cannot be walked on </summary>
     public enum Blocked : byte
     {
@@ -75,6 +83,7 @@ namespace AICookbook.Pathfinding
         readonly Blocked[] blocked;
         readonly float[] baseCost;
         readonly float[] cost;
+        bool dirty;
 
         public int Rows { get; }
         public int Columns { get; }
@@ -84,14 +93,17 @@ namespace AICookbook.Pathfinding
         /// <summary> Allow diagonal moves (never cutting the corner of a blocked cell) </summary>
         public bool AllowDiagonals { get; set; } = true;
 
+        float maxSlope = 30f, slopeCost = 0.05f;
+        int blurRadius;
+
         /// <summary> Steepest slope that can be walked, in degrees </summary>
-        public float MaxSlope { get; set; } = 30f;
+        public float MaxSlope { get => maxSlope; set { maxSlope = value; dirty = true; } }
 
         /// <summary> Extra cost per degree of slope </summary>
-        public float SlopeCost { get; set; } = 0.05f;
+        public float SlopeCost { get => slopeCost; set { slopeCost = value; dirty = true; } }
 
         /// <summary> Radius of the box blur applied to the costs: 0 = none, 1 = 3×3, 2 = 5×5... </summary>
-        public int BlurRadius { get; set; }
+        public int BlurRadius { get => blurRadius; set { blurRadius = value; dirty = true; } }
 
         public PathGrid(int rows, int columns)
         {
@@ -105,6 +117,17 @@ namespace AICookbook.Pathfinding
             Start = new Cell(0, 0);
             Goal = new Cell(rows - 1, columns - 1);
             Rebuild();
+        }
+
+        /// <summary> Grid drawn by hand: every cell free ground (cost 1) until walls or mud are put on it </summary>
+        public static PathGrid Flat(int rows, int columns) => Flat(rows, columns, new Cell(0, 0), new Cell(rows - 1, columns - 1));
+
+        public static PathGrid Flat(int rows, int columns, Cell start, Cell goal)
+        {
+            var grid = new PathGrid(rows, columns) { Start = start, Goal = goal };
+            for (int i = 0; i < grid.samples.Length; i++) grid.samples[i].Region = Region.Road;
+            grid.Rebuild();
+            return grid;
         }
 
         /// <summary> Cost of walking on each region (water cannot be walked on) </summary>
@@ -149,22 +172,47 @@ namespace AICookbook.Pathfinding
         public Cell CellAt(int index) => new Cell(index / Columns, index % Columns);
         public bool InBounds(Cell cell) => cell.Row >= 0 && cell.Row < Rows && cell.Column >= 0 && cell.Column < Columns;
 
-        /// <summary> Stores what the world has at <paramref name="cell"/>. Call <see cref="Rebuild"/> after the last one. </summary>
-        public void Set(Cell cell, CellSample sample) => samples[Index(cell)] = sample;
+        /// <summary>
+        ///     Stores what the world has at <paramref name="cell"/>. Costs are worked out again the next time they are read
+        ///     (or when <see cref="Rebuild"/> is called), so filling a whole grid costs one rebuild.
+        /// </summary>
+        public void Set(Cell cell, CellSample sample)
+        {
+            samples[Index(cell)] = sample;
+            dirty = true;
+        }
+
         public CellSample Sample(Cell cell) => samples[Index(cell)];
 
-        public Blocked BlockedBy(Cell cell) => blocked[Index(cell)];
-        public bool Walkable(Cell cell) => InBounds(cell) && blocked[Index(cell)] == Blocked.None;
+        /// <summary> A cell of a flat grid drawn by hand: free ground is road (cost 1), mud costs 6 and walls block </summary>
+        public Terrain this[Cell cell]
+        {
+            get
+            {
+                CellSample s = samples[Index(cell)];
+                return s.Obstacle ? Terrain.Wall : s.Region == Region.Mud ? Terrain.Mud : Terrain.Free;
+            }
+            set => Set(cell, new CellSample { Region = value == Terrain.Mud ? Region.Mud : Region.Road, Obstacle = value == Terrain.Wall });
+        }
+
+        public Blocked BlockedBy(Cell cell) { Refresh(); return blocked[Index(cell)]; }
+        public bool Walkable(Cell cell) { Refresh(); return InBounds(cell) && blocked[Index(cell)] == Blocked.None; }
 
         /// <summary> Cost of the cell from its region and slope alone, before the blur </summary>
-        public float BaseCost(Cell cell) => baseCost[Index(cell)];
+        public float BaseCost(Cell cell) { Refresh(); return baseCost[Index(cell)]; }
 
         /// <summary> Cost of entering <paramref name="cell"/> (infinite when it is blocked) </summary>
-        public float Cost(Cell cell) => cost[Index(cell)];
+        public float Cost(Cell cell) { Refresh(); return cost[Index(cell)]; }
+
+        void Refresh()
+        {
+            if (dirty) Rebuild();
+        }
 
         /// <summary> Works out which cells are blocked and what each one costs, from the samples and the settings </summary>
         public void Rebuild()
         {
+            dirty = false;
             for (int i = 0; i < samples.Length; i++)
             {
                 CellSample s = samples[i];

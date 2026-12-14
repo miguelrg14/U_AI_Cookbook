@@ -281,6 +281,55 @@ namespace AICookbook.Pathfinding.Tests
             return grid;
         }
 
+        // ---------------------------------------------------------------- hand-drawn grids of the 2D demo
+
+        [Test]
+        public void HandDrawnGrid_FreeCostsOneMudSixAndWallsBlock()
+        {
+            var grid = PathGrid.Flat(1, 3);
+            grid[new Cell(0, 1)] = Terrain.Mud;
+            grid[new Cell(0, 2)] = Terrain.Wall;
+            Assert.AreEqual(1f, grid.Cost(new Cell(0, 0)), Tolerance);
+            Assert.AreEqual(6f, grid.Cost(new Cell(0, 1)), Tolerance, "costs are worked out again after an edit");
+            Assert.IsFalse(grid.Walkable(new Cell(0, 2)));
+            Assert.AreEqual(Terrain.Mud, grid[new Cell(0, 1)]);
+
+            grid[new Cell(0, 2)] = Terrain.Free;
+            Assert.IsTrue(grid.Walkable(new Cell(0, 2)), "erasing a wall frees the cell");
+        }
+
+        [Test]
+        public void Swamp_GreedyWadesThroughTheMudAndPaysMore()
+        {
+            var grid = PathMaps.Swamp();
+            var aStar = Solve(grid, SearchAlgorithm.AStar);
+            var greedy = Solve(grid, SearchAlgorithm.Greedy);
+            Assert.AreEqual(SearchStatus.Found, greedy.Status);
+            Assert.Greater(greedy.PathCost, aStar.PathCost * 1.5f);
+            Assert.IsTrue(greedy.Path().Exists(c => grid[c] == Terrain.Mud));
+            Assert.IsFalse(aStar.Path().Exists(c => grid[c] == Terrain.Mud), "A* goes around the mud");
+        }
+
+        [Test]
+        public void Trap_AStarExpandsFarFewerNodesThanDijkstra()
+        {
+            var grid = PathMaps.Trap();
+            var aStar = Solve(grid, SearchAlgorithm.AStar);
+            var dijkstra = Solve(grid, SearchAlgorithm.Dijkstra);
+            Assert.AreEqual(dijkstra.PathCost, aStar.PathCost, Tolerance);
+            Assert.Less(aStar.Expanded, dijkstra.Expanded / 2);
+        }
+
+        [Test]
+        public void Maze_HasExactlyOnePathAndAllAlgorithmsFindIt()
+        {
+            var grid = PathMaps.Maze(7);
+            float cost = Solve(grid, SearchAlgorithm.Dijkstra).PathCost;
+            Assert.IsFalse(float.IsInfinity(cost));
+            foreach (SearchAlgorithm algorithm in System.Enum.GetValues(typeof(SearchAlgorithm)))
+                Assert.AreEqual(cost, Solve(grid, algorithm).PathCost, Tolerance, algorithm.ToString());
+        }
+
         // ---------------------------------------------------------------- from cells to a path to follow
 
         [Test]
