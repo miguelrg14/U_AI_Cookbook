@@ -130,10 +130,20 @@ namespace AICookbook.SteeringBehaviours
 
         /// <summary>
         ///     Looks <paramref name="lookAhead"/> units ahead along its heading. If an obstacle crosses that path
-        ///     (widened by <paramref name="agentRadius"/>), steers sideways away from the closest one.
+        ///     (widened by <paramref name="agentRadius"/>), steers sideways away from the closest one. An agent that is
+        ///     already touching an obstacle steers straight out of it.
         /// </summary>
         public static Vector2 AvoidObstacles(SteeringAgent agent, IReadOnlyList<Obstacle> obstacles, float lookAhead, float agentRadius)
         {
+            foreach (var obstacle in obstacles)
+            {
+                Vector2 outwards = agent.Position - obstacle.Center;
+                float touching = obstacle.Radius + agentRadius;
+                if (outwards.sqrMagnitude >= touching * touching) continue;
+                Vector2 direction = outwards.sqrMagnitude > Epsilon ? outwards.normalized : -agent.Heading;
+                return direction * agent.MaxSpeed - agent.Velocity;
+            }
+
             Vector2 forward = agent.Heading;
             Vector2 side = new Vector2(-forward.y, forward.x);
 
@@ -167,6 +177,53 @@ namespace AICookbook.SteeringBehaviours
             float urgency = 1f + Mathf.Clamp01(1f - closestAhead / Mathf.Max(lookAhead, Epsilon));
             Vector2 desired = (forward + side * sign * urgency).normalized * agent.MaxSpeed;
             return desired - agent.Velocity;
+        }
+
+        /// <summary>
+        ///     The hard rule behind the soft forces: an agent that has moved into an obstacle anyway (the forces only turn
+        ///     it so fast) is put back on its edge and loses the part of its velocity that points inwards, so it slides
+        ///     round. Returns whether it had to.
+        /// </summary>
+        public static bool KeepOutOfObstacles(SteeringAgent agent, IReadOnlyList<Obstacle> obstacles, float agentRadius)
+        {
+            bool moved = false;
+            // Twice, in case pushing it out of one obstacle put it into another
+            for (int pass = 0; pass < 2; pass++)
+            {
+                foreach (var obstacle in obstacles)
+                {
+                    Vector2 outwards = agent.Position - obstacle.Center;
+                    float touching = obstacle.Radius + agentRadius;
+                    float sqrDistance = outwards.sqrMagnitude;
+                    if (sqrDistance >= touching * touching) continue;
+                    Vector2 normal = sqrDistance > Epsilon ? outwards / Mathf.Sqrt(sqrDistance) : -agent.Heading;
+                    agent.Position = obstacle.Center + normal * touching;
+                    float inwards = Vector2.Dot(agent.Velocity, normal);
+                    if (inwards < 0f) agent.Velocity -= normal * inwards;
+                    moved = true;
+                }
+            }
+            return moved;
+        }
+
+        /// <summary>
+        ///     Adds <paramref name="force"/> to <paramref name="total"/> while <paramref name="budget"/> lasts, cutting
+        ///     it short when it runs out. Called in order of priority, so when the forces disagree the important ones
+        ///     (obstacles, walls) are not drowned out by the rest, as they are in a weighted sum that is clamped
+        ///     afterwards (Reynolds' prioritised acceleration allocation)
+        /// </summary>
+        public static void Accumulate(ref Vector2 total, ref float budget, Vector2 force)
+        {
+            if (budget <= 0f) return;
+            float magnitude = force.magnitude;
+            if (magnitude <= budget)
+            {
+                total += force;
+                budget -= magnitude;
+                return;
+            }
+            total += force / magnitude * budget;
+            budget = 0f;
         }
 
         /// <summary>

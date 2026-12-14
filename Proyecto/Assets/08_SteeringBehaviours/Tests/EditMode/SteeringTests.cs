@@ -272,5 +272,65 @@ namespace AICookbook.SteeringBehaviours.Tests
             Assert.Greater(flock.Catches, 0);
             Assert.AreEqual(40, flock.Boids.Count, "a caught boid reappears somewhere else");
         }
+
+        // ---------------------------------------------------------------- obstacles are never crossed
+
+        [Test]
+        public void AvoidObstacles_InsideAnObstacle_SteersStraightOut()
+        {
+            var agent = Agent(new Vector2(0.5f, 0f), new Vector2(-5f, 0f)); // inside, heading for its centre
+            var obstacles = new List<Obstacle> { new Obstacle(Vector2.zero, 1f) };
+            Vector2 force = Steering.AvoidObstacles(agent, obstacles, lookAhead: 3f, agentRadius: 0.2f);
+            Assert.Greater(force.x, 0f);
+        }
+
+        [Test]
+        public void KeepOutOfObstacles_PutsTheAgentOnTheEdge_AndLetsItSlideRound()
+        {
+            var agent = Agent(new Vector2(0.5f, 0.1f), new Vector2(-3f, 2f));
+            var obstacles = new List<Obstacle> { new Obstacle(Vector2.zero, 1f) };
+            Assert.IsTrue(Steering.KeepOutOfObstacles(agent, obstacles, agentRadius: 0.2f));
+            Assert.AreEqual(1.2f, agent.Position.magnitude, 1e-4f);
+            Vector2 normal = agent.Position.normalized;
+            Assert.GreaterOrEqual(Vector2.Dot(agent.Velocity, normal), -1e-4f, "no velocity left into the obstacle");
+            Assert.Greater(agent.Velocity.magnitude, 0.5f, "it keeps the sideways part");
+            Assert.IsFalse(Steering.KeepOutOfObstacles(agent, obstacles, agentRadius: 0.2f));
+        }
+
+        [Test]
+        public void Accumulate_GivesTheFirstForcesPriority()
+        {
+            Vector2 total = Vector2.zero;
+            float budget = 10f;
+            Steering.Accumulate(ref total, ref budget, new Vector2(0f, 8f));
+            Steering.Accumulate(ref total, ref budget, new Vector2(6f, 0f));
+            Steering.Accumulate(ref total, ref budget, new Vector2(-50f, 0f));
+            Assert.AreEqual(new Vector2(2f, 8f), total, "the first in full, the second cut to what is left, the third not at all");
+            Assert.AreEqual(0f, budget);
+        }
+
+        [Test]
+        public void Flock_NeverEntersAnObstacle_InAnyMode()
+        {
+            var bounds = new Rect(-12f, -7f, 24f, 14f);
+            foreach (FlockMode mode in new[] { FlockMode.Flocking, FlockMode.Mouse, FlockMode.Predator })
+            {
+                var flock = new Flock(bounds, 120, seed: 6) { Mode = mode };
+                flock.Obstacles.Add(new Obstacle(new Vector2(-6f, 2f), 1.6f));
+                flock.Obstacles.Add(new Obstacle(new Vector2(0f, 0f), 1.2f));
+                flock.Obstacles.Add(new Obstacle(new Vector2(5f, -3f), 1.2f));
+                for (int step = 0; step < 30 * 40; step++)
+                {
+                    // The mouse sits behind an obstacle, then on top of one: the flock is pulled straight at them
+                    float t = step / 30f;
+                    flock.MouseTarget = t < 20f ? new Vector2(-8.5f, 2f) : new Vector2(0.3f, 0.2f);
+                    flock.Step(1f / 30f);
+                    foreach (var boid in flock.Boids)
+                    foreach (var obstacle in flock.Obstacles)
+                        Assert.GreaterOrEqual(Vector2.Distance(boid.Position, obstacle.Center), obstacle.Radius + flock.Settings.BoidRadius - 1e-3f,
+                            $"{mode}: a boid went into an obstacle at step {step}");
+                }
+            }
+        }
     }
 }

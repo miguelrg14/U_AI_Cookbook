@@ -112,11 +112,28 @@ namespace AICookbook.SteeringBehaviours
             };
         }
 
+        /// <summary> A random point inside the area and clear of every obstacle (as far as a few tries go) </summary>
         Vector2 RandomPointInside(float margin)
         {
-            return new Vector2(
-                Mathf.Lerp(Bounds.xMin + margin, Bounds.xMax - margin, (float)random.NextDouble()),
-                Mathf.Lerp(Bounds.yMin + margin, Bounds.yMax - margin, (float)random.NextDouble()));
+            Vector2 point = Vector2.zero;
+            for (int tries = 0; tries < 20; tries++)
+            {
+                point = new Vector2(
+                    Mathf.Lerp(Bounds.xMin + margin, Bounds.xMax - margin, (float)random.NextDouble()),
+                    Mathf.Lerp(Bounds.yMin + margin, Bounds.yMax - margin, (float)random.NextDouble()));
+                if (Clear(point)) break;
+            }
+            return point;
+        }
+
+        bool Clear(Vector2 point)
+        {
+            foreach (var obstacle in Obstacles)
+            {
+                float touching = obstacle.Radius + Settings.BoidRadius;
+                if ((point - obstacle.Center).sqrMagnitude < touching * touching) return false;
+            }
+            return true;
         }
 
         /// <summary> Indices of the boids that boid <paramref name="index"/> perceives </summary>
@@ -174,11 +191,22 @@ namespace AICookbook.SteeringBehaviours
                 forces[i] = f;
             }
 
-            // 2. Then all of them move
+            // 2. Then all of them move: the forces are added in order of priority until the boid's force runs out,
+            // and none may end up inside an obstacle
             for (int i = 0; i < Boids.Count; i++)
             {
                 var f = forces[i];
-                Boids[i].Integrate(f.Separation + f.Alignment + f.Cohesion + f.Wander + f.Avoidance + f.Bounds + f.Goal, dt);
+                Vector2 total = Vector2.zero;
+                float budget = s.MaxForce;
+                Steering.Accumulate(ref total, ref budget, f.Avoidance);
+                Steering.Accumulate(ref total, ref budget, f.Bounds);
+                Steering.Accumulate(ref total, ref budget, f.Goal);
+                Steering.Accumulate(ref total, ref budget, f.Separation);
+                Steering.Accumulate(ref total, ref budget, f.Alignment);
+                Steering.Accumulate(ref total, ref budget, f.Cohesion);
+                Steering.Accumulate(ref total, ref budget, f.Wander);
+                Boids[i].Integrate(total, dt);
+                Steering.KeepOutOfObstacles(Boids[i], Obstacles, s.BoidRadius);
             }
 
             if (predatorActive) StepPredator(dt);
@@ -192,10 +220,13 @@ namespace AICookbook.SteeringBehaviours
             Predator.MaxForce = s.PredatorForce;
 
             int closest = ClosestBoid(Predator.Position, out float distance);
-            Vector2 force = Steering.AvoidObstacles(Predator, Obstacles, s.AvoidLookAhead, s.BoidRadius * 2f) * s.AvoidanceWeight
-                          + Steering.StayWithin(Predator, Bounds, s.WallMargin) * s.BoundsWeight;
-            force += closest >= 0 ? Steering.Pursuit(Predator, Boids[closest]) : Steering.Wander(Predator, random, 2f, 1f, 0.3f);
+            Vector2 force = Vector2.zero;
+            float budget = s.PredatorForce;
+            Steering.Accumulate(ref force, ref budget, Steering.AvoidObstacles(Predator, Obstacles, s.AvoidLookAhead, s.BoidRadius * 2f) * s.AvoidanceWeight);
+            Steering.Accumulate(ref force, ref budget, Steering.StayWithin(Predator, Bounds, s.WallMargin) * s.BoundsWeight);
+            Steering.Accumulate(ref force, ref budget, closest >= 0 ? Steering.Pursuit(Predator, Boids[closest]) : Steering.Wander(Predator, random, 2f, 1f, 0.3f));
             Predator.Integrate(force, dt);
+            Steering.KeepOutOfObstacles(Predator, Obstacles, s.BoidRadius * 2f);
             // pursuit aims where the prey will be, which can be past the edge: never leave the area
             Predator.Position = new Vector2(Mathf.Clamp(Predator.Position.x, Bounds.xMin, Bounds.xMax), Mathf.Clamp(Predator.Position.y, Bounds.yMin, Bounds.yMax));
 
