@@ -177,7 +177,7 @@ namespace AICookbook.Menu
         {
             "Pathfinding" or "Steering Behaviours" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" => "Deciding",
-            "Adversarial Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Neuroevolution" => "Searching & learning",
+            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };
 
