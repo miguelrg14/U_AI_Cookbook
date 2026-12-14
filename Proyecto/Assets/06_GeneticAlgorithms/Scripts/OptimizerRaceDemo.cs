@@ -16,7 +16,8 @@ namespace AICookbook.GeneticAlgorithms
     ///         <item>each round every optimizer fires its whole population at once and the shots fly together</item>
     ///         <item>the panel charts the best score of each one against the shots spent, and counts how many it took to hit</item>
     ///         <item>the map shows the score of every turn and elevation at the best speed, with the selected population on it</item>
-    ///         <item>clicking the field moves the target; the wind can be changed: the optimizers have to find it again</item>
+    ///         <item>the target and the high wall can be dragged, the wall resized and the yard's walls and roof taken away;
+    ///         with the wind, every change makes the optimizers look for the target again</item>
     ///     </list>
     /// </summary>
     public partial class OptimizerRaceDemo : MonoBehaviour, IAIDebugLabel
@@ -66,6 +67,9 @@ namespace AICookbook.GeneticAlgorithms
         Vector3 pivot = new Vector3(3f, 2f, 0f);
         float yaw = 0f, pitch = 38f, distance = 78f;
         Vector3 lastMouse;
+        enum Drag { None, Target, Wall }
+        Drag dragging;
+        Vector3 dragOffset;
 
         // ---------------------------------------------------------------- lifecycle
 
@@ -166,6 +170,7 @@ namespace AICookbook.GeneticAlgorithms
         /// <summary> The target moved or the wind changed: every optimizer has to look again from where it is </summary>
         void ProblemChanged()
         {
+            PlaceWall(new Vector3(world.Wall.X, 0f, world.Wall.Y)); // the target may have moved next to it
             if (roundOpen) CloseRound();
             for (int i = 0; i < optimizers.Length; i++)
             {
@@ -341,10 +346,12 @@ namespace AICookbook.GeneticAlgorithms
         {
             if (structures != null) Destroy(structures);
             var builder = new MeshBuilder();
-            foreach (Block block in world.Blocks)
+            for (int i = 0; i < world.Blocks.Count; i++)
             {
+                Block block = world.Blocks[i];
                 Vector3 centre = ToUnity(block.Centre), half = ToUnity(block.Half);
-                Color colour = block.Roof ? new Color32(150, 104, 64, 255) : half.y > 3f ? new Color32(150, 146, 138, 255) : new Color32(176, 168, 150, 255);
+                bool highWall = i == 0 && world.WallHeight > 0.01f;
+                Color colour = block.Roof ? new Color32(150, 104, 64, 255) : highWall ? new Color32(150, 146, 138, 255) : new Color32(176, 168, 150, 255);
                 builder.Box(centre - Vector3.up * half.y, half * 2f, 0f, colour);
             }
             structures = MeshObject("Walls", builder.ToMesh("Walls"), transform);
@@ -383,19 +390,66 @@ namespace AICookbook.GeneticAlgorithms
             if (!overPanel && Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)
                 distance = Mathf.Clamp(distance * (1f - Input.mouseScrollDelta.y * 0.1f), 15f, 140f);
 
-            // Left click on the far side of the field: the target moves there
+            // Left button: drag the high wall or the yard, or click on the far side of the field to move the target there
+            Ray ray = cam.ScreenPointToRay(mouse);
+            bool onGround = ray.direction.y < -1e-4f;
+            Vector3 ground = onGround ? ray.origin + ray.direction * (-ray.origin.y / ray.direction.y) : Vector3.zero;
             if (Input.GetMouseButtonDown(0) && !overPanel)
             {
-                Ray ray = cam.ScreenPointToRay(mouse);
-                if (ray.direction.y < -1e-4f)
+                if (world.Blocks.Count > 0 && world.WallHeight > 0.01f && Grab(ray, world.Blocks[0]))
                 {
-                    Vector3 ground = ray.origin + ray.direction * (-ray.origin.y / ray.direction.y);
-                    var spot = new NVector2(Mathf.Clamp(ground.x, 8f, 34f), Mathf.Clamp(ground.z, -18f, 18f));
-                    world.MoveTarget(spot);
+                    dragging = Drag.Wall;
+                    dragOffset = new Vector3(world.Wall.X, 0f, world.Wall.Y) - ground;
+                }
+                else if (onGround && Vector2.Distance(new Vector2(ground.x, ground.z), new Vector2(world.Target.X, world.Target.Z)) < LaunchWorld3D.YardHalf + 1f)
+                {
+                    dragging = Drag.Target;
+                    dragOffset = ToUnity(world.Target) - ground;
+                    dragOffset.y = 0f;
+                }
+                else if (onGround && ground.x > 6f)
+                {
+                    PlaceTarget(ground);
                     ProblemChanged();
                 }
             }
+            if (dragging != Drag.None && Input.GetMouseButton(0) && onGround)
+            {
+                Vector3 spot = ground + dragOffset;
+                if (dragging == Drag.Wall) PlaceWall(spot);
+                else PlaceTarget(spot);
+                // Only the scene follows while dragging; the optimizers start again when the button is released
+                target.position = ToUnity(world.Target);
+                AimTarget();
+                BuildStructures();
+            }
+            if (dragging != Drag.None && !Input.GetMouseButton(0))
+            {
+                dragging = Drag.None;
+                ProblemChanged();
+            }
 #endif
+        }
+
+        /// <summary> The ray from the mouse goes through the block (with a margin, so thin walls are easy to pick) </summary>
+        static bool Grab(Ray ray, Block block)
+        {
+            var bounds = new Bounds(ToUnity(block.Centre), ToUnity(block.Half) * 2f + Vector3.one * 1.2f);
+            return bounds.IntersectRay(ray);
+        }
+
+        /// <summary> The yard stays on the far side of the field, clear of the high wall </summary>
+        void PlaceTarget(Vector3 spot)
+        {
+            float minX = Mathf.Max(8f, world.Wall.X + LaunchWorld3D.WallThickness + LaunchWorld3D.YardHalf + 1.5f);
+            world.MoveTarget(new NVector2(Mathf.Clamp(spot.x, Mathf.Min(minX, 34f), 34f), Mathf.Clamp(spot.z, -18f, 18f)));
+        }
+
+        /// <summary> The high wall stays between the cannon and the yard </summary>
+        void PlaceWall(Vector3 spot)
+        {
+            float maxX = world.Target.X - LaunchWorld3D.YardHalf - LaunchWorld3D.WallThickness - 1.5f;
+            world.MoveWall(new NVector2(Mathf.Clamp(spot.x, world.Cannon.X + 4f, maxX), Mathf.Clamp(spot.z, -16f, 16f)));
         }
 
         void LateUpdate()

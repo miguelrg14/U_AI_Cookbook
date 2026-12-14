@@ -75,6 +75,33 @@ namespace AICookbook.GeneticAlgorithms
             }
             if (GUILayout.Button("Restart all", buttonStyle)) Restart();
             GUILayout.EndHorizontal();
+
+            // The obstacles: change one and every optimizer has to look again
+            float height = Mathf.Round(Slider(world.WallHeight > 0.01f ? $"High wall height: {world.WallHeight:F1} m" : "High wall height: no wall", world.WallHeight, 0f, 14f) * 2f) / 2f;
+            float length = Mathf.Round(Slider($"High wall length: {world.WallLength:F0} m", world.WallLength, 4f, 40f));
+            GUILayout.BeginHorizontal();
+            bool yardWalls = GUILayout.Toggle(world.YardWalls, " Yard walls");
+            bool roof = GUILayout.Toggle(world.Roof, " Roof over the yard");
+            GUILayout.EndHorizontal();
+            if (!Mathf.Approximately(height, world.WallHeight) || !Mathf.Approximately(length, world.WallLength) || yardWalls != world.YardWalls || roof != world.Roof)
+            {
+                world.WallHeight = height;
+                world.WallLength = length;
+                world.YardWalls = yardWalls;
+                world.Roof = roof;
+                world.Rebuild();
+                ProblemChanged();
+            }
+            if (GUILayout.Button("Default obstacles", buttonStyle))
+            {
+                var defaults = new LaunchWorld3D();
+                world.WallHeight = defaults.WallHeight;
+                world.WallLength = defaults.WallLength;
+                world.YardWalls = world.Roof = true;
+                world.MoveWall(defaults.Wall);
+                ProblemChanged();
+            }
+
             float windX = Mathf.Round(Slider($"Wind along the field: {world.Wind.X:+0.0;-0.0;0} m/s²", world.Wind.X, -4f, 4f) * 2f) / 2f;
             float windZ = Mathf.Round(Slider($"Wind across the field: {world.Wind.Y:+0.0;-0.0;0} m/s²", world.Wind.Y, -4f, 4f) * 2f) / 2f;
             if (!Mathf.Approximately(windX, world.Wind.X) || !Mathf.Approximately(windZ, world.Wind.Y))
@@ -101,7 +128,7 @@ namespace AICookbook.GeneticAlgorithms
 
             GUILayout.Space(6 * scale);
             GUILayout.Label("CONTROLS", headerStyle);
-            GUILayout.Label("Left click on the field: move the target  ·  Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom  ·  G: the selected optimizer's best shot", smallStyle);
+            GUILayout.Label("Left drag: move the target's yard or the high wall  ·  Left click on the far side: put the target there  ·  Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom  ·  G: the selected optimizer's best shot", smallStyle);
 
             GUILayout.EndVertical();
             GUILayout.EndScrollView();

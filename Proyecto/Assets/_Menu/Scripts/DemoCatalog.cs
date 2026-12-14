@@ -168,13 +168,13 @@ namespace AICookbook.Menu
             new DemoInfo("06", "Optimizers 3D · GA · DE · PSO · CMA-ES", "Evolutionary Optimization",
                 "Five optimizers race to aim a cannon at a target in a walled yard, learning only how close each shot got.",
                 "GA_Optimizers3D",
-                new[] { "Left click on the field: move the target",
+                new[] { "Left drag: move the yard with the target, or the high wall  ·  Left click on the far side: put the target there",
                         "Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom",
-                        "Right panel: the race, each optimizer's settings, wind, shots per round and speed",
+                        "Right panel: the race, each optimizer's settings, the obstacles, wind, shots per round and speed",
                         "G: AI debug view (the selected optimizer's best shot)" },
                 "All five get the same number of shots per round. Random search rarely hits; the genetic algorithm gets close fast; " +
                 "differential evolution and the swarm keep improving; CMA-ES reshapes its cloud of shots to the narrow band that scores. " +
-                "Move the target and watch who adapts and who has to start over."),
+                "Move the target or the wall, raise the wall or take the roof away, and watch who adapts and who has to start over."),
 
             new DemoInfo("06", "Genetic Algorithm 2D · Launch to Target", "Genetic Algorithms",
                 "A whole population of shots fires at once and evolves, generation after generation, until it lands in the target.",

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using NVector2 = System.Numerics.Vector2;
+using NVector3 = System.Numerics.Vector3;
 
 namespace AICookbook.GeneticAlgorithms.Tests
 {
@@ -188,12 +189,23 @@ namespace AICookbook.GeneticAlgorithms.Tests
             foreach (NVector2 spot in LaunchWorld3D.TargetSpots)
             {
                 world.MoveTarget(spot);
+                // A hit found by any search proves the spot can be hit (a full grid of shots takes far longer)
                 bool hit = false;
-                const int steps = 60;
-                for (int a = 0; a < steps && !hit; a++)
-                    for (int b = 0; b < steps && !hit; b++)
-                        for (int c = 0; c < steps && !hit; c++)
-                            hit = world.Fire(new[] { a / (steps - 1f), b / (steps - 1f), c / (steps - 1f) }).Hit;
+                for (int seed = 1; seed <= 5 && !hit; seed++)
+                {
+                    var cma = new CmaEs(3, 20, seed, 0.3f);
+                    for (int round = 0; round < 300 && !hit; round++)
+                    {
+                        var scores = new List<float>();
+                        foreach (float[] candidate in cma.Ask())
+                        {
+                            Shot3D shot = world.Fire(candidate);
+                            hit |= shot.Hit;
+                            scores.Add(LaunchWorld3D.Fitness(shot));
+                        }
+                        cma.Tell(scores);
+                    }
+                }
                 Assert.IsTrue(hit, $"spot {spot}");
             }
         }
@@ -206,6 +218,84 @@ namespace AICookbook.GeneticAlgorithms.Tests
             Assert.IsTrue(shot.Blocked);
             Assert.Less(shot.Points[shot.Points.Count - 1].X, -4f, "it stops at the wall");
             Assert.AreEqual(1f / (1f + 0.3f * shot.Miss), LaunchWorld3D.Fitness(shot), 1e-6f);
+        }
+
+        [Test]
+        public void Block_StopsASegmentThatJumpsOverIt()
+        {
+            var roof = new Block(new NVector3(0f, 6f, 0f), new NVector3(4f, 0.15f, 4f), roof: true);
+            // Both ends outside, above and below the thin roof: only testing the whole segment catches it
+            Assert.IsFalse(roof.Contains(new NVector3(0f, 6.5f, 0f)) || roof.Contains(new NVector3(0.2f, 5.5f, 0f)));
+            Assert.IsTrue(roof.Intersects(new NVector3(0f, 6.5f, 0f), new NVector3(0.2f, 5.5f, 0f), out float t));
+            Assert.AreEqual((6.5f - 6.15f) / 1f, t, 1e-4f, "it enters through the top face");
+            Assert.IsFalse(roof.Intersects(new NVector3(5f, 6.5f, 0f), new NVector3(5.2f, 5.5f, 0f), out _), "beside the roof");
+        }
+
+        [Test]
+        public void Cannon_NoShotGoesThroughAWallOrTheRoof()
+        {
+            var world = new LaunchWorld3D();
+            const int steps = 24;
+            for (int a = 0; a < steps; a++)
+            for (int b = 0; b < steps; b++)
+            for (int c = 0; c < steps; c++)
+            {
+                Shot3D shot = world.Fire(new[] { a / (steps - 1f), b / (steps - 1f), c / (steps - 1f) });
+                // Every step of the flight, sampled finely, stays out of every block (the last one may end on its face)
+                for (int k = 1; k < shot.Points.Count - 1; k++)
+                    for (int s = 1; s <= 8; s++)
+                    {
+                        NVector3 p = NVector3.Lerp(shot.Points[k - 1], shot.Points[k], s / 8f);
+                        Assert.IsFalse(world.Blocks.Exists(block => block.Contains(p)), $"shot {a},{b},{c} step {k}");
+                    }
+            }
+        }
+
+        [Test]
+        public void Cannon_Obstacles_CanBeChanged()
+        {
+            var world = new LaunchWorld3D();
+            Assert.AreEqual(1 + 4 + 1 + 4, world.Blocks.Count, "high wall, yard walls, roof and its posts");
+
+            world.Roof = false;
+            world.Rebuild();
+            Assert.AreEqual(1 + 4, world.Blocks.Count);
+            Assert.IsFalse(world.Blocks.Exists(b => b.Roof));
+
+            world.YardWalls = false;
+            world.WallHeight = 0f;
+            world.Rebuild();
+            Assert.IsEmpty(world.Blocks, "an open field");
+
+            world.Roof = true;
+            world.Rebuild();
+            Assert.AreEqual(1 + 4, world.Blocks.Count, "the roof stands on posts from the ground");
+            foreach (Block post in world.Blocks.FindAll(b => !b.Roof))
+                Assert.AreEqual(0f, post.Centre.Y - post.Half.Y, 1e-4f);
+        }
+
+        [Test]
+        public void Cannon_FlatShotsPass_WhenTheWallIsLowered()
+        {
+            var world = new LaunchWorld3D();
+            Assert.IsTrue(world.Fire(0f, 8f, 34f).Blocked);
+            world.WallHeight = 1f;
+            world.Rebuild();
+            Shot3D shot = world.Fire(0f, 8f, 34f);
+            Assert.Greater(shot.Points[shot.Points.Count - 1].X, -4f, "it flies over the low wall");
+        }
+
+        [Test]
+        public void Cannon_TheWallStopsShotsWhereverItIsMoved()
+        {
+            var world = new LaunchWorld3D();
+            world.MoveWall(new NVector2(-16f, 0f));
+            Shot3D shot = world.Fire(0f, 8f, 34f);
+            Assert.IsTrue(shot.Blocked);
+            Assert.AreEqual(-16f - LaunchWorld3D.WallThickness, shot.Points[shot.Points.Count - 1].X, 0.8f);
+
+            world.MoveWall(new NVector2(-6f, 25f));
+            Assert.IsFalse(world.Fire(0f, 8f, 34f).Blocked, "moved aside, it no longer stands in the way");
         }
 
         [Test]

@@ -1,6 +1,7 @@
 // Miguel Rodríguez Gallego
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 namespace AICookbook.GeneticAlgorithms
 {
@@ -54,8 +55,12 @@ namespace AICookbook.GeneticAlgorithms
             shot.X.Add(x);
             shot.Y.Add(y);
 
+            var wall = new Block(new Vector3(WallX, WallHeight * 0.5f, 0f), new Vector3(WallWidth * 0.5f, WallHeight * 0.5f, 1f));
+            var roof = new Block(new Vector3(RoofX, RoofY + RoofThickness * 0.5f, 0f), new Vector3(RoofWidth * 0.5f, RoofThickness * 0.5f, 1f));
+
             for (int i = 0; i < 2000; i++)
             {
+                float px = x, py = y;
                 vx += Wind * TimeStep;
                 vy -= Gravity * TimeStep;
                 x += vx * TimeStep;
@@ -68,22 +73,33 @@ namespace AICookbook.GeneticAlgorithms
                     y = 0f;
                 }
 
+                // The whole step is tested, so a fast ball can't jump over the thin roof between two points
+                var from = new Vector3(px, py, 0f);
+                var to = new Vector3(x, y, 0f);
+                float first = float.MaxValue;
+                if (wall.Intersects(from, to, out float t)) first = t;
+                if (roof.Intersects(from, to, out t)) first = Math.Min(first, t);
+                if (first <= 1f)
+                {
+                    to = Vector3.Lerp(from, to, first);
+                    x = to.X;
+                    y = to.Y;
+                    shot.HitWall = true;
+                }
+
                 shot.X.Add(x);
                 shot.Y.Add(y);
 
-                float dx = x - TargetX, dy = y - TargetY;
-                float distance = (float)Math.Sqrt(dx * dx + dy * dy);
+                // Closest approach along the whole step
+                Vector3 target = new Vector3(TargetX, TargetY, 0f), step = to - from;
+                float along = step.LengthSquared() < 1e-12f ? 0f : Math.Clamp(Vector3.Dot(target - from, step) / step.LengthSquared(), 0f, 1f);
+                float distance = Vector3.Distance(target, from + step * along);
                 if (distance < closest) closest = distance;
                 // Inside the target the ball keeps flying, so the score still rewards passing through the centre
                 if (distance <= TargetRadius) shot.Hit = true;
-                else if (shot.Hit) break;
+                bool leftTarget = shot.Hit && Vector3.Distance(to, target) > TargetRadius;
 
-                if (InsideWall(x, y) || InsideRoof(x, y))
-                {
-                    shot.HitWall = true;
-                    break;
-                }
-                if (y <= 0f || x > Width + 4f || x < -4f) break;
+                if (shot.HitWall || leftTarget || y <= 0f || x > Width + 4f || x < -4f) break;
             }
 
             shot.Miss = closest;
