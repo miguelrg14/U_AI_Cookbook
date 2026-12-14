@@ -33,6 +33,15 @@ EditorBuildSettings:
     path: Assets/08_SteeringBehaviours/Scenes/SB_Flocking.unity
     guid: fae4fc8e481c5a61fb72b217c0b0f6b0
   - enabled: 1
+    path: Assets/09_Pathfinding/Scenes/PF_GridPathfinding.unity
+    guid: 6abb2e5d54bf70bdd53238289f990011
+  - enabled: 1
+    path: Assets/10_UtilityAI/Scenes/UAI_Ecosystem.unity
+    guid: faa1079ab5aa7ce39e4fd5c8566cfbd3
+  - enabled: 1
+    path: Assets/11_Neuroevolution/Scenes/NE_SelfDrivingCars.unity
+    guid: f6d0c0419e876c1513d2a671c62aa889
+  - enabled: 1
     path: Assets/06_GeneticAlgorithms/Scenes/GA_OneOnOne.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   m_configObjects:

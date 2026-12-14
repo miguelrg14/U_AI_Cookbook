@@ -196,6 +196,8 @@ namespace AICookbook.SteeringBehaviours
                           + Steering.StayWithin(Predator, Bounds, s.WallMargin) * s.BoundsWeight;
             force += closest >= 0 ? Steering.Pursuit(Predator, Boids[closest]) : Steering.Wander(Predator, random, 2f, 1f, 0.3f);
             Predator.Integrate(force, dt);
+            // pursuit aims where the prey will be, which can be past the edge: never leave the area
+            Predator.Position = new Vector2(Mathf.Clamp(Predator.Position.x, Bounds.xMin, Bounds.xMax), Mathf.Clamp(Predator.Position.y, Bounds.yMin, Bounds.yMax));
 
             if (closest >= 0 && distance < s.CatchRadius + s.BoidRadius)
             {

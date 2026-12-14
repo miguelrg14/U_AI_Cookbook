@@ -105,6 +105,37 @@ namespace AICookbook.Menu
                 "Nobody leads the flock: each boid adds up three forces, separation (keep its distance), alignment " +
                 "(fly like its neighbours) and cohesion (stay with them). Set one weight to zero to see what it contributes. " +
                 "In Predator mode the hunter aims where its prey will be, not where it is, and the flock splits and joins again."),
+
+            new DemoInfo("09", "Finding the Way", "A* · Dijkstra · Greedy",
+                "Watch three search algorithms explore a grid you can edit, and compare how much work each one does.",
+                "PF_GridPathfinding",
+                new[] { "Right panel: map, algorithm, heuristic, diagonals and animation",
+                        "Left drag: walls  ·  Shift + left drag: mud  ·  Right drag: erase",
+                        "Drag the green and yellow cells: move start and goal",
+                        "G: AI debug view (g, h and f of the cell under the mouse)" },
+                "The three algorithms are the same loop with a different priority: Dijkstra expands the cheapest cell so far, " +
+                "Greedy the one that looks closest to the goal and A* adds both. In 'Swamp' Greedy wades through the mud; " +
+                "in 'Trap' compare how many cells A* and Dijkstra expand to find the same path."),
+
+            new DemoInfo("10", "Rabbits & Foxes", "Utility AI",
+                "Animals score every action from their hunger, thirst, tiredness and danger, and do the best one.",
+                "UAI_Ecosystem",
+                new[] { "Right panel: needs and action scores of the selected animal, population and settings",
+                        "Left click: select an animal",
+                        "G: AI debug view (where every animal is going)" },
+                "Nothing is scripted: each action has considerations (inputs passed through response curves) that are multiplied " +
+                "into a score. Select a rabbit and watch drinking overtake eating as its thirst grows, or fleeing win the moment " +
+                "a fox appears. Raise the metabolism or add foxes to see the population react."),
+
+            new DemoInfo("11", "Self-Driving Cars", "Neuroevolution",
+                "Cars driven by small neural networks learn to race around a circuit through selection, crossover and mutation.",
+                "NE_SelfDrivingCars",
+                new[] { "Right panel: generation, network of the leader, evolution settings and speed",
+                        "New track: test the population on a circuit it has never seen",
+                        "G: AI debug view (the sensors of every car)" },
+                "The first generation drives at random and crashes. The networks of the cars that got furthest are crossed and " +
+                "mutated to make the next one, and within a few generations they complete laps. Watch the leader's network: " +
+                "its inputs are the five sensors and its outputs the steering and the throttle."),
         };
 
         /// <summary>
