@@ -53,5 +53,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/13_GOAP/Scenes/GOAP_Camp.unity
     guid: cc9aa7bfa7f85596c8f2fa2d0308e412
+  - enabled: 1
+    path: Assets/14_FlowFields/Scenes/FF_Crowds.unity
+    guid: 35865a94bca6af6cdd648625263f0fc7
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

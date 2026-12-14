@@ -101,6 +101,18 @@ namespace AICookbook.Menu
                 "effects meet the next one's preconditions. Take the axe away and the camper gathers branches instead; break the " +
                 "rod and it picks berries; let the rain put the fire out and it plans again from where it stands."),
 
+            new DemoInfo("14", "Crowds · Flow Fields & ORCA", "Flow Fields",
+                "Hundreds of agents cross the map on flow fields and keep out of each other's way with ORCA.",
+                "FF_Crowds",
+                new[] { "Left drag: paint walls, mud or open ground (choose the brush in the panel)",
+                        "Right click: move the goal of the group shown",
+                        "Right panel: map, avoidance, number of agents, speed and what to show",
+                        "G: AI debug view (what one agent wants and what it does)" },
+                "One search from the goal costs as much as one A* path, and then every agent on the map knows its way: press " +
+                "'Compare' to see how much 400 A* searches would cost. Paint a wall across the crowd and it turns at once. " +
+                "Switch the avoidance: with none the agents walk through each other, with separation they jostle, with ORCA " +
+                "they slip past each other and queue at the door."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -209,7 +221,7 @@ namespace AICookbook.Menu
 
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
-            "Pathfinding" or "Steering Behaviours" => "Moving",
+            "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
