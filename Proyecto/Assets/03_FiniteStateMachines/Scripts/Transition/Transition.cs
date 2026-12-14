@@ -21,6 +21,19 @@ namespace AICookbook.FiniteStateMachines
         /// </summary>
         public ICondition[] conditions;
 
+        /// <summary> Answer of each condition the last time the state machine checked this transition </summary>
+        public bool[] LastResults { get; private set; } = new bool[0];
+
+        /// <summary> Frame of that check (-1: never checked) </summary>
+        public int LastCheckFrame { get; private set; } = -1;
+
+        internal void Record(int index, bool result)
+        {
+            if (LastResults.Length != conditions.Length) LastResults = new bool[conditions.Length];
+            LastResults[index] = result;
+            LastCheckFrame = Time.frameCount;
+        }
+
         /// <summary>
         ///     Gets conditions that are in gameobject at the beginning
         /// </summary>

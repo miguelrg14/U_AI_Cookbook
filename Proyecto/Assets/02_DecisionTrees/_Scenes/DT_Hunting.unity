@@ -1810,6 +1810,7 @@ GameObject:
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
   - component: {fileID: 963194230}
+  - component: {fileID: 117041254}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3588,3 +3589,15 @@ SceneRoots:
   - {fileID: 120547128}
   - {fileID: 963194228}
   - {fileID: 1937863462}
+--- !u!114 &117041254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 408ccfcf72aa50cd76da6085268a04ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

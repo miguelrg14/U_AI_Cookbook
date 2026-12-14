@@ -11,5 +11,13 @@ namespace AICookbook.Shared
     {
         /// <summary> Walks the tree from this node and returns the action of the leaf it reaches (null for none) </summary>
         public abstract IAction Decide();
+
+        /// <summary> Frame in which the tree last walked through this node (-1: never) </summary>
+        public int LastVisitFrame { get; private set; } = -1;
+
+        /// <summary> True if the last walk of the tree went through this node </summary>
+        public bool VisitedIn(int frame) => LastVisitFrame == frame;
+
+        protected void MarkVisited() => LastVisitFrame = Time.frameCount;
     }
 }

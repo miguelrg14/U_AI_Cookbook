@@ -25,6 +25,17 @@ namespace AICookbook.FiniteStateMachines
         [Header("Main states")]
         [SerializeField] List<State> states;
 
+        /// <summary> Every state of this machine </summary>
+        public IReadOnlyList<State> States => states;
+        /// <summary> State left in the last transition (null before the first) </summary>
+        public State PreviousState { get; private set; }
+        /// <summary> Transition taken last and when </summary>
+        public Transition LastTransition { get; private set; }
+        public float LastTransitionTime { get; private set; } = -100f;
+
+        /// <summary> Every state machine running, oldest first </summary>
+        public static readonly List<StatesManager> All = new List<StatesManager>();
+
 
         void Awake()
         {
@@ -50,8 +61,17 @@ namespace AICookbook.FiniteStateMachines
 
         Transform agentRoot;
 
-        void OnEnable() => AIDebugView.Register(this);
-        void OnDisable() => AIDebugView.Unregister(this);
+        void OnEnable()
+        {
+            All.Add(this);
+            AIDebugView.Register(this);
+        }
+
+        void OnDisable()
+        {
+            All.Remove(this);
+            AIDebugView.Unregister(this);
+        }
 
         public Vector3 LabelPosition => (agentRoot != null ? agentRoot : transform).position + Vector3.up * 2.2f;
         public string DebugLabel => activeState != null ? "State: " + activeState.name : null;
@@ -72,16 +92,22 @@ namespace AICookbook.FiniteStateMachines
             {
                 int positiveConditionCount = 0;
 
-                for (int x = 0; x < activeState.transitions[i].conditions.Length; x++)
+                var transition = activeState.transitions[i];
+                for (int x = 0; x < transition.conditions.Length; x++)
                 {
-                    if (activeState.transitions[i].conditions[x].Test() == true)
+                    bool result = transition.conditions[x].Test();
+                    transition.Record(x, result);
+                    if (result)
                     {
                         positiveConditionCount++;
                     }
-                    if (positiveConditionCount == activeState.transitions[i].conditions.Length)
+                    if (positiveConditionCount == transition.conditions.Length)
                     {
+                        PreviousState = activeState;
+                        LastTransition = transition;
+                        LastTransitionTime = Time.time;
                         activeState.isActive = false;
-                        activeState = activeState.transitions[i].targetState;
+                        activeState = transition.targetState;
                         activeState.isActive = true;
                         return;
                     }

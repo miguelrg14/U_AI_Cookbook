@@ -26,7 +26,9 @@ namespace AICookbook.FiniteStateMachines
         {
             statesManager = GetComponentInParent<StatesManager>();
             action = GetComponent<IAction>();
-            transitions.AddRange(GetComponentsInChildren<Transition>().ToArray());
+            // A copy of an agent already carries its transitions in the list: don't add them twice
+            foreach (var transition in GetComponentsInChildren<Transition>())
+                if (!transitions.Contains(transition)) transitions.Add(transition);
         }
     }
 }

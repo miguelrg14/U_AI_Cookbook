@@ -6,6 +6,10 @@ namespace AICookbook.Shared
     {
         public IAction action;
 
-        public override IAction Decide() => action;
+        public override IAction Decide()
+        {
+            MarkVisited();
+            return action;
+        }
     }
 }
