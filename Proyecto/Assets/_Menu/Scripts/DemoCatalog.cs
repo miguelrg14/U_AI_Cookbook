@@ -146,6 +146,16 @@ namespace AICookbook.Menu
                 "or it is fried on the stove. Break the grill mid-order and the next step fails its check, so the cook plans " +
                 "again and fries it. In the tree, red methods were tried and given up: the planner backed up to the next one."),
 
+            new DemoInfo("18", "Survivor · AI Director", "AI Director",
+                "A director paces the enemies by the survivor's intensity: build up to a peak, then a rest, whatever the survivor's skill.",
+                "Director_Run",
+                new[] { "Right panel: AI director or fixed timer, the survivor's skill and the director's knobs",
+                        "Right panel: hurt the survivor or send a mob, and watch the director answer",
+                        "G: AI debug view (the phase, intensity and health)" },
+                "Damage and close kills raise the survivor's intensity; calm lowers it. The director sends waves out of sight " +
+                "until it peaks, then sends nothing until the survivor has rested, and sizes the next wave by what the last one " +
+                "cost. Set the skill low, then high, with each pacer: the timer overwhelms one and bores the other."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -255,7 +265,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };

@@ -65,5 +65,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/17_HTN/Scenes/HTN_Kitchen.unity
     guid: f058d46a0d04c15fb4b4db598586d6ab
+  - enabled: 1
+    path: Assets/18_Director/Scenes/Director_Run.unity
+    guid: 11ebd7aabcc8da2a7d84360d184051d0
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
