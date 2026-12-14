@@ -35,6 +35,8 @@ namespace AICookbook.Pathfinding
         public PathGrid Grid { get; }
         public SearchAlgorithm Algorithm { get; }
         public Heuristic Heuristic { get; }
+        public Cell Start { get; }
+        public Cell Goal { get; }
         public SearchStatus Status { get; private set; }
 
         /// <summary> Nodes taken from the open list and expanded </summary>
@@ -52,11 +54,17 @@ namespace AICookbook.Pathfinding
         /// <summary> Last node expanded (-1 before the first step) </summary>
         public int Current { get; private set; } = -1;
 
+        /// <summary> Search from the grid's own start to its own goal </summary>
         public PathSearch(PathGrid grid, SearchAlgorithm algorithm, Heuristic heuristic)
+            : this(grid, grid.Start, grid.Goal, algorithm, heuristic) { }
+
+        public PathSearch(PathGrid grid, Cell start, Cell goal, SearchAlgorithm algorithm, Heuristic heuristic)
         {
             Grid = grid;
             Algorithm = algorithm;
             Heuristic = heuristic;
+            Start = start;
+            Goal = goal;
 
             int count = grid.CellCount;
             g = new float[count];
@@ -69,18 +77,18 @@ namespace AICookbook.Pathfinding
                 parent[i] = -1;
             }
 
-            goalIndex = grid.Index(grid.Goal);
-            if (!grid.Walkable(grid.Start) || !grid.Walkable(grid.Goal))
+            goalIndex = grid.Index(goal);
+            if (!grid.Walkable(start) || !grid.Walkable(goal))
             {
                 Status = SearchStatus.NoPath;
                 return;
             }
 
-            int start = grid.Index(grid.Start);
-            g[start] = 0f;
-            seen[start] = true;
-            float h = Estimate(grid.Start);
-            open.Push(start, Priority(0f, h), h);
+            int first = grid.Index(start);
+            g[first] = 0f;
+            seen[first] = true;
+            float h = Estimate(start);
+            open.Push(first, Priority(0f, h), h);
         }
 
         public bool IsClosed(Cell cell) => closed[Grid.Index(cell)];
@@ -97,10 +105,10 @@ namespace AICookbook.Pathfinding
         };
 
         /// <summary>
-        ///     Estimated cost from <paramref name="cell"/> to the goal, assuming the cheapest terrain (cost 1) all the way.
+        ///     Estimated cost from <paramref name="cell"/> to the goal, assuming the cheapest ground (cost 1) all the way.
         ///     Manhattan with diagonals allowed overestimates, so A* is no longer guaranteed to find the cheapest path.
         /// </summary>
-        public float Estimate(Cell cell) => Distance(cell, Grid.Goal, Heuristic);
+        public float Estimate(Cell cell) => Distance(cell, Goal, Heuristic);
 
         public static float Distance(Cell a, Cell b, Heuristic heuristic)
         {

@@ -42,16 +42,17 @@ namespace AICookbook.Menu
         public static readonly DemoInfo[] Demos =
         {
             // Ordered by importance: the techniques games use every day first, then search and learning methods
-            new DemoInfo("09", "A* · Dijkstra · Greedy", "Pathfinding",
-                "Watch three search algorithms explore a grid you can edit, and compare how much work each one does.",
+            new DemoInfo("09", "A* in a 3D Valley", "Pathfinding",
+                "Five units cross a valley of roads, mud, hills and a river. Move the flag or the obstacles and watch them find a new way.",
                 "PF_GridPathfinding",
-                new[] { "Right panel: map, algorithm, heuristic, diagonals and animation",
-                        "Left drag: walls  ·  Shift + left drag: mud  ·  Right drag: erase",
-                        "Drag the green and yellow cells: move start and goal",
-                        "G: AI debug view (g, h and f of the cell under the mouse)" },
-                "The three algorithms are the same loop with a different priority: Dijkstra expands the cheapest cell so far, " +
-                "Greedy the one that looks closest to the goal and A* adds both. In 'Swamp' Greedy wades through the mud; " +
-                "in 'Trap' compare how many cells A* and Dijkstra expand to find the same path."),
+                new[] { "Left click: move the flag (drag it to keep moving)",
+                        "Left drag a rock, tree or wall: move it  ·  Click a unit: select it",
+                        "Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom",
+                        "Right panel: view, algorithm, unit radius, cost blur, slope limit and turn distance",
+                        "G: AI debug view (cost and g, h and f of the cell under the mouse)" },
+                "The grid is built by scanning the scene, so dragging a rock changes it. The Cost view shows why the units " +
+                "stick to roads and keep away from walls; Search shows how much A* explores compared with Dijkstra. " +
+                "Raise the turn distance and the units cut their corners in curves."),
 
             new DemoInfo("01", "Zombie Infection", "Behaviour Trees",
                 "Citizens and zombies decide with behaviour trees: watch each node succeed, fail or keep running as the outbreak spreads.",
