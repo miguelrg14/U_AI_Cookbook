@@ -141,6 +141,28 @@ namespace AICookbook.Menu
         };
 
         /// <summary>
+        ///     Groups shown in the menu, in order. Each demo goes in the group of its technique.
+        /// </summary>
+        public static readonly string[] Categories = { "Moving", "Deciding", "Searching & learning", "Generating" };
+
+        /// <summary> One line under each group name in the menu </summary>
+        public static string CategoryBlurb(string category) => category switch
+        {
+            "Moving" => "How agents find their way and move together",
+            "Deciding" => "How an agent chooses what to do next",
+            "Searching & learning" => "Planning ahead and learning from experience",
+            _ => "Building the world itself",
+        };
+
+        public static string CategoryOf(DemoInfo demo) => demo.Technique switch
+        {
+            "Pathfinding" or "Steering Behaviours" => "Moving",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" => "Deciding",
+            "Adversarial Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Neuroevolution" => "Searching & learning",
+            _ => "Generating",
+        };
+
+        /// <summary>
         ///     Demo registered for <paramref name="scene"/>, if any
         /// </summary>
         public static bool TryGet(string scene, out DemoInfo demo)

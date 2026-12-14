@@ -37,7 +37,7 @@ namespace AICookbook.Neuroevolution
         Rect panelRect;
         Vector2 panelScroll;
         GUIStyle panelStyle, titleStyle, labelStyle, smallStyle, headerStyle, buttonStyle;
-        Texture2D panelBackground, pixel;
+        Texture2D pixel;
         float stylesScale = -1f;
 
         static readonly Color Accent = new Color32(110, 205, 165, 255);
@@ -221,6 +221,7 @@ namespace AICookbook.Neuroevolution
             if (race == null) return;
             leader = race.Leader();
             float scale = OverlayScale.Current;
+            GUI.skin = CookbookSkin.Get(scale);
             BuildStyles(scale);
 
             float margin = 12f * scale;
@@ -366,16 +367,13 @@ namespace AICookbook.Neuroevolution
             if (panelStyle != null && Mathf.Approximately(scale, stylesScale)) return;
             stylesScale = scale;
 
-            if (panelBackground == null)
+            if (pixel == null)
             {
-                panelBackground = new Texture2D(1, 1) { hideFlags = HideFlags.HideAndDontSave };
-                panelBackground.SetPixel(0, 0, new Color(0.07f, 0.075f, 0.105f, 0.92f));
-                panelBackground.Apply();
                 pixel = Texture2D.whiteTexture;
             }
 
             int pad = Mathf.RoundToInt(16 * scale);
-            panelStyle = new GUIStyle(GUI.skin.box) { padding = new RectOffset(pad, pad, pad, pad), normal = { background = panelBackground } };
+            panelStyle = CookbookSkin.PanelStyle(scale, pad);
             titleStyle = Label(24, scale, FontStyle.Bold, Color.white);
             headerStyle = Label(13, scale, FontStyle.Bold, Accent);
             labelStyle = Label(15, scale, FontStyle.Normal, new Color32(215, 220, 230, 255));

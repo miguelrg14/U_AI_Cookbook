@@ -8,7 +8,7 @@ Eleven classic game AI techniques implemented in Unity (C#), all in one project 
 
 ### ▶ [Play it in the browser](https://miguelrg14.github.io/U_AI_Cookbook/)
 
-![The main menu and a few seconds of each demo](docs/media/menu.gif)
+![The main menu: demos grouped by what their technique is for, with a preview of the one under the mouse](docs/media/menu.png)
 
 ## Demos
 

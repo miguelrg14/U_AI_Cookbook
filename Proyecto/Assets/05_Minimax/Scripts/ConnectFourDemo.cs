@@ -42,7 +42,6 @@ namespace AICookbook.Minimax
         Rect panelRect;
         Vector2 panelScroll;
         GUIStyle panelStyle, titleStyle, labelStyle, smallStyle, headerStyle, buttonStyle, selectedStyle, cellStyle;
-        Texture2D panelBackground;
         float stylesScale = -1f;
 
         static readonly Color Accent = new Color32(110, 205, 165, 255);
@@ -316,6 +315,7 @@ namespace AICookbook.Minimax
         {
             if (match == null) return;
             float scale = OverlayScale.Current;
+            GUI.skin = CookbookSkin.Get(scale);
             BuildStyles(scale);
 
             float margin = 12f * scale;
@@ -345,7 +345,7 @@ namespace AICookbook.Minimax
             GUILayout.Label("GAME", headerStyle);
             GUILayout.Label($"Pause before an AI move  {moveDelay:F1} s", labelStyle);
             moveDelay = GUILayout.HorizontalSlider(moveDelay, 0f, 2f);
-            autoRestart = GUILayout.Toggle(autoRestart, " New game after each AI vs AI game", labelStyle);
+            autoRestart = GUILayout.Toggle(autoRestart, " New game after each AI vs AI game");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("New game", buttonStyle)) NewGame();
             if (GUILayout.Button("Reset score", buttonStyle)) ResetScore();
@@ -425,15 +425,8 @@ namespace AICookbook.Minimax
             if (panelStyle != null && Mathf.Approximately(scale, stylesScale)) return;
             stylesScale = scale;
 
-            if (panelBackground == null)
-            {
-                panelBackground = new Texture2D(1, 1) { hideFlags = HideFlags.HideAndDontSave };
-                panelBackground.SetPixel(0, 0, new Color(0.07f, 0.075f, 0.105f, 0.92f));
-                panelBackground.Apply();
-            }
-
             int pad = Mathf.RoundToInt(16 * scale);
-            panelStyle = new GUIStyle(GUI.skin.box) { padding = new RectOffset(pad, pad, pad, pad), normal = { background = panelBackground } };
+            panelStyle = CookbookSkin.PanelStyle(scale, pad);
             titleStyle = Label(24, scale, FontStyle.Bold, Color.white);
             headerStyle = Label(13, scale, FontStyle.Bold, Accent);
             labelStyle = Label(15, scale, FontStyle.Normal, new Color32(215, 220, 230, 255));
@@ -441,7 +434,7 @@ namespace AICookbook.Minimax
             cellStyle.wordWrap = false;
             smallStyle = Label(13, scale, FontStyle.Italic, new Color32(170, 178, 195, 255));
             buttonStyle = new GUIStyle(GUI.skin.button) { fontSize = OverlayScale.Font(13, scale), fontStyle = FontStyle.Bold, wordWrap = false };
-            selectedStyle = new GUIStyle(buttonStyle) { normal = { textColor = Accent }, hover = { textColor = Accent } };
+            selectedStyle = new GUIStyle(buttonStyle) { normal = buttonStyle.onNormal, hover = buttonStyle.onHover, active = buttonStyle.onActive };
         }
 
         static GUIStyle Label(float size, float scale, FontStyle style, Color color) => new GUIStyle(GUI.skin.label)

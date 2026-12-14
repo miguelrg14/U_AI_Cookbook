@@ -27,7 +27,6 @@ namespace AICookbook.Menu
         DemoInfo currentDemo;
 
         GUIStyle panelStyle, titleStyle, accentStyle, textStyle, headerStyle, buttonStyle;
-        Texture2D panelBackground;
         float stylesScale = -1f;
 
         static bool InMenu => SceneManager.GetActiveScene().name == DemoCatalog.MenuScene;
@@ -78,12 +77,13 @@ namespace AICookbook.Menu
             if (InMenu || hideOverlay) return;
 
             float scale = OverlayScale.Current;
+            GUI.skin = CookbookSkin.Get(scale);
             BuildStyles(scale);
             GUI.depth = -1000;
 
             // Bottom-left buttons, sized from their text
             float margin = 12 * scale;
-            var menuContent = new GUIContent("< Menu (Esc)");
+            var menuContent = new GUIContent("Menu  (Esc)");
             Vector2 menuSize = buttonStyle.CalcSize(menuContent);
             var menuRect = new Rect(margin, Screen.height - menuSize.y - margin, menuSize.x, menuSize.y);
             if (GUI.Button(menuRect, menuContent, buttonStyle))
@@ -138,20 +138,8 @@ namespace AICookbook.Menu
             if (Mathf.Approximately(scale, stylesScale) && panelStyle != null) return;
             stylesScale = scale;
 
-            if (panelBackground == null)
-            {
-                panelBackground = new Texture2D(1, 1) { hideFlags = HideFlags.HideAndDontSave };
-                panelBackground.SetPixel(0, 0, new Color(0.07f, 0.075f, 0.105f, 0.88f));
-                panelBackground.Apply();
-            }
-
             int padding = Mathf.RoundToInt(18 * scale);
-            panelStyle = new GUIStyle(GUI.skin.box)
-            {
-                padding = new RectOffset(padding, padding, padding, padding),
-                margin = new RectOffset(0, 0, 0, 0),
-                normal = { background = panelBackground }
-            };
+            panelStyle = CookbookSkin.PanelStyle(scale, padding);
             var accent = new Color32(110, 205, 165, 255);
             var secondary = new Color32(205, 210, 222, 255);
             titleStyle = Label(28, scale, FontStyle.Bold, Color.white);
