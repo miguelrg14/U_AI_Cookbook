@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace AICookbook.Minimax
 {
-    public enum PlayerKind { Human, Random, Minimax, Negamax, Aspiration, Engine }
+    public enum PlayerKind { Human, Random, Minimax, Negamax, Aspiration, Engine, MonteCarlo }
 
     /// <summary>
     ///     One side of the game when it is played by the computer: chooses a column with the algorithm of its
@@ -29,6 +29,8 @@ namespace AICookbook.Minimax
 
         /// <summary> Engine only: iterative deepening, transposition table, move ordering and opening book </summary>
         public readonly SearchEngine Engine = new SearchEngine();
+        /// <summary> MonteCarlo only: tree search guided by random games instead of an evaluation </summary>
+        public readonly MonteCarloTreeSearch MonteCarlo;
 
         readonly Random random;
         int? previousScore;
@@ -38,12 +40,14 @@ namespace AICookbook.Minimax
             Kind = kind;
             Depth = depth;
             random = new Random(seed);
+            MonteCarlo = new MonteCarloTreeSearch(seed + 1000);
         }
 
         public static string NameOf(PlayerKind kind) => kind switch
         {
             PlayerKind.Negamax => "Negamax α-β",
             PlayerKind.Engine => "Engine",
+            PlayerKind.MonteCarlo => "MCTS",
             _ => kind.ToString(),
         };
 
@@ -54,8 +58,8 @@ namespace AICookbook.Minimax
             var timer = Stopwatch.StartNew();
 
             SearchResult result;
-            // The engine with its book opens from the book instead of at random
-            bool randomOpening = RandomFirstMove && !(Kind == PlayerKind.Engine && Engine.UseBook);
+            // The engine with its book opens from the book instead of at random; MCTS is random enough by itself
+            bool randomOpening = RandomFirstMove && !(Kind == PlayerKind.Engine && Engine.UseBook) && Kind != PlayerKind.MonteCarlo;
             if (Kind == PlayerKind.Random || (randomOpening && ConnectFourRules.IsEmpty(copy)))
             {
                 var moves = ConnectFourRules.ValidMoves(copy);
@@ -69,6 +73,7 @@ namespace AICookbook.Minimax
                     PlayerKind.Negamax => AdversarialSearch.Negamax(copy, Depth, player),
                     PlayerKind.Aspiration => Aspiration(copy, player),
                     PlayerKind.Engine => Engine.Search(copy, player),
+                    PlayerKind.MonteCarlo => MonteCarlo.Search(copy, player),
                     _ => throw new InvalidOperationException($"{Kind} does not search"),
                 };
             }

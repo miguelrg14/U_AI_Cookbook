@@ -7,8 +7,9 @@ namespace AICookbook.Minimax
     /// <summary>
     ///     Connect Four between humans and search algorithms. Everything is built and drawn at runtime:
     ///     <list type="bullet">
-    ///         <item>each side can be a human (click a column) or an AI: Random, Minimax, Negamax α-β, Aspiration or the
-    ///               Engine (iterative deepening on a time budget, transposition table, move ordering, opening book)</item>
+    ///         <item>each side can be a human (click a column) or an AI: Random, Minimax, Negamax α-β, Aspiration, the
+    ///               Engine (iterative deepening on a time budget, transposition table, move ordering, opening book) or
+    ///               Monte Carlo tree search, which needs no evaluation and learns from random games instead</item>
     ///         <item>the panel compares what every decision costs (positions visited and time) and keeps the score</item>
     ///         <item>with the AI debug view (G), the last decision of the AI is shown above the board</item>
     ///     </list>
@@ -171,7 +172,9 @@ namespace AICookbook.Minimax
             }
         }
 
-        string Describe(int player) => IsHuman(player) ? "Human" : $"{ConnectFourAI.NameOf(kinds[player - 1])}, depth {ais[player - 1].Depth}";
+        string Describe(int player) => IsHuman(player) ? "Human"
+            : kinds[player - 1] == PlayerKind.MonteCarlo ? $"MCTS, {ais[player - 1].MonteCarlo.Iterations:N0} games"
+            : $"{ConnectFourAI.NameOf(kinds[player - 1])}, depth {ais[player - 1].Depth}";
 
         int MouseColumn()
         {
@@ -306,6 +309,9 @@ namespace AICookbook.Minimax
                 var ai = ais[player - 1];
                 if (ai.Decisions == 0 || ai.LastSearch.Nodes == 0) return null;
                 string research = ai.LastSearch.ReSearched ? " (re-searched)" : "";
+                if (ai.Kind == PlayerKind.MonteCarlo)
+                    return $"{PlayerNames[player]} · MCTS, {ai.MonteCarlo.Iterations:N0} random games: column {ai.LastSearch.Column + 1}, " +
+                           $"wins {ai.LastSearch.Score}% of them, tree of {ai.MonteCarlo.TreeSize:N0} nodes {ai.MonteCarlo.TreeDepth} moves deep, {ai.LastMilliseconds:F0} ms";
                 int depth = ai.Kind == PlayerKind.Engine ? ai.Engine.ReachedDepth : ai.Depth;
                 return $"{PlayerNames[player]} · {ConnectFourAI.NameOf(ai.Kind)} depth {depth}: column {ai.LastSearch.Column + 1}, " +
                        $"score {ai.LastSearch.Score}, {ai.LastSearch.Nodes:N0} positions{research}, {ai.LastMilliseconds:F0} ms";
@@ -331,8 +337,9 @@ namespace AICookbook.Minimax
             GUILayout.BeginVertical(panelStyle);
 
             GUILayout.Label("Connect Four", titleStyle);
-            GUILayout.Label("Every AI searches the same game tree with the same evaluation. They differ in how much of the tree " +
-                            "they visit to reach a decision: compare the positions and the time of each one.", smallStyle);
+            GUILayout.Label("The minimax family searches the same game tree with the same evaluation and differs in how much of " +
+                            "it they visit: compare the positions and the time of each one. MCTS has no evaluation: it plays " +
+                            "thousands of random games and grows its tree towards the columns that win them.", smallStyle);
             GUILayout.Space(8 * scale);
 
             GUILayout.Label(StatusText(), labelStyle);
@@ -341,7 +348,10 @@ namespace AICookbook.Minimax
             for (int side = 0; side < 2; side++) PlayerControls(side, scale);
 
             for (int side = 0; side < 2; side++)
+            {
                 if (kinds[side] == PlayerKind.Engine) EnginePanel(side, scale);
+                if (kinds[side] == PlayerKind.MonteCarlo) MonteCarloPanel(side, scale);
+            }
 
             GUILayout.Space(6 * scale);
             GUILayout.Label("COST OF EACH DECISION (AVERAGE)", headerStyle);
@@ -386,7 +396,7 @@ namespace AICookbook.Minimax
                 for (int i = start; i < Mathf.Min(start + 3, all.Length); i++)
                 {
                     var kind = all[i];
-                    string name = kind == PlayerKind.Negamax ? "Negamax α-β" : kind.ToString();
+                    string name = ConnectFourAI.NameOf(kind);
                     if (GUILayout.Button(name, kinds[side] == kind ? selectedStyle : buttonStyle)) SetKind(side, kind);
                 }
                 GUILayout.EndHorizontal();
@@ -413,6 +423,17 @@ namespace AICookbook.Minimax
                     engine.Clear();
                     ResetScore();
                 }
+            }
+            else if (kinds[side] == PlayerKind.MonteCarlo)
+            {
+                var mcts = ai.MonteCarlo;
+                GUILayout.Label($"Random games per move  {mcts.Iterations:N0}", labelStyle);
+                float log = GUILayout.HorizontalSlider(Mathf.Log10(mcts.Iterations), 2f, 4.7f);
+                int iterations = Mathf.RoundToInt(Mathf.Pow(10f, log) / 100f) * 100;
+                if (iterations != mcts.Iterations) { mcts.Iterations = Mathf.Max(100, iterations); ResetScore(); }
+                GUILayout.Label($"Exploration  {mcts.Exploration:F2}", labelStyle);
+                float exploration = Mathf.Round(GUILayout.HorizontalSlider((float)mcts.Exploration, 0.1f, 3f) * 20f) / 20f;
+                if (!Mathf.Approximately(exploration, (float)mcts.Exploration)) { mcts.Exploration = exploration; ResetScore(); }
             }
             else if (kinds[side] >= PlayerKind.Minimax)
             {
@@ -473,6 +494,48 @@ namespace AICookbook.Minimax
                 : engine.TimedOut ? $"out of time during depth {engine.ReachedDepth + 1}" : "searched the whole game";
             GUILayout.Label($"Reached depth {engine.ReachedDepth} in {ai.LastMilliseconds:F0} ms ({end}).", smallStyle);
             GUILayout.Label($"Table hits {engine.TableHits:N0}   ·   cut-offs by the first move tried {engine.FirstMoveCutOffRate:P0}", smallStyle);
+        }
+
+        /// <summary> What MCTS found on its last move: how often it tried each column and how often it won from there </summary>
+        void MonteCarloPanel(int side, float scale)
+        {
+            var ai = ais[side];
+            var mcts = ai.MonteCarlo;
+            int player = side + 1;
+            GUILayout.Space(6 * scale);
+            var header = new GUIStyle(headerStyle) { normal = { textColor = PlayerColorsSrgb[player] } };
+            GUILayout.Label($"{PlayerNames[player].ToUpperInvariant()} MCTS · LAST MOVE", header);
+            if (ai.Decisions == 0 || mcts.RootColumns.Count == 0)
+            {
+                GUILayout.Label("Hasn't moved yet.", smallStyle);
+                return;
+            }
+
+            // One bar per column: its height is the share of games that went through it, its colour the win rate
+            int columns = match.Columns;
+            Rect area = GUILayoutUtility.GetRect(10f, 100f * scale, GUILayout.ExpandWidth(true));
+            GUI.color = new Color(0f, 0f, 0f, 0.35f);
+            GUI.DrawTexture(area, Texture2D.whiteTexture);
+            int most = 1;
+            foreach (var c in mcts.RootColumns) most = Mathf.Max(most, c.Visits);
+            float slot = area.width / columns;
+            var label = new GUIStyle(smallStyle) { alignment = TextAnchor.UpperCenter, fontStyle = FontStyle.Normal, wordWrap = false };
+            foreach (var c in mcts.RootColumns)
+            {
+                // Tallest bar: the column tried most
+                float h = Mathf.Max(2f, (area.height - 20f * scale) * c.Visits / most);
+                var bar = new Rect(area.x + c.Column * slot + slot * 0.15f, area.yMax - h, slot * 0.7f, h);
+                GUI.color = Color.Lerp(new Color32(230, 70, 60, 255), Accent, (float)c.WinRate);
+                if (c.Column == ai.LastSearch.Column) GUI.color = Color.Lerp(GUI.color, Color.white, 0.35f);
+                GUI.DrawTexture(bar, Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(area.x + c.Column * slot, bar.y - 16f * scale, slot, 16f * scale), $"{c.WinRate:P0}", label);
+            }
+            GUI.color = Color.white;
+            GUILayout.Label("Bars: how many of the random games went through each column (the tallest, tried most, is the one " +
+                            "it plays). Labels: how many of them it won, draws counting half.", smallStyle);
+            GUILayout.Label($"Tree of {mcts.TreeSize:N0} nodes, up to {mcts.TreeDepth} moves deep · {mcts.Positions:N0} positions " +
+                            $"in {ai.LastMilliseconds:F0} ms", smallStyle);
         }
 
         /// <summary> Heuristic scores as numbers, forced results as "wins in N" / "loses in N" (moves of both sides) </summary>
