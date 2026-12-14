@@ -7,7 +7,8 @@ namespace AICookbook.Minimax
     /// <summary>
     ///     Connect Four between humans and search algorithms. Everything is built and drawn at runtime:
     ///     <list type="bullet">
-    ///         <item>each side can be a human (click a column) or an AI: Random, Minimax, Negamax α-β or Aspiration</item>
+    ///         <item>each side can be a human (click a column) or an AI: Random, Minimax, Negamax α-β, Aspiration or the
+    ///               Engine (iterative deepening on a time budget, transposition table, move ordering, opening book)</item>
     ///         <item>the panel compares what every decision costs (positions visited and time) and keeps the score</item>
     ///         <item>with the AI debug view (G), the last decision of the AI is shown above the board</item>
     ///     </list>
@@ -80,6 +81,7 @@ namespace AICookbook.Minimax
         void NewGame()
         {
             match = new ConnectFourMatch();
+            foreach (var ai in ais) ai?.Engine.Clear(); // a new game starts with an empty transposition table
             dropping = false;
             waitTimer = moveDelay;
             restartTimer = 0f;
@@ -304,7 +306,8 @@ namespace AICookbook.Minimax
                 var ai = ais[player - 1];
                 if (ai.Decisions == 0 || ai.LastSearch.Nodes == 0) return null;
                 string research = ai.LastSearch.ReSearched ? " (re-searched)" : "";
-                return $"{PlayerNames[player]} · {ConnectFourAI.NameOf(ai.Kind)} depth {ai.Depth}: column {ai.LastSearch.Column + 1}, " +
+                int depth = ai.Kind == PlayerKind.Engine ? ai.Engine.ReachedDepth : ai.Depth;
+                return $"{PlayerNames[player]} · {ConnectFourAI.NameOf(ai.Kind)} depth {depth}: column {ai.LastSearch.Column + 1}, " +
                        $"score {ai.LastSearch.Score}, {ai.LastSearch.Nodes:N0} positions{research}, {ai.LastMilliseconds:F0} ms";
             }
         }
@@ -337,6 +340,9 @@ namespace AICookbook.Minimax
 
             for (int side = 0; side < 2; side++) PlayerControls(side, scale);
 
+            for (int side = 0; side < 2; side++)
+                if (kinds[side] == PlayerKind.Engine) EnginePanel(side, scale);
+
             GUILayout.Space(6 * scale);
             GUILayout.Label("COST OF EACH DECISION (AVERAGE)", headerStyle);
             StatsTable();
@@ -351,7 +357,8 @@ namespace AICookbook.Minimax
             if (GUILayout.Button("Reset score", buttonStyle)) ResetScore();
             GUILayout.EndHorizontal();
             GUILayout.Label("A human plays by clicking a column. Deeper searches play better but take longer: " +
-                            "Minimax is limited to depth 6, the pruning searches go up to 9.", smallStyle);
+                            "Minimax is limited to depth 6, the pruning searches go up to 9. The engine gets a time " +
+                            "budget instead and goes as deep as it can; switch its techniques off to see what each one saves.", smallStyle);
 
             GUILayout.EndVertical();
             GUILayout.EndScrollView();
@@ -372,16 +379,42 @@ namespace AICookbook.Minimax
             var header = new GUIStyle(headerStyle) { normal = { textColor = PlayerColorsSrgb[player] } };
             GUILayout.Label($"{PlayerNames[player].ToUpperInvariant()} · PLAYER {player}{(player == 1 ? " (starts)" : "")}", header);
 
-            GUILayout.BeginHorizontal();
-            foreach (PlayerKind kind in System.Enum.GetValues(typeof(PlayerKind)))
+            var all = (PlayerKind[])System.Enum.GetValues(typeof(PlayerKind));
+            for (int start = 0; start < all.Length; start += 3)
             {
-                string name = kind == PlayerKind.Negamax ? "Negamax" : kind == PlayerKind.Aspiration ? "Aspir." : kind.ToString();
-                if (GUILayout.Button(name, kinds[side] == kind ? selectedStyle : buttonStyle)) SetKind(side, kind);
+                GUILayout.BeginHorizontal();
+                for (int i = start; i < Mathf.Min(start + 3, all.Length); i++)
+                {
+                    var kind = all[i];
+                    string name = kind == PlayerKind.Negamax ? "Negamax α-β" : kind.ToString();
+                    if (GUILayout.Button(name, kinds[side] == kind ? selectedStyle : buttonStyle)) SetKind(side, kind);
+                }
+                GUILayout.EndHorizontal();
             }
-            GUILayout.EndHorizontal();
 
             var ai = ais[side];
-            if (kinds[side] >= PlayerKind.Minimax)
+            if (kinds[side] == PlayerKind.Engine)
+            {
+                var engine = ai.Engine;
+                GUILayout.Label($"Time per move  {engine.TimeBudgetMs} ms", labelStyle);
+                float log = GUILayout.HorizontalSlider(Mathf.Log10(engine.TimeBudgetMs), 1.3f, 3.5f);
+                int budget = Mathf.RoundToInt(Mathf.Pow(10f, log) / 10f) * 10;
+                if (budget != engine.TimeBudgetMs) { engine.TimeBudgetMs = Mathf.Max(20, budget); ResetScore(); }
+                GUILayout.BeginHorizontal();
+                bool table = GUILayout.Toggle(engine.UseTable, " Table");
+                bool ordering = GUILayout.Toggle(engine.UseOrdering, " Ordering");
+                bool book = GUILayout.Toggle(engine.UseBook, " Book");
+                GUILayout.EndHorizontal();
+                if (table != engine.UseTable || ordering != engine.UseOrdering || book != engine.UseBook)
+                {
+                    engine.UseTable = table;
+                    engine.UseOrdering = ordering;
+                    engine.UseBook = book;
+                    engine.Clear();
+                    ResetScore();
+                }
+            }
+            else if (kinds[side] >= PlayerKind.Minimax)
             {
                 GUILayout.Label($"Search depth  {ai.Depth} moves", labelStyle);
                 int depth = Mathf.RoundToInt(GUILayout.HorizontalSlider(ai.Depth, 1, MaxDepth(kinds[side])));
@@ -393,6 +426,61 @@ namespace AICookbook.Minimax
                 ai.AspirationWindow = Mathf.RoundToInt(GUILayout.HorizontalSlider(ai.AspirationWindow, 1, 200));
             }
             GUILayout.Space(4 * scale);
+        }
+
+        /// <summary> What the engine did on its last move: each iteration of the deepening, and how well it pruned </summary>
+        void EnginePanel(int side, float scale)
+        {
+            var ai = ais[side];
+            var engine = ai.Engine;
+            int player = side + 1;
+            GUILayout.Space(6 * scale);
+            var header = new GUIStyle(headerStyle) { normal = { textColor = PlayerColorsSrgb[player] } };
+            GUILayout.Label($"{PlayerNames[player].ToUpperInvariant()} ENGINE · LAST MOVE", header);
+
+            if (ai.Decisions == 0)
+            {
+                GUILayout.Label("Hasn't moved yet.", smallStyle);
+                return;
+            }
+            if (engine.FromBook)
+            {
+                GUILayout.Label($"Column {ai.LastSearch.Column + 1} from the opening book: no search needed.", labelStyle);
+                return;
+            }
+
+            // One row per finished iteration: the decision settles as the search gets deeper
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("Depth", smallStyle, GUILayout.Width(panelRect.width * 0.17f));
+            GUILayout.Label("Column", smallStyle, GUILayout.Width(panelRect.width * 0.19f));
+            GUILayout.Label("Score", smallStyle, GUILayout.Width(panelRect.width * 0.22f));
+            GUILayout.Label("Positions", smallStyle);
+            GUILayout.EndHorizontal();
+            var iterations = engine.Iterations;
+            int first = Mathf.Max(0, iterations.Count - 6);
+            for (int i = first; i < iterations.Count; i++)
+            {
+                var it = iterations[i];
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(it.Depth.ToString(), cellStyle, GUILayout.Width(panelRect.width * 0.17f));
+                GUILayout.Label((it.Column + 1).ToString(), cellStyle, GUILayout.Width(panelRect.width * 0.19f));
+                GUILayout.Label(ScoreText(it.Score), cellStyle, GUILayout.Width(panelRect.width * 0.22f));
+                GUILayout.Label($"{it.Nodes:N0}", cellStyle);
+                GUILayout.EndHorizontal();
+            }
+
+            string end = engine.Solved ? "stopped: the result is forced"
+                : engine.TimedOut ? $"out of time during depth {engine.ReachedDepth + 1}" : "searched the whole game";
+            GUILayout.Label($"Reached depth {engine.ReachedDepth} in {ai.LastMilliseconds:F0} ms ({end}).", smallStyle);
+            GUILayout.Label($"Table hits {engine.TableHits:N0}   ·   cut-offs by the first move tried {engine.FirstMoveCutOffRate:P0}", smallStyle);
+        }
+
+        /// <summary> Heuristic scores as numbers, forced results as "wins in N" / "loses in N" (moves of both sides) </summary>
+        static string ScoreText(int score)
+        {
+            int toEnd = BoardEvaluator.WinScore - Mathf.Abs(score);
+            if (toEnd < 1000) return score > 0 ? $"wins in {toEnd}" : $"loses in {toEnd}";
+            return score.ToString();
         }
 
         void StatsTable()

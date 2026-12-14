@@ -97,15 +97,18 @@ namespace AICookbook.Menu
                 "above each agent is that action. Watch the stamina bars: an agent that runs out of stamina must rest " +
                 "until it is full again, which gives the prey a chance to escape."),
 
-            new DemoInfo("05", "Connect Four · Minimax, Negamax, Aspiration", "Adversarial Search",
+            new DemoInfo("05", "Connect Four · Minimax to a Game Engine", "Adversarial Search",
                 "Choose human or AI players and pit the search algorithms against each other.",
                 "Minimax_ConnectFour",
-                new[] { "Right panel: human or AI for each side, search depth and the cost of every decision", "Left click on a column: drop a piece (human player)",
+                new[] { "Right panel: human or AI for each side, search depth or time per move and the cost of every decision",
+                        "Engine: switch the transposition table, move ordering and opening book on and off",
+                        "Left click on a column: drop a piece (human player)",
                         "G: AI debug view (chosen column, score, positions searched and time)" },
                 "The three AIs search the same game tree and reach the same decisions; what changes is the cost. " +
                 "Minimax explores every move, Negamax with alpha-beta skips branches that cannot change the result " +
                 "(it searches deeper with far fewer positions) and Aspiration bets on a narrow score window. " +
-                "Press G during an AI vs AI game to compare how many positions each one visits."),
+                "The Engine adds what game engines use: iterative deepening on a time budget, a transposition table, " +
+                "move ordering and an opening book, and shows how its decision settles depth after depth."),
 
             new DemoInfo("11", "Self-Driving Cars", "Neuroevolution",
                 "Cars driven by small neural networks learn to race around a circuit through selection, crossover and mutation.",

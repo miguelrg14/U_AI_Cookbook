@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace AICookbook.Minimax
 {
-    public enum PlayerKind { Human, Random, Minimax, Negamax, Aspiration }
+    public enum PlayerKind { Human, Random, Minimax, Negamax, Aspiration, Engine }
 
     /// <summary>
     ///     One side of the game when it is played by the computer: chooses a column with the algorithm of its
@@ -27,6 +27,9 @@ namespace AICookbook.Minimax
         public double TotalMilliseconds { get; private set; }
         public int ReSearches { get; private set; }
 
+        /// <summary> Engine only: iterative deepening, transposition table, move ordering and opening book </summary>
+        public readonly SearchEngine Engine = new SearchEngine();
+
         readonly Random random;
         int? previousScore;
 
@@ -40,6 +43,7 @@ namespace AICookbook.Minimax
         public static string NameOf(PlayerKind kind) => kind switch
         {
             PlayerKind.Negamax => "Negamax α-β",
+            PlayerKind.Engine => "Engine",
             _ => kind.ToString(),
         };
 
@@ -50,7 +54,9 @@ namespace AICookbook.Minimax
             var timer = Stopwatch.StartNew();
 
             SearchResult result;
-            if (Kind == PlayerKind.Random || (RandomFirstMove && ConnectFourRules.IsEmpty(copy)))
+            // The engine with its book opens from the book instead of at random
+            bool randomOpening = RandomFirstMove && !(Kind == PlayerKind.Engine && Engine.UseBook);
+            if (Kind == PlayerKind.Random || (randomOpening && ConnectFourRules.IsEmpty(copy)))
             {
                 var moves = ConnectFourRules.ValidMoves(copy);
                 result = new SearchResult { Column = moves.Count > 0 ? moves[random.Next(moves.Count)] : -1 };
@@ -62,6 +68,7 @@ namespace AICookbook.Minimax
                     PlayerKind.Minimax => AdversarialSearch.Minimax(copy, Depth, player),
                     PlayerKind.Negamax => AdversarialSearch.Negamax(copy, Depth, player),
                     PlayerKind.Aspiration => Aspiration(copy, player),
+                    PlayerKind.Engine => Engine.Search(copy, player),
                     _ => throw new InvalidOperationException($"{Kind} does not search"),
                 };
             }

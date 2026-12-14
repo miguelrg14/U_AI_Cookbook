@@ -18,7 +18,7 @@ Eleven classic game AI techniques implemented in Unity (C#), all in one project 
 | 02 | Decision Trees | Predator & prey | Right click an agent to follow the yes/no path its tree takes every frame |
 | 03 | Finite State Machines | Predator & prey | Same hunt as 02, with the live state diagram and the conditions of every transition |
 | 04 | Noise · Cellular automata · Wave function collapse | Three map generators | Switch generator, turn its knobs and step it to see how each one builds a map |
-| 05 | Minimax · Negamax α-β · Aspiration | Connect Four | Pit the algorithms against each other and press **G** to compare positions searched and time |
+| 05 | Minimax · Negamax α-β · Aspiration · game engine | Connect Four | Pit the algorithms against each other, then give the engine a time budget and switch its techniques on and off |
 | 06 | Genetic Algorithms | Launch to target | The whole population fires at once; move the target or the wall and watch it adapt on the fitness map |
 | 07 | Q-Learning · SARSA | Maze and cliff walking | Draw walls, move the goal and watch the values spread from it |
 | 08 | Steering Behaviours | Flocking | Change the weight of each boid rule live, unleash a predator or lead the flock with the mouse |
@@ -48,6 +48,7 @@ The reinforcement learning clip is sped up ×5.
 
 - **Procedural generation (04).** Three generators on one panel, each written from scratch: fractal Perlin noise cut into biomes (every cell is computed alone), a cave-carving cellular automaton (every cell copies its neighbours) and wave function collapse with 16 road tiles (each choice rules out what can't fit next to it, so every road ends up connected). Tests check that WFC always finishes with a consistent map and that the automaton removes isolated cells.
 - **Adversarial search (05).** Minimax, Negamax with alpha-beta pruning and aspiration windows share one board model and one symmetric evaluation function. Tests check that all three pick a move with the same value on random positions, and that alpha-beta searches far fewer positions to get it.
+  On top of them, a small game engine adds iterative deepening on a time budget, a Zobrist-hashed transposition table, move ordering (best move from the table, killer moves, history) and an opening book. The book was generated offline by the engine itself. The panel shows how its decision settles depth after depth. Tests check that it still matches plain Negamax and that each technique saves positions.
 - **Reinforcement learning (07).** Tabular Q-Learning and SARSA on an editable grid, with a value heatmap, the greedy policy, a learning curve and live α/γ/ε controls. The cliff-walking map reproduces the textbook result (Sutton & Barto, example 6.6): Q-Learning learns the shortest path along the edge, while SARSA learns a safer route and earns more reward while it keeps exploring.
 - **Steering behaviours (08).** Reynolds' boids from scratch: seek, flee, arrive, pursuit, wander, obstacle avoidance and the three flocking rules, combined as weighted forces. A spatial grid keeps the neighbour search linear, so a few hundred boids run in the browser on the CPU. The debug view breaks down every force acting on the selected boid.
 - **Pathfinding (09).** A*, Dijkstra and greedy best-first are one best-first search with a different priority, on a binary heap. The search can be animated one expansion at a time, and tests check against Dijkstra on random grids that A* with an admissible heuristic always finds the cheapest path while expanding no more cells, and that Manhattan with diagonals breaks that guarantee.
@@ -74,7 +75,7 @@ Window → General → Test Runner → EditMode → Run All.
 | Assembly | Covers |
 |----------|--------|
 | `AICookbook.Shared.Tests` | Target detection ranges and hysteresis with real colliders, agent movement |
-| `AICookbook.Minimax.Tests` | Connect Four rules and turns; every AI takes wins and blocks losses without touching the real board; search beats random play; Minimax, Negamax and Aspiration agree; alpha-beta visits fewer positions |
+| `AICookbook.Minimax.Tests` | Connect Four rules and turns; every AI takes wins and blocks losses without touching the real board; search beats random play; Minimax, Negamax, Aspiration and the engine agree; alpha-beta, the transposition table and move ordering each visit fewer positions; the engine keeps its time budget; the opening book answers mirrored positions |
 | `AICookbook.GeneticAlgorithms.Tests` | Population, selection, crossover (including a BLX-α regression test), mutation ranges, and a full run that must improve the population |
 | `AICookbook.ReinforcementLearning.Tests` | Grid world rules, the Q-Learning update, the shortest path through the maze, and the cliff-walking result |
 | `AICookbook.Pathfinding.Tests` | Binary heap, corner cutting, path validity, no-path cases, A* and Dijkstra agree on random grids, what each preset map is meant to show |
