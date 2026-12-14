@@ -110,6 +110,18 @@ namespace AICookbook.Menu
                 "The Engine adds what game engines use: iterative deepening on a time budget, a transposition table, " +
                 "move ordering and an opening book, and shows how its decision settles depth after depth."),
 
+            new DemoInfo("12", "Chess Engine", "Game Tree Search",
+                "Play chess against an engine that thinks in real time, or watch two engines play each other.",
+                "Chess_Engine",
+                new[] { "Left click a piece, then a marked square: move it (human player)",
+                        "Right panel: human or engine for each side, time per move, the engine's techniques on and off",
+                        "Take back, flip the board, new game",
+                        "G: AI debug view (the engine's last decision and the line it expects)" },
+                "The engine is the Minimax of demo 05 made fast enough for chess: it searches deeper and deeper until its time " +
+                "runs out, remembers positions it has already seen, tries the most promising moves first and keeps looking at " +
+                "captures past its depth limit. The panel shows how its choice changes depth after depth; switch a technique " +
+                "off and watch how much shallower it searches in the same time."),
+
             new DemoInfo("11", "Self-Driving Cars", "Neuroevolution",
                 "Cars driven by small neural networks learn to race around a circuit through selection, crossover and mutation.",
                 "NE_SelfDrivingCars",
