@@ -167,6 +167,18 @@ namespace AICookbook.Menu
                 "into triangles and merged into convex polygons; A* picks which polygons to cross and the funnel pulls the " +
                 "line through their shared edges tight. Compare it with the path through the middles and with the shortest of all."),
 
+            new DemoInfo("20", "Squad · Coordinated Tactics", "Squad Tactics",
+                "Four soldiers take a position as one: support pins the defenders down while the flankers go round the sandbags.",
+                "Squad_Assault",
+                new[] { "Right panel: coordinated squad or every soldier on its own",
+                        "Switch suppressing fire or bounding overwatch off to see what each is worth",
+                        "Show the danger map and the spots the squad reads from the ground",
+                        "Fight 40 battles of each in the background and compare",
+                        "G: AI debug view (what each soldier is doing)" },
+                "The squad moves up in formation out of reach, then splits. The support pair bounds forward from cover to " +
+                "cover, one moving while the other covers, and keeps every defender's head down with suppressing fire. Only " +
+                "then do the flankers go round, by the least dangerous way, to where the sandbags no longer protect them."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -276,7 +288,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
             _ => "Generating",
         };

@@ -12,12 +12,14 @@
   <Project Path="AICookbook.GeneticAlgorithms.csproj" />
   <Project Path="AICookbook.BehaviourTrees.csproj" />
   <Project Path="AICookbook.Neuroevolution.csproj" />
+  <Project Path="AICookbook.Squad.csproj" />
   <Project Path="AICookbook.Stealth.csproj" />
   <Project Path="AICookbook.Chess.csproj" />
   <Project Path="AICookbook.Menu.csproj" />
   <Project Path="AICookbook.DecisionTrees.csproj" />
   <Project Path="AICookbook.Htn.csproj" />
   <Project Path="AICookbook.UtilityAI.csproj" />
+  <Project Path="AICookbook.Squad.Tests.csproj" />
   <Project Path="AICookbook.ProceduralGeneration.csproj" />
   <Project Path="AICookbook.Stealth.Tests.csproj" />
   <Project Path="AICookbook.NavMesh.csproj" />
