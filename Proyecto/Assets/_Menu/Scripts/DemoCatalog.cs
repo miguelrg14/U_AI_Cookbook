@@ -63,17 +63,17 @@ namespace AICookbook.Menu
                 "The icon above each agent is its current state. Compare it with demo 02: here behaviour only changes " +
                 "through explicit transitions. Prey also watch each other, so when one escapes nearby ones panic."),
 
-            new DemoInfo("04", "Procedural Terrain", "Procedural Generation",
+            new DemoInfo("04", "Perlin Noise Terrain", "Procedural Generation",
                 "A terrain mesh generated at runtime using Perlin noise.",
                 "PCG_ProceduralGeneration",
                 new[] { FreeCamera },
                 "The mesh is built vertex by vertex when the scene starts: a grid whose heights come from Perlin noise, " +
                 "joined into triangles. Fly close to see its shape."),
 
-            new DemoInfo("05", "Connect Four", "Minimax · Negamax α-β · Aspiration",
+            new DemoInfo("05", "Connect Four · Minimax, Negamax, Aspiration", "Adversarial Search",
                 "Choose human or AI players and pit the search algorithms against each other.",
                 "Minimax_ConnectFour",
-                new[] { "Pick a player type for each side and start the game", "Left click on a column: drop a piece (human player)",
+                new[] { "Right panel: human or AI for each side, search depth and the cost of every decision", "Left click on a column: drop a piece (human player)",
                         "G: AI debug view (chosen column, score, positions searched and time)" },
                 "The three AIs search the same game tree and reach the same decisions; what changes is the cost. " +
                 "Minimax explores every move, Negamax with alpha-beta skips branches that cannot change the result " +
@@ -86,7 +86,7 @@ namespace AICookbook.Menu
                 new[] { "Space: shoot with the best individual found so far" },
                 "Every shot is an individual: two angles and a strength. After each generation the best ones are selected, " +
                 "crossed and mutated, so shots land closer and closer to the target."),
-            new DemoInfo("07", "Learning a Maze", "Reinforcement Learning",
+            new DemoInfo("07", "Q-Learning & SARSA in a Maze", "Reinforcement Learning",
                 "Q-Learning and SARSA learn by trial and error which way to go; watch the values spread from the goal.",
                 "RL_GridWorld",
                 new[] { "Right panel: map, algorithm, parameters and speed", "Left click on a cell: wall on/off",
@@ -96,7 +96,7 @@ namespace AICookbook.Menu
                 "In 'Cliff walking', compare both algorithms: Q-Learning learns the risky path along the edge and " +
                 "SARSA a safer one, because it accounts for its own exploration."),
 
-            new DemoInfo("08", "Flocking", "Steering Behaviours",
+            new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
                 new[] { "Right panel: mode, weight of each rule, speed and number of boids",
@@ -106,7 +106,7 @@ namespace AICookbook.Menu
                 "(fly like its neighbours) and cohesion (stay with them). Set one weight to zero to see what it contributes. " +
                 "In Predator mode the hunter aims where its prey will be, not where it is, and the flock splits and joins again."),
 
-            new DemoInfo("09", "Finding the Way", "A* · Dijkstra · Greedy",
+            new DemoInfo("09", "A* · Dijkstra · Greedy", "Pathfinding",
                 "Watch three search algorithms explore a grid you can edit, and compare how much work each one does.",
                 "PF_GridPathfinding",
                 new[] { "Right panel: map, algorithm, heuristic, diagonals and animation",

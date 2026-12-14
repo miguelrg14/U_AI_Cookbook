@@ -1,42 +1,15 @@
+// Miguel Rodríguez Gallego
 using UnityEngine;
-using System.Collections;
 
 namespace AICookbook.Shared
 {
-
-	/// <summary>
-	/// Base class for (very) simple actions for the decision systems
-	/// </summary>
-	public class IAction : MonoBehaviour
-	{
-		/// <summary>
-		/// Called to make the action do its stuff. This depends on the
-		/// type of action, and the default implementation does
-		/// nothing.
-		/// </summary>
-		public virtual void Act ()
-		{
-		    // Overridden by subclasses
-		    return;
-		}
-
-
-		/// <summary>
-		/// Actions performed when the action is going to start.
-		/// </summary>
-		public virtual void InitializeAction ()
-		{
-			return;
-		}
-	
-	
-		/// <summary>
-		/// Actions performed when the action will stop executing.
-		/// </summary>
-		public virtual void FinalizeAction ()
-		{
-			return;
-		}
-
-	}
+    /// <summary>
+    ///     Something an agent can do, as a component. Decision trees return one of these and state machines run the
+    ///     one of their active state every frame. Subclasses override <see cref="Act"/>.
+    /// </summary>
+    public abstract class IAction : MonoBehaviour
+    {
+        /// <summary> Runs one frame of the action </summary>
+        public abstract void Act();
+    }
 }

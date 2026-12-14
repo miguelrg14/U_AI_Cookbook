@@ -33,16 +33,16 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 | ![Zombies chase the citizens and the infection spreads](docs/media/01_behaviour_trees.gif) | ![A hunter chases the prey, which flees or rests depending on its stamina](docs/media/02_decision_trees.gif) |
 | **03 · Finite state machines** | **04 · Procedural generation** |
 | ![The same predator and prey scenario driven by state machines](docs/media/03_state_machines.gif) | ![A terrain mesh generated with Perlin noise](docs/media/04_procedural_generation.jpg) |
-| **05 · Minimax, Negamax α-β, Aspiration** | **06 · Genetic algorithms** |
-| ![Two search algorithms play Connect Four against each other](docs/media/05_minimax.gif) | ![Generations of shots evolve until they hit the target](docs/media/06_genetic_algorithms.gif) |
+| **05 · Adversarial search** | **06 · Genetic algorithms** |
+| ![Minimax and Negamax play Connect Four, with the cost of each decision in the panel](docs/media/05_adversarial_search.png) | ![Generations of shots evolve until they hit the target](docs/media/06_genetic_algorithms.gif) |
 | **07 · Q-Learning and SARSA** | **08 · Steering behaviours** |
 | ![The agent learns the maze and the values spread from the goal](docs/media/07_reinforcement_learning.gif) | ![Boids flock around the obstacles](docs/media/08_steering_behaviours.png) |
-| **09 · A\*, Dijkstra and Greedy** | **10 · Utility AI** |
+| **09 · Pathfinding** | **10 · Utility AI** |
 | ![A* finds the way around a cup-shaped wall, with the expanded cells in blue](docs/media/09_pathfinding.png) | ![Rabbits and foxes choose what to do from their needs, with the AI debug view on](docs/media/10_utility_ai.png) |
 | **11 · Neuroevolution** | |
 | ![Evolved cars race around the circuit, showing their sensors and the network of the leader](docs/media/11_neuroevolution.png) | |
 
-The longer demos are sped up: Connect Four ×4, genetic algorithms ×3 and reinforcement learning ×5.
+The longer demos are sped up: genetic algorithms ×3 and reinforcement learning ×5.
 
 ## Highlights
 
@@ -72,7 +72,7 @@ Window → General → Test Runner → EditMode → Run All.
 | Assembly | Covers |
 |----------|--------|
 | `AICookbook.Shared.Tests` | Target detection ranges and hysteresis with real colliders, agent movement |
-| `AICookbook.Minimax.Tests` | Connect Four rules; the search takes wins and blocks losses; Minimax, Negamax and Aspiration agree; alpha-beta visits fewer positions |
+| `AICookbook.Minimax.Tests` | Connect Four rules and turns; every AI takes wins and blocks losses without touching the real board; search beats random play; Minimax, Negamax and Aspiration agree; alpha-beta visits fewer positions |
 | `AICookbook.GeneticAlgorithms.Tests` | Population, selection, crossover (including a BLX-α regression test), mutation ranges, and a full run that must improve the population |
 | `AICookbook.ReinforcementLearning.Tests` | Grid world rules, the Q-Learning update, the shortest path through the maze, and the cliff-walking result |
 | `AICookbook.Pathfinding.Tests` | Binary heap, corner cutting, path validity, no-path cases, A* and Dijkstra agree on random grids, what each preset map is meant to show |
@@ -88,7 +88,7 @@ Proyecto/                       Unity project
     _Menu/                      Main menu, demo catalog, help panel and navigation
     _Shared/                    Code and art reused by several demos
       Scripts/Camera/           Free camera
-      Scripts/DecisionSystem/   Actions, conditions, decision trees and state machines
+      Scripts/DecisionSystem/   Actions, conditions and decision trees
       Scripts/Agents/           EntityStats, TargetDetectorBase, TwoRangeTargetDetector, AgentMotor, WanderRoutine
       Scripts/Debug/            AI debug view (G) and GL line drawing
       Scripts/UI/               Resolution-independent scale for IMGUI overlays
@@ -118,23 +118,20 @@ AICookbook.ProceduralGeneration, AICookbook.GeneticAlgorithms: standalone
 
 These demos started as assignments for the game AI course of my degree in game design and development. For this portfolio I merged them into one project and reworked them:
 
-- Rewrote the Connect Four search. The original never simulated the opponent's replies, and its evaluation function was not symmetric between players.
+- Rewrote Connect Four from scratch: rules, players and the drawn board, and a search that simulates the opponent's replies with a symmetric evaluation function (the original did neither).
+- Replaced the framework and assets the course provided with my own code and assets.
 - Fixed a bug in the BLX-α crossover interval of the genetic algorithm.
 - Fixed decision tree bugs: a hunter condition that always returned false, and the wrong prey being removed after a kill.
 - Ported the reinforcement learning assignment from a console application to an interactive Unity demo and added SARSA next to Q-Learning.
 - Extracted the code the demos had in common into a shared assembly, and added the menu, help panels, debug view, tests and CI.
 
-## Credits
+## References
 
-- **Decision system** (`_Shared/Scripts/DecisionSystem`): framework provided by the course for the decision tree and state machine assignments.
-- **Connect Four base** (board and game manager): Martín Pérez Villabrille, as credited in the source files.
-- **[SimpleJSON](https://github.com/Bunny83/SimpleJSON)** by Markus Göbel (Bunny83), MIT License.
-- **Steering behaviours (08)**: inspired by [Sebastian Lague's Boids](https://github.com/SebLague/Boids) (MIT) and Craig Reynolds' [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/). The implementation is my own.
-- **Utility AI (10)**: considerations, response curves and the compensation factor follow Dave Mark's talks ("Building a Better Centaur", GDC 2015). The scenario is inspired by Sebastian Lague's Ecosystem project; the implementation is my own.
-- **Kenvector Future font** by [Kenney](https://kenney.nl), CC0.
-- **Sound effects** (06) from [SoundBible.com](https://soundbible.com): "40 Smith Wesson 8x Gunshot" by Mike Koenig and "Battle Axe Swing".
+- Craig Reynolds, [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/) (GDC 1999): the steering forces and flocking rules of demo 08.
+- Hart, Nilsson and Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (1968): A* in demo 09.
+- Dave Mark, "Building a Better Centaur: AI at Massive Scale" (GDC 2015): considerations, response curves and the compensation factor of demo 10.
 
-Everything else: Miguel Rodríguez Gallego, [MIT License](LICENSE).
+All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
 
 
 ## Publishing to itch.io

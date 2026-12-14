@@ -143,9 +143,6 @@ GameObject:
   - component: {fileID: 65386109}
   - component: {fileID: 65386108}
   - component: {fileID: 65386107}
-  - component: {fileID: 65386106}
-  - component: {fileID: 65386105}
-  - component: {fileID: 65386104}
   m_Layer: 11
   m_Name: Zombie (1)
   m_TagString: Untagged
@@ -170,42 +167,6 @@ Transform:
   m_Father: {fileID: 81137288}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &65386104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65386102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a626d6f4392f6644bceffe0dd42264b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &65386105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65386102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 233f5f0a9cb05934387f2755f238da91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &65386106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65386102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9108766cfb92ab64ca828a80922c4f4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &65386107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,7 +782,6 @@ GameObject:
   m_Component:
   - component: {fileID: 274254458}
   - component: {fileID: 274254460}
-  - component: {fileID: 274254459}
   m_Layer: 0
   m_Name: TRUE_ObstacleInBetween
   m_TagString: Untagged
@@ -846,24 +806,6 @@ Transform:
   m_Father: {fileID: 502785781}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &274254459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 274254457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dad86856b60914ccfa48aa04b762ccff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  range: 15
-  fov: 90
-  zombieLayerMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &274254460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -876,7 +818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba4ba5db820496b83e845b5356a827a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  condition: {fileID: 274254459}
+  condition: {fileID: 0}
   trueNode: {fileID: 670527143}
   falseNode: {fileID: 2005164081}
 --- !u!1 &305078325
@@ -1210,7 +1152,6 @@ GameObject:
   m_Component:
   - component: {fileID: 457366539}
   - component: {fileID: 457366541}
-  - component: {fileID: 457366540}
   m_Layer: 0
   m_Name: FALSE_Patrol_FollowHuman
   m_TagString: Untagged
@@ -1235,20 +1176,6 @@ Transform:
   m_Father: {fileID: 502785781}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &457366540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457366538}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f3b64eb7ff9f4198bafc7358f6c069d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  range: 5
 --- !u!114 &457366541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1261,7 +1188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba4ba5db820496b83e845b5356a827a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  condition: {fileID: 457366540}
+  condition: {fileID: 0}
   trueNode: {fileID: 1356658828}
   falseNode: {fileID: 469334859}
 --- !u!1 &469334857
@@ -1454,7 +1381,6 @@ GameObject:
   m_Component:
   - component: {fileID: 502785781}
   - component: {fileID: 502785783}
-  - component: {fileID: 502785782}
   m_Layer: 0
   m_Name: Zombie_DecisionTree_Root (HumanInSight) (1)
   m_TagString: Untagged
@@ -1479,24 +1405,6 @@ Transform:
   m_Father: {fileID: 81137288}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &502785782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 502785780}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dad86856b60914ccfa48aa04b762ccff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  range: 150
-  fov: 90
-  zombieLayerMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &502785783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1509,7 +1417,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba4ba5db820496b83e845b5356a827a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  condition: {fileID: 502785782}
+  condition: {fileID: 0}
   trueNode: {fileID: 274254460}
   falseNode: {fileID: 457366541}
 --- !u!1 &512319541
@@ -3051,7 +2959,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1007614817}
   - component: {fileID: 1007614819}
-  - component: {fileID: 1007614818}
   m_Layer: 0
   m_Name: TRUE_Escape
   m_TagString: Untagged
@@ -3074,21 +2981,6 @@ Transform:
   m_Father: {fileID: 1317295577}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1007614818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1007614816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eff07721ac87b964bbf0cc6c68ccde5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  citizen: {fileID: 0}
-  speed: 10
 --- !u!114 &1007614819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3101,7 +2993,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5d7ffe91cd4b598ed0e5eb7f0e5867, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  action: {fileID: 1007614818}
+  action: {fileID: 0}
 --- !u!1001 &1032487256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3989,8 +3881,6 @@ GameObject:
   - component: {fileID: 1260206687}
   - component: {fileID: 1260206686}
   - component: {fileID: 1260206685}
-  - component: {fileID: 1260206684}
-  - component: {fileID: 1260206683}
   m_Layer: 10
   m_Name: Citizen (2)
   m_TagString: Untagged
@@ -4015,30 +3905,6 @@ Transform:
   m_Father: {fileID: 81137288}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1260206683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260206681}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a626d6f4392f6644bceffe0dd42264b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1260206684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260206681}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaae4cc195c6cde48b892c48b5191732, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1260206685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4218,7 +4084,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1317295577}
   - component: {fileID: 1317295579}
-  - component: {fileID: 1317295578}
   m_Layer: 0
   m_Name: Human_DecisionTree_Root (ZombieInSight)
   m_TagString: Untagged
@@ -4243,24 +4108,6 @@ Transform:
   m_Father: {fileID: 81137288}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1317295578
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1317295576}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dad86856b60914ccfa48aa04b762ccff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  range: 15
-  fov: 90
-  zombieLayerMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &1317295579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4273,7 +4120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba4ba5db820496b83e845b5356a827a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  condition: {fileID: 1317295578}
+  condition: {fileID: 0}
   trueNode: {fileID: 1007614819}
   falseNode: {fileID: 144207556}
 --- !u!1 &1324847592
@@ -5068,8 +4915,6 @@ GameObject:
   - component: {fileID: 1626466451}
   - component: {fileID: 1626466450}
   - component: {fileID: 1626466449}
-  - component: {fileID: 1626466448}
-  - component: {fileID: 1626466447}
   m_Layer: 10
   m_Name: Citizen (1)
   m_TagString: Untagged
@@ -5094,30 +4939,6 @@ Transform:
   m_Father: {fileID: 81137288}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1626466447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1626466445}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a626d6f4392f6644bceffe0dd42264b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1626466448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1626466445}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaae4cc195c6cde48b892c48b5191732, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1626466449
 MonoBehaviour:
   m_ObjectHideFlags: 0

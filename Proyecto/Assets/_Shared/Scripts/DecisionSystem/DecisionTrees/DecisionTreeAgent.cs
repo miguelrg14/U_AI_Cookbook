@@ -1,57 +1,43 @@
+// Miguel Rodríguez Gallego
 using UnityEngine;
 
 namespace AICookbook.Shared
 {
-	/// <summary>
-	/// Runs a decision tree every frame: walks it from <see cref="rootNode"/> and executes the chosen action.
-	/// </summary>
-	public class DecisionTreeAgent : MonoBehaviour, IAIDebugLabel
-	{
-		public DecisionTreeNode rootNode;
+    /// <summary>
+    ///     Runs a decision tree every frame: walks it from <see cref="rootNode"/> and executes the action it reaches.
+    /// </summary>
+    public class DecisionTreeAgent : MonoBehaviour, IAIDebugLabel
+    {
+        public DecisionTreeNode rootNode;
 
-		/// <summary>
-		/// Action chosen in the last frame (shown by the AI debug view)
-		/// </summary>
-		public IAction CurrentAction { get; private set; }
+        /// <summary> Action chosen in the last frame (shown by the AI debug view) </summary>
+        public IAction CurrentAction { get; private set; }
 
-		Transform agentRoot;
+        Transform agentRoot;
 
-		void Awake ()
-		{
-			var body = GetComponentInParent<Rigidbody>();
-			agentRoot = body != null ? body.transform : transform;
-		}
+        void Awake()
+        {
+            var body = GetComponentInParent<Rigidbody>();
+            agentRoot = body != null ? body.transform : transform;
+        }
 
-		void OnEnable () => AIDebugView.Register(this);
-		void OnDisable () => AIDebugView.Unregister(this);
+        void OnEnable() => AIDebugView.Register(this);
+        void OnDisable() => AIDebugView.Unregister(this);
 
-		// Update is called once per frame
-		void Update ()
-		{
-			if (rootNode == null)
-			{
-				return;
-			}
+        void Update()
+        {
+            if (rootNode == null) return;
+            CurrentAction = rootNode.Decide();
+            if (CurrentAction != null) CurrentAction.Act();
+        }
 
-			IAction action = rootNode.Decide();
-			CurrentAction = action;
+        public Vector3 LabelPosition => agentRoot.position + Vector3.up * 2.2f;
 
-			if (action != null)
-			{
-				action.Act();
-			}
-		}
-
-		public Vector3 LabelPosition => agentRoot.position + Vector3.up * 2.2f;
-
-		public string DebugLabel
-		{
-			get
-			{
-				if (CurrentAction == null) return null;
-				if (CurrentAction is ActionCallMethod call) return "Decision: " + call.message;
-				return "Decision: " + CurrentAction.GetType().Name;
-			}
-		}
-	}
+        public string DebugLabel => CurrentAction switch
+        {
+            null => null,
+            ActionCallMethod call => "Decision: " + call.message,
+            _ => "Decision: " + CurrentAction.GetType().Name,
+        };
+    }
 }

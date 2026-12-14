@@ -2,9 +2,7 @@
     "name": "AICookbook.Minimax",
     "rootNamespace": "AICookbook.Minimax",
     "references": [
-        "AICookbook.Shared",
-        "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "AICookbook.Shared"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

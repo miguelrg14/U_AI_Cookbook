@@ -1,19 +1,11 @@
-using UnityEngine;
-using System.Collections;
-
+// Miguel Rodríguez Gallego
 namespace AICookbook.Shared
 {
+    /// <summary> Leaf of a decision tree: the action to take </summary>
+    public class DecisionTreeAction : DecisionTreeNode
+    {
+        public IAction action;
 
-	/// <summary>
-	/// Node that represents a leaf: an action to be taken
-	/// </summary>
-	public class DecisionTreeAction : DecisionTreeNode
-	{
-		public IAction action;
-	
-		public override IAction Decide ()
-		{
-			return action;
-		}
-	}
+        public override IAction Decide() => action;
+    }
 }

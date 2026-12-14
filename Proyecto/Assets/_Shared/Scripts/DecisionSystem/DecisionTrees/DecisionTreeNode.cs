@@ -1,24 +1,15 @@
+// Miguel Rodríguez Gallego
 using UnityEngine;
-using System.Collections;
 
 namespace AICookbook.Shared
 {
-
-	/// <summary>
-	/// Base class for all the nodes of a decision tree
-	/// </summary>
-	public class DecisionTreeNode : MonoBehaviour
-	{	
-		/// <summary>
-		/// Decide upon the information relevant to this instance.
-		/// </summary>
-		/// <returns>
-		/// The action to take, or null if it doesn't decide
-		/// (i.e: should keep doing the same thing as previously)
-		/// </returns>
-		public virtual IAction Decide ()
-		{
-			return null;
-		}
-	}
+    /// <summary>
+    ///     A node of a decision tree built from components: a branch (<see cref="BinaryDecisionTreeNode"/>) or a leaf
+    ///     (<see cref="DecisionTreeAction"/>).
+    /// </summary>
+    public abstract class DecisionTreeNode : MonoBehaviour
+    {
+        /// <summary> Walks the tree from this node and returns the action of the leaf it reaches (null for none) </summary>
+        public abstract IAction Decide();
+    }
 }

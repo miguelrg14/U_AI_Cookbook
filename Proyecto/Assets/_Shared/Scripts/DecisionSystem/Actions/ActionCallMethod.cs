@@ -1,46 +1,28 @@
-﻿using UnityEngine;
-using System.Collections;
+// Miguel Rodríguez Gallego
+using UnityEngine;
 
 namespace AICookbook.Shared
 {
+    /// <summary>
+    ///     Action that sends a message (calls a method by name) to a GameObject, this one by default. Lets a decision
+    ///     tree drive any behaviour script without writing an action class for each method.
+    /// </summary>
+    public class ActionCallMethod : IAction
+    {
+        [Tooltip("Receives the message. Empty: this GameObject")]
+        public GameObject eventReceiver;
 
-	/// <summary>
-	/// Calls a method on the selected GameObject, with an optional parameter.
-	/// </summary>
-	public class ActionCallMethod : IAction
-	{
-		/// <summary>
-		/// GameObject to call the method on.
-		/// </summary>
-		public GameObject eventReceiver;
+        [Tooltip("Name of the method to call")]
+        public string message;
 
-		/// <summary>
-		/// Method to call (by exact name).
-		/// </summary>
-		public string message;
+        [Tooltip("Optional argument for the method")]
+        public GameObject objectParameter;
 
-		/// <summary>
-		/// Optional parameter to pass to the object.
-		/// </summary>
-		public GameObject objectParameter;
-
-	
-		public override void Act ()
-		{
-			GameObject target = eventReceiver;
-			if (eventReceiver == null)
-			{
-				target = gameObject;
-			}
-		
-			if (objectParameter != null)
-			{
-				target.SendMessage(message, objectParameter, SendMessageOptions.DontRequireReceiver);
-			}
-			else
-			{
-				target.SendMessage(message, SendMessageOptions.DontRequireReceiver);
-			}
-		}
-	}
+        public override void Act()
+        {
+            GameObject receiver = eventReceiver != null ? eventReceiver : gameObject;
+            if (objectParameter != null) receiver.SendMessage(message, objectParameter, SendMessageOptions.DontRequireReceiver);
+            else receiver.SendMessage(message, SendMessageOptions.DontRequireReceiver);
+        }
+    }
 }

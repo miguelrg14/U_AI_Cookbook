@@ -1,41 +1,17 @@
-using UnityEngine;
-using System.Collections;
-
+// Miguel Rodríguez Gallego
 namespace AICookbook.Shared
 {
+    /// <summary> Branch of a decision tree: asks its condition and goes on through one of its two children </summary>
+    public class BinaryDecisionTreeNode : DecisionTreeNode
+    {
+        public ICondition condition;
+        public DecisionTreeNode trueNode;
+        public DecisionTreeNode falseNode;
 
-	/// <summary>
-	/// Node that makes a decision with only two possible resolutions
-	/// </summary>
-	public class BinaryDecisionTreeNode : DecisionTreeNode
-	{
-		/// <summary>
-		/// The condition to test
-		/// </summary>
-		public ICondition condition;
-	
-		/// <summary>
-		/// The options available as output
-		/// </summary>
-		public DecisionTreeNode trueNode;
-		public DecisionTreeNode falseNode;
-	
-	
-		public override IAction Decide ()
-		{
-			if (condition.Test())
-			{
-				if (trueNode != null)
-				{
-					return trueNode.Decide();
-				}
-			}
-			else if (falseNode != null)
-			{
-				return falseNode.Decide();
-			}
-		
-			return null;
-		}
-	}
+        public override IAction Decide()
+        {
+            DecisionTreeNode next = condition != null && condition.Test() ? trueNode : falseNode;
+            return next != null ? next.Decide() : null;
+        }
+    }
 }

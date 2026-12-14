@@ -1,33 +1,15 @@
+// Miguel Rodríguez Gallego
 using UnityEngine;
-using System.Collections;
 
 namespace AICookbook.Shared
 {
-
-	/// <summary>
-	/// Interface for conditions in the decision system.
-	/// </summary>
-	public class ICondition : MonoBehaviour
-	{
-		/// <summary>
-		/// Test the condition that represent that instance, returning
-		/// true or false depending on the result
-		/// </summary>
-		public virtual bool Test ()
-		{
-			return false;
-		}
-	
-	
-		public virtual void InitializeCondition ()
-		{
-			return;
-		}
-	
-		public virtual void FinalizeCondition ()
-		{
-			return;
-		}
-
-	}
+    /// <summary>
+    ///     A yes/no question about the world, as a component: the branches of a decision tree and the transitions of a
+    ///     state machine ask it every frame. Subclasses override <see cref="Test"/>.
+    /// </summary>
+    public abstract class ICondition : MonoBehaviour
+    {
+        /// <summary> True when the condition holds right now </summary>
+        public abstract bool Test();
+    }
 }

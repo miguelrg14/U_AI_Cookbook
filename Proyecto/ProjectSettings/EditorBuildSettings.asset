@@ -21,8 +21,8 @@ EditorBuildSettings:
     path: Assets/04_ProceduralGeneration/_Scenes/PCG_ProceduralGeneration.unity
     guid: 1204923084b09d44e89dfd27a1a3a5e7
   - enabled: 1
-    path: Assets/05_Minimax/IA Practice/Scenes/Minimax_ConnectFour.unity
-    guid: 403e1253e1409264f964373b5c08dd8e
+    path: Assets/05_Minimax/Scenes/Minimax_ConnectFour.unity
+    guid: 226bb4acf8725ee3cf711e18b8fa6c3c
   - enabled: 1
     path: Assets/06_GeneticAlgorithms/Scenes/GA_LaunchTarget.unity
     guid: 4308c327a43013b43ac39268a0cac91a
@@ -41,8 +41,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/11_Neuroevolution/Scenes/NE_SelfDrivingCars.unity
     guid: f6d0c0419e876c1513d2a671c62aa889
-  - enabled: 1
-    path: Assets/06_GeneticAlgorithms/Scenes/GA_OneOnOne.unity
-    guid: 9fc0d4010bbf28b4594072e72b8655ab
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

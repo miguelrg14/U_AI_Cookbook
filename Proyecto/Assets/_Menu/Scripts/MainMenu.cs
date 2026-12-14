@@ -249,10 +249,16 @@ namespace AICookbook.Menu
             layout.childForceExpandHeight = false;
 
             // Tag and title keep their height; only the description shrinks when the card is narrow
-            var techniqueText = CreateText(card.transform, $"{demo.Number}  ·  {demo.Technique.ToUpperInvariant()}", 20, FontStyles.Bold, accentColor, TextAlignmentOptions.TopLeft);
-            techniqueText.gameObject.AddComponent<LayoutElement>().minHeight = 26;
-            var titleText = CreateText(card.transform, demo.Title, 38, FontStyles.Bold, Color.white, TextAlignmentOptions.TopLeft);
+            // The technique is the title: it is what each demo is about. The scenario goes in the tag above it
+            var tagText = CreateText(card.transform, $"{demo.Number}  ·  {demo.Title.ToUpperInvariant()}", 20, FontStyles.Bold, accentColor, TextAlignmentOptions.TopLeft);
+            tagText.gameObject.AddComponent<LayoutElement>().minHeight = 26;
+            tagText.overflowMode = TextOverflowModes.Ellipsis;
+            var titleText = CreateText(card.transform, demo.Technique, 38, FontStyles.Bold, Color.white, TextAlignmentOptions.TopLeft);
             titleText.gameObject.AddComponent<LayoutElement>().minHeight = 48;
+            titleText.textWrappingMode = TextWrappingModes.NoWrap;
+            titleText.enableAutoSizing = true; // long names ("Reinforcement Learning") shrink to stay on one line
+            titleText.fontSizeMin = 24;
+            titleText.fontSizeMax = 38;
             titleText.overflowMode = TextOverflowModes.Ellipsis;
             var description = CreateText(card.transform, demo.Description, 22, FontStyles.Normal, secondaryTextColor, TextAlignmentOptions.TopLeft);
             description.overflowMode = TextOverflowModes.Ellipsis; // narrow cards cut the text with "..." instead of overflowing
