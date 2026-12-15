@@ -158,12 +158,15 @@ namespace AICookbook.Chess.Tests
         {
             var position = new Position(Kiwipete);
             string fen = position.ToFen();
-            var engine = Engine(200);
+            // Warm up first: on a cold CI runner the JIT makes depth 1 of the first search slow
+            // enough that the engine stops there, so the timed search would prove nothing.
+            Engine(100).Search(new Position(Kiwipete));
+            var engine = Engine(400);
             var watch = System.Diagnostics.Stopwatch.StartNew();
 
             ChessSearchResult result = engine.Search(position);
 
-            Assert.Less(watch.ElapsedMilliseconds, 600);
+            Assert.Less(watch.ElapsedMilliseconds, 1200);
             Assert.Greater(engine.ReachedDepth, 1);
             Assert.IsTrue(position.LegalMoves().Contains(result.Move));
             Assert.AreEqual(fen, position.ToFen());
