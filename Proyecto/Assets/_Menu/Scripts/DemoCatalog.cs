@@ -261,14 +261,6 @@ namespace AICookbook.Menu
                 "Each shot is two genes, angle and speed. The wall stops the flat shots and the roof the high ones, so only " +
                 "a narrow band of arcs gets in. Watch the white dots on the search-space map gather on the green band, and " +
                 "the diversity fall as they do. Move the target and the population has to find its way again."),
-
-            new DemoInfo("04", "Three Map Generators", "Procedural Generation",
-                "The same map made three ways: fractal noise, a cave-carving cellular automaton and wave function collapse.",
-                "PCG_ProceduralGeneration",
-                new[] { "Panel: switch generator, change its parameters, step it", "Point at a cell: see its values" },
-                "Noise decides every cell on its own from its coordinates; the automaton lets each cell copy its neighbours " +
-                "until caverns appear; wave function collapse fixes road tiles one at a time and rules out whatever can't " +
-                "fit next to them, so every road ends up connected."),
         };
 
         /// <summary>

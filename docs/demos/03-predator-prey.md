@@ -32,4 +32,4 @@ The three agent demos are built from the same pieces: stats, a two-range target 
 
 ---
 
-← [02 · Predator & Prey](02-predator-prey.md) · [All demos](README.md) · [04 · Three Map Generators](04-three-map-generators.md) →
+← [02 · Predator & Prey](02-predator-prey.md) · [All demos](README.md) · [05 · Connect Four · Minimax to a Game Engine](05-connect-four-minimax-to-a-game-engine.md) →

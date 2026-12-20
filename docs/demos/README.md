@@ -7,7 +7,7 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 01 | [Zombie Infection](01-zombie-infection.md) | Behaviour Trees | Citizens and zombies decide with behaviour trees: watch each node succeed, fail or keep running as the outbreak spreads. |
 | 02 | [Predator & Prey](02-predator-prey.md) | Decision Trees | Hunters and prey answer a tree of yes/no questions every frame: see the path each one takes, live. |
 | 03 | [Predator & Prey](03-predator-prey.md) | Finite State Machines | The same hunt driven by state machines: watch the state diagram of a hunter and a prey change live. |
-| 04 | [Three Map Generators](04-three-map-generators.md) | Procedural Generation | The same map made three ways: fractal noise, a cave-carving cellular automaton and wave function collapse. |
+| 04 | Three Map Generators | Procedural Generation | Moved to [U_Procedural-Generation](https://github.com/miguelrg14/U_Procedural-Generation) as its demo 07. |
 | 05 | [Connect Four · Minimax to a Game Engine](05-connect-four-minimax-to-a-game-engine.md) | Adversarial Search | Choose human or AI players and pit the search algorithms against each other. |
 | 06 | [Optimizers 3D · GA · DE · PSO · CMA-ES](06-optimizers-3d-ga-de-pso-cma-es.md) | Evolutionary Optimization | Five optimizers race to aim a cannon at a target in a walled yard, learning only how close each shot got. |
 | 06 | [Genetic Algorithm 2D · Launch to Target](06-genetic-algorithm-2d-launch-to-target.md) | Genetic Algorithms | A whole population of shots fires at once and evolves, generation after generation, until it lands in the target. |

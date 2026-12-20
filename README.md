@@ -17,7 +17,7 @@ Twenty game AI demos implemented in Unity (C#), all in one project and all launc
 | [01](docs/demos/01-zombie-infection.md) | Behaviour Trees | Zombie infection | Infect a citizen and watch each node of the trees succeed, fail or keep running as the outbreak spreads |
 | [02](docs/demos/02-predator-prey.md) | Decision Trees | Predator & prey | Right click an agent to follow the yes/no path its tree takes every frame |
 | [03](docs/demos/03-predator-prey.md) | Finite State Machines | Predator & prey | Same hunt as 02, with the live state diagram and the conditions of every transition |
-| [04](docs/demos/04-three-map-generators.md) | Noise · Cellular automata · Wave function collapse | Three map generators | Switch generator, turn its knobs and step it to see how each one builds a map |
+| 04 | Noise · Cellular automata · Wave function collapse | Three map generators | Moved: now demo 07 of [U_Procedural-Generation](https://github.com/miguelrg14/U_Procedural-Generation), next to the other generators |
 | [05](docs/demos/05-connect-four-minimax-to-a-game-engine.md) | Minimax · Negamax α-β · Aspiration · game engine · MCTS | Connect Four | Pit the algorithms against each other, then give the engine a time budget and switch its techniques on and off; MCTS plays without an evaluation |
 | [06](docs/demos/06-genetic-algorithm-2d-launch-to-target.md) | Genetic Algorithms | Launch to target (2D) | The whole population fires at once; move the target or the wall and watch it adapt on the fitness map |
 | [06](docs/demos/06-optimizers-3d-ga-de-pso-cma-es.md) | Evolutionary Optimization | Optimizers 3D | Random search, a GA, differential evolution, particle swarm and CMA-ES race to aim a cannon in 3D, with wind and a walled yard; drag the wall and the yard, raise the wall or take the roof away |
@@ -41,8 +41,8 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 | 01 · Behaviour trees | 02 · Decision trees |
 |---|---|
 | ![Zombies chase the citizens while the panel shows the behaviour tree of one of each](docs/media/01_behaviour_trees.png) | ![Hunters chase the prey while the panel highlights the path through each decision tree](docs/media/02_decision_trees.png) |
-| **03 · Finite state machines** | **04 · Procedural generation** |
-| ![The same hunt driven by state machines, with the live state diagrams in the panel](docs/media/03_state_machines.png) | ![A road network half built by wave function collapse](docs/media/04_procedural_generation.png) |
+| **03 · Finite state machines** | |
+| ![The same hunt driven by state machines, with the live state diagrams in the panel](docs/media/03_state_machines.png) | |
 | **05 · Adversarial search** | **06 · Genetic algorithms** |
 | ![Minimax and Negamax play Connect Four, with the cost of each decision in the panel](docs/media/05_adversarial_search.png) | ![A generation of shots arcs over the wall into the target, with the fitness map and chart in the panel](docs/media/06_genetic_algorithms.png) |
 | **07 · Q-Learning and SARSA** | **08 · Steering behaviours** |
@@ -66,7 +66,7 @@ The reinforcement learning clip is sped up ×5.
 
 ## Highlights
 
-- **Procedural generation (04).** Three generators on one panel, each written from scratch: fractal Perlin noise cut into biomes (every cell is computed alone), a cave-carving cellular automaton (every cell copies its neighbours) and wave function collapse with 16 road tiles (each choice rules out what can't fit next to it, so every road ends up connected). Tests check that WFC always finishes with a consistent map and that the automaton removes isolated cells.
+- **Procedural generation (04)** has moved to [U_Procedural-Generation](https://github.com/miguelrg14/U_Procedural-Generation), where it is demo 07, Map Generators, next to the other generators.
 - **Adversarial search (05).** Minimax, Negamax with alpha-beta pruning and aspiration windows share one board model and one symmetric evaluation function. Tests check that all three pick a move with the same value on random positions, and that alpha-beta searches far fewer positions to get it. Monte Carlo tree search (UCT) plays without any evaluation function: it learns from thousands of random games and grows its tree unevenly, deep along the promising columns; with 20,000 games per move it holds its own against Negamax at depth 6, and the panel shows how often it tried each column and how often it won from there.
   On top of them, a small game engine adds iterative deepening on a time budget, a Zobrist-hashed transposition table, move ordering (best move from the table, killer moves, history) and an opening book. The book was generated offline by the engine itself. The panel shows how its decision settles depth after depth. Tests check that it still matches plain Negamax and that each technique saves positions.
 - **Chess engine (12).** Full chess rules (castling, en passant, promotion, check, every draw rule) on a mailbox board with Zobrist hashing, checked with perft against the standard counts. The engine is the same alpha-beta search scaled up: iterative deepening on a time budget, a transposition table, move ordering (table move, most valuable victim first, killer and history moves), a quiescence search over captures, check extensions and an opening book of main lines. It thinks on a background thread, except in WebGL. Turning move ordering off costs it about 30 times more positions at the same depth. Three simpler players measure it: random moves, a greedy player that looks one move ahead, and plain minimax with no pruning to a fixed depth, which looks at about 40 times more positions than the engine at depth 4 from the start position. Each one beats the one before it every game, and the engine beats them all.
@@ -151,7 +151,6 @@ AICookbook.SteeringBehaviours     ─┤
 AICookbook.Pathfinding            ─┤
 AICookbook.UtilityAI              ─┤
 AICookbook.Neuroevolution         ─┤
-AICookbook.ProceduralGeneration   ─┤
 AICookbook.GeneticAlgorithms      ─┤
 AICookbook.Chess                  ─┤
 AICookbook.Goap                   ─┤
@@ -181,7 +180,6 @@ These demos started as assignments for the game AI course of my degree in game d
 ## References
 
 - Craig Reynolds, [Steering Behaviors For Autonomous Characters](https://www.red3d.com/cwr/steer/) (GDC 1999): the steering forces and flocking rules of demo 08.
-- Maxim Gumin, [WaveFunctionCollapse](https://github.com/mxgmn/WaveFunctionCollapse) (2016): the algorithm behind the road generator of demo 04 (the implementation here is my own, with simple tiles).
 - Hart, Nilsson and Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (1968): A* in demo 09.
 - van den Berg, Guy, Lin and Manocha, "Reciprocal n-Body Collision Avoidance" (2011): ORCA in demo 14.
 - Elijah Emerson, "Crowd Pathfinding and Steering Using Flow Field Tiles" (Game AI Pro, 2013): flow fields in demo 14.

@@ -39,4 +39,4 @@ On top of them, a small game engine adds iterative deepening on a time budget, a
 
 ---
 
-← [04 · Three Map Generators](04-three-map-generators.md) · [All demos](README.md) · [06 · Optimizers 3D · GA · DE · PSO · CMA-ES](06-optimizers-3d-ga-de-pso-cma-es.md) →
+← [03 · Predator & Prey](03-predator-prey.md) · [All demos](README.md) · [06 · Optimizers 3D · GA · DE · PSO · CMA-ES](06-optimizers-3d-ga-de-pso-cma-es.md) →
