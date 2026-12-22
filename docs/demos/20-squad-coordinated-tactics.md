@@ -43,4 +43,4 @@ Four attackers against three defenders behind sandbags, in a village of houses (
 
 ---
 
-← [19 · Agent · Navigation Mesh](19-agent-navigation-mesh.md) · [All demos](README.md)
+← [19 · Agent · Navigation Mesh](19-agent-navigation-mesh.md) · [All demos](README.md) · [21 · Digit Reader · Backpropagation](21-digit-reader-backpropagation.md) →

@@ -74,6 +74,7 @@ namespace AICookbook.Menu
 
         void OnGUI()
         {
+            HelpSpace.Right = 0f;
             if (InMenu || hideOverlay) return;
 
             float scale = OverlayScale.Current;
@@ -109,6 +110,7 @@ namespace AICookbook.Menu
             // Fixed comfortable width on wide screens, whole width (minus margins) on narrow ones
             float width = Mathf.Min(440 * scale, Screen.width - margin * 2);
             var area = new Rect(margin, margin, width, Mathf.Max(0, bottom - margin));
+            HelpSpace.Right = area.xMax;
 
             GUILayout.BeginArea(area);
             // Scrolls only when the window is too short for the whole panel

@@ -26,3 +26,5 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 18 | [Survivor · AI Director](18-survivor-ai-director.md) | AI Director | A director paces the enemies by the survivor's intensity: build up to a peak, then a rest, whatever the survivor's skill. |
 | 19 | [Agent · Navigation Mesh](19-agent-navigation-mesh.md) | Navigation Mesh | A navigation mesh built from scratch: triangulate the free space, merge it into convex polygons, then A* and the funnel. |
 | 20 | [Squad · Coordinated Tactics](20-squad-coordinated-tactics.md) | Squad Tactics | Four soldiers take a position as one: support pins the defenders down while the flankers go round the sandbags. |
+| 21 | [Digit Reader · Backpropagation](21-digit-reader-backpropagation.md) | Neural Networks | A network written from scratch learns to read digits in front of you by backpropagation. Then draw one yourself. |
+| 22 | [Rocket Landing · PPO](22-rocket-landing-ppo.md) | Deep Reinforcement Learning | Rockets learn to land by trial and error with an actor and a critic, both neural networks written from scratch. |

@@ -71,5 +71,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/20_Squad/Scenes/Squad_Assault.unity
     guid: 8e57ee11c51639676a0c9c2a1b1447d4
+  - enabled: 1
+    path: Assets/21_NeuralNetworks/Scenes/NN_Backpropagation.unity
+    guid: c1f0ac665c31281301fbc2a9f40a1fb2
+  - enabled: 1
+    path: Assets/22_DeepReinforcementLearning/Scenes/DRL_RocketLanding.unity
+    guid: f7287e51160fd258e7ec87888c68e24d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

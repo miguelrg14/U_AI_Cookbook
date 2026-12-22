@@ -232,6 +232,29 @@ namespace AICookbook.Menu
                 "mutated to make the next one, and within a few generations they complete laps. Watch the leader's network: " +
                 "its inputs are the five sensors and its outputs the steering and the throttle."),
 
+            new DemoInfo("21", "Digit Reader · Backpropagation", "Neural Networks",
+                "A network written from scratch learns to read digits in front of you by backpropagation. Then draw one yourself.",
+                "NN_Backpropagation",
+                new[] { "Left drag on the canvas: draw a digit  ·  Right click or C: clear it",
+                        "Right panel: digits or points, network, activation, optimiser, learning rate and speed",
+                        "In Points, left or right drag: add orange or blue points",
+                        "P: pause  ·  R: restart with other weights" },
+                "It starts answering at random and reads 9 out of 10 digits after a few seconds. The small pictures are what each " +
+                "neuron of the first layer looks for; the blue and orange map under the canvas shows which strokes convinced it. " +
+                "In Points, watch the straight borders of the first layer combine into curves in the next ones."),
+
+            new DemoInfo("22", "Rocket Landing · PPO", "Deep Reinforcement Learning",
+                "Rockets learn to land by trial and error with an actor and a critic, both neural networks written from scratch.",
+                "DRL_RocketLanding",
+                new[] { "Click on the ground: move the pad",
+                        "F: fly one yourself (arrows or WAD: engine and turn)",
+                        "Right panel: algorithm, wind and training time",
+                        "V: what the critic expects from each place  ·  P: stop training  ·  R: restart",
+                        "G: AI debug view (speed of each rocket and how sure it is)" },
+                "At first they fall like stones. Within a minute or so most of them land, and the sky shows what the critic has " +
+                "learned: green where it expects a landing. Then add wind: they don't know about it and miss, until they learn again. " +
+                "Compare PPO with the two simpler algorithms it comes from."),
+
             new DemoInfo("07", "Q-Learning & SARSA in a Maze", "Reinforcement Learning",
                 "Q-Learning, SARSA and two variants learn by trial and error which way to go; watch the values spread from the goal.",
                 "RL_GridWorld",
@@ -281,7 +304,7 @@ namespace AICookbook.Menu
         {
             "Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" => "Deciding",
-            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" => "Searching & learning",
+            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" => "Searching & learning",
             _ => "Generating",
         };
 

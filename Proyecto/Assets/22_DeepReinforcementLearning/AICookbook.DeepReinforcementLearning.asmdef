@@ -1,0 +1,17 @@
+{
+    "name": "AICookbook.DeepReinforcementLearning",
+    "rootNamespace": "AICookbook.DeepReinforcementLearning",
+    "references": [
+        "AICookbook.Shared",
+        "AICookbook.NeuralNetworks"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
