@@ -202,6 +202,17 @@ namespace AICookbook.Menu
                 "below the bridge grow as it gets to know somebody. Then fight it yourself: people find it hard to be random. " +
                 "Changing is the hard one, since it must forget what it had learned."),
 
+            new DemoInfo("27", "Village · Smart Objects", "Smart Objects",
+                "Twelve people with needs in a village where each object says what it gives. Put a new one and they use it: nobody has to be told.",
+                "SO_Village",
+                new[] { "Click on somebody, or Tab: what they were offered and what it was worth",
+                        "1 to 8 and click: put something new  ·  Right click: take it away",
+                        "P: pause  ·  R: start again",
+                        "G: AI debug view (what the chosen one is doing)" },
+                "Nobody has a timetable, and yet they sleep at night, work when the purse is light and gather where there is somebody already. " +
+                "Take the well away and see who suffers. Then make them forget the clock when they choose and watch how well they are " +
+                "go down: a good thing far away is not such a good thing."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -349,7 +360,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Multi-Agent Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" or "Dialogue Rules" or "Player Modelling" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" or "Dialogue Rules" or "Player Modelling" or "Smart Objects" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" => "Searching & learning",
             _ => "Generating",
         };

@@ -53,4 +53,4 @@ Against somebody who changes, forgetting matters: remembering everything it wins
 
 ---
 
-← [25 · Travellers · Rule-Based Dialogue](25-travellers-dialogue-rules.md) · [All demos](README.md)
+← [25 · Travellers · Rule-Based Dialogue](25-travellers-dialogue-rules.md) · [All demos](README.md) · [27 · Village · Smart Objects](27-village-smart-objects.md) →

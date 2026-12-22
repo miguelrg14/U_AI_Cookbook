@@ -15,6 +15,7 @@
   <Project Path="AICookbook.Neuroevolution.csproj" />
   <Project Path="AICookbook.DeepReinforcementLearning.Tests.csproj" />
   <Project Path="AICookbook.Squad.csproj" />
+  <Project Path="AICookbook.SmartObjects.csproj" />
   <Project Path="AICookbook.DialogueRules.csproj" />
   <Project Path="AICookbook.Stealth.csproj" />
   <Project Path="AICookbook.Chess.csproj" />
@@ -46,6 +47,7 @@
   <Project Path="AICookbook.Shared.Tests.csproj" />
   <Project Path="AICookbook.Htn.Tests.csproj" />
   <Project Path="AICookbook.MultiAgentPathfinding.csproj" />
+  <Project Path="AICookbook.SmartObjects.Tests.csproj" />
   <Project Path="AICookbook.Director.Tests.csproj" />
   <Project Path="AICookbook.GeneticAlgorithms.Tests.csproj" />
   <Project Path="AICookbook.MultiAgentPathfinding.Tests.csproj" />

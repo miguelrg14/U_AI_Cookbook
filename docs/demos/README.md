@@ -32,3 +32,4 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 24 | [Warehouse Robots](24-warehouse-robots.md) | Multi-Agent Pathfinding | Up to 220 robots share corridors one robot wide. Compare each one for itself, booked routes and robots that push. |
 | 25 | [Travellers · Rule-Based Dialogue](25-travellers-dialogue-rules.md) | Dialogue Rules | Four travellers talk about what happens to them. Each line has conditions, and the most particular one that fits is heard. |
 | 26 | [Duel · Adaptive Opponent](26-duel-adaptive-opponent.md) | Player Modelling | A fencer that learns your habits as you fight, plays against them, and can hold back to keep the fight even. |
+| 27 | [Village · Smart Objects](27-village-smart-objects.md) | Smart Objects | Twelve people with needs in a village where each object says what it gives. Put a new one and they use it: nobody has to be told. |

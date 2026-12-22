@@ -89,5 +89,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/26_AdaptiveOpponent/Scenes/AO_Duel.unity
     guid: b386e3ca431f671cb83d819480dcd4f5
+  - enabled: 1
+    path: Assets/27_SmartObjects/Scenes/SO_Village.unity
+    guid: ffe78d8a9be1569f8b24875832d8fea7
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
