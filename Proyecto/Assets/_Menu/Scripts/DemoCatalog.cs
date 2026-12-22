@@ -179,6 +179,29 @@ namespace AICookbook.Menu
                 "cover, one moving while the other covers, and keeps every defender's head down with suppressing fire. Only " +
                 "then do the flankers go round, by the least dangerous way, to where the sandbags no longer protect them."),
 
+            new DemoInfo("25", "Travellers · Rule-Based Dialogue", "Dialogue Rules",
+                "Four travellers talk about what happens to them. Each line has conditions, and the most particular one that fits is heard.",
+                "DR_Travellers",
+                new[] { "Click on a traveller: ouch",
+                        "1: rain  ·  2: wolves  ·  3: break or mend the bridge  ·  4, 5, 6: find food, coins or bones",
+                        "Right panel: who wins, the facts behind the last line and the lines that lost",
+                        "P: pause  ·  R: start again",
+                        "G: AI debug view (how many lines were looked at)" },
+                "Nobody chooses the special lines: they win because they ask for more. Break the bridge before they reach it, or hurt " +
+                "somebody at night with wolves around, and see what they say. Then choose Only the event, as many games do, and count " +
+                "how often they say something out of place."),
+
+            new DemoInfo("26", "Duel · Adaptive Opponent", "Player Modelling",
+                "A fencer that learns your habits as you fight, plays against them, and can hold back to keep the fight even.",
+                "AO_Duel",
+                new[] { "A, S, D: strike, parry or feint",
+                        "Right panel: who fights on the left, and how good the opponent wants to be",
+                        "V: show or hide what it expects  ·  P: pause  ·  R: start again",
+                        "G: AI debug view (what it expects and what that is worth)" },
+                "Several simple habits guess what comes next, and those that were right lately are listened to. Watch the yellow bars " +
+                "below the bridge grow as it gets to know somebody. Then fight it yourself: people find it hard to be random. " +
+                "Changing is the hard one, since it must forget what it had learned."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -326,7 +349,7 @@ namespace AICookbook.Menu
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
             "Pathfinding" or "Multi-Agent Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
-            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" => "Deciding",
+            "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" or "Dialogue Rules" or "Player Modelling" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" => "Searching & learning",
             _ => "Generating",
         };

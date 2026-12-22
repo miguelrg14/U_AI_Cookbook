@@ -1,0 +1,220 @@
+# what happens, who speaks | conditions | what they say | what is remembered | what follows
+# word: true   !word: false   a=b   a>1   a<1   once: only one time   my_...: only the speaker remembers it
+
+# ---- places
+place mara | at=meadow | Open ground. Good for the eyes, bad for hiding.
+place odo | at=meadow | Wild thyme! Nobody step on the thyme.
+place pip | at=meadow | Race you to that rock! ||any:race
+place pip | at=meadow tired>0.6 | Grass. Soft, soft grass. Can we sleep here?
+place sable | at=meadow night | I do not like a field at night. Too many stars looking.
+place mara | at=meadow lap>0 | The same meadow. We have gone right round. ||sable:round
+place mara | at=forest | Keep to the path. The trees move things around.
+place pip | at=forest | Is that an owl? Hello, owl!
+place odo | at=forest | Mushrooms. Half of them are dinner.| mushrooms+1 | sable:mushrooms
+place sable | at=forest night | Stay close to the light.
+place mara | at=forest night wolves | Walk. Do not run. They like it when you run.
+place pip | at=forest rain | It hardly rains under here. Clever trees.
+place mara | at=bridge !broken | One at a time. It has held for eighty years. | crossed+1
+place pip | at=bridge !broken | It bounces! Did you see it bounce? | crossed+1 | mara:bounce
+place mara | at=bridge broken | The bridge is down. We go through the water. | waded+1 | odo:wade
+place mara | at=bridge broken crossed>0 | It held for eighty years. Last time was its last. | waded+1 | pip:guilty
+place pip | at=bridge broken rain | The river is so high! And the bridge is gone! | waded+1 | mara:careful
+place sable | at=bridge broken night | No bridge, no moon. Wonderful. | waded+1
+place odo | at=bridge !broken lap>1 | Hello, bridge. Still here? Good bridge.
+place odo | at=village | I smell bread. I smell bread! | |sable:bread
+place odo | at=village coins>1 | We have money and there is a bakery. This is my favourite place.| coins+-2 |mara:spend
+place odo | at=village coins<1 | A bakery, and not one coin. This is what sadness is.
+place pip | at=village | People! Do I have mud on my face? ||sable:mud
+place sable | at=village night | Doors shut, lamps out. They have heard something.
+place mara | at=village health<50 | I need the healer. Do not make a fuss.
+place mara | at=village rain | A roof. An actual roof.
+place sable | at=ruins | Somebody was important here. Once. ||pip:who
+place mara | at=ruins | My grandmother said a king sleeps under these stones. | king+1 |pip:king
+place pip | at=ruins king>0 | Good morning, king! ||mara:hush
+place pip | at=ruins king>0 night | Good night, king. Please stay asleep. | |sable:asleep
+place odo | at=ruins | Eight hundred years old, and the oven is better than mine.
+place sable | at=ruins lap>1 | These stones have moved since last time. | |pip:joking
+place odo | at=marsh | Everything I own is wet, and now my socks know it too.
+place mara | at=marsh | Step where I step.| my_led+1
+place mara | at=marsh my_led>0 | You know how this goes. Where I step.
+place pip | at=marsh | It said "glup"! The ground said "glup"!
+place sable | at=marsh night | Lights over the water. Do not follow them.
+place pip | at=marsh night | Who is carrying those lanterns? ||sable:lanterns
+place odo | at=marsh bones>0 | More bones than frogs. I miss frogs.
+place mara | at=pass | Up. Slow steps, long breaths.
+place pip | at=pass | Snow! I am going to eat it.| snow+1 |odo:snow
+place pip | at=pass snow>0 | I will not eat the snow this time.
+place sable | at=pass | Cold is good. Cold keeps people honest.
+place odo | at=pass wet>0.5 | Wet clothes and snow. I can hear my knees.
+place sable | at=pass wet>0.5 night | Wet, dark and freezing. Whoever planned this route owes me money. ||mara:planned
+place mara | at=pass friend_health<40 | We go down the other side before dark. One of us needs a bed.
+place odo | at=lake | Fish! Quietly now. Fish have ears.| |pip:ears
+place mara | at=lake | We fill the bottles here.
+place pip | at=lake night | The stars fell in the water.
+place sable | at=lake | I used to swim across this. I was younger and stupider.| swam+1 |pip:swim
+place sable | at=lake swam>0 | No, Pip. I will not swim across it again.
+place odo | at=lake food<2 | If I do not catch a fish here, we eat the map.
+
+# ---- answers
+race sable | | No.
+race odo | hunger>0.5 | I only race towards food.
+race mara | friend_health<50 | Not today. Somebody here is limping.
+round sable | | I have seen worse circles.
+round sable | broken | Perhaps they have mended that bridge. Perhaps pigs sing.
+mushrooms sable | | And the other half?
+mushrooms sable | mushrooms>1 | I remember last time. I will eat bread.
+bounce mara | | I saw it bounce. That is why I said one at a time.
+wade odo | | Hold my pans up high!
+wade odo | waded>1 | Again? My pans have not forgiven me yet.
+guilty pip | | I only bounced on it a little.
+careful mara | | Hold the rope. Nobody lets go of the rope.
+bread sable | | You always smell bread.
+bread sable | coins<1 | Smell it well. That is all we can afford.
+spend mara | | Two coins. For bread. We are going to talk about this.
+mud sable | | Only on your face, your hands and your hair.
+mud sable | rain | Nobody can tell. It is raining mud.
+who pip | | How do you know they were important?|| sable:important
+important sable | | Small people do not build doors this big.
+king pip | | A real one? With a crown?
+hush mara | | Hush. Let him sleep.
+asleep sable | | First sensible thing you have said all day.
+joking pip | | You are joking. She is joking. Is she joking?
+lanterns sable | | Nobody. That is the trouble.
+snow odo | | Not the yellow part!
+planned mara | | I planned this route. You voted for it.
+ears pip | | Fish do not have ears! ... Do they?
+swim pip | | All of it? With the monster? ||sable:monster
+monster sable | | The monster was slower than me.
+
+# ---- weather and hours
+rain mara | | Hoods up.
+rain odo | | Cover the flour! Cover the flour!
+rain odo | food<2 | At least we have nothing left to get wet.
+rain pip | | Rain! I can drink without stopping!
+rain pip | at=lake | The lake is getting wet! ||sable:lakewet
+rain sable | at=marsh | Rain on a marsh. It is like a joke with no ending.
+rain mara | at=pass | Rain up here turns to ice. Watch your feet.
+rain sable | night | Of course. Night was not enough.
+rain mara | at=bridge broken | Rain, and the river already up to our belts. Move!
+rain odo | wet>0.4 | I had just got dry. I had JUST got dry.
+lakewet sable | | Think about what you just said.
+dry mara | | It is easing off.
+dry odo | wet>0.6 | Now it stops. Now that my hat is a soup bowl.
+dry pip | !night | Look for the rainbow! ||any:rainbow
+dry sable | night | Quiet again. I heard better in the rain.
+rainbow odo | | There! It ends in that kitchen, I am sure of it.
+rainbow sable | tired>0.7 | I am looking for a chair.
+night mara | | Lanterns.
+night pip | | I am not scared. I am just walking nearer to you.
+night sable | at=forest | Dark, and we are in the woods. Lovely.
+night sable | at=village | We stay where the doors are.
+night odo | hunger>0.6 | Dark already, and nobody has said the word dinner.
+night pip | king>0 at=ruins | Mara, what time do kings get up?
+dawn mara | | Morning. Everybody still here?
+dawn odo | food>3 | Sun is up. Eggs?
+dawn odo | food<2 | Sun is up. Imagine eggs.
+dawn pip | howls>0 | We did it! We beat the wolves! ||sable:beat
+dawn sable | tired>0.6 | If that is the sun, tell it to come back later.
+beat sable | | We walked away from the wolves. It is better than beating them.
+
+# ---- blows
+hurt mara | | It is nothing.
+hurt mara | health<45 | It is... nothing. Give me a moment. ||odo:lean
+hurt odo | | Ow! My good knee! | my_knee=1
+hurt odo | my_knee>0 | Ow! Now I have no good knee! | my_knee+1
+hurt odo | health<40 | Tell my sourdough I loved it. ||mara:nodying
+hurt odo | at=bridge | I am bleeding in the river. The fish are going to talk.
+hurt pip | | Ow! Who put that there?| |sable:rock
+hurt pip | health<45 | I do not feel very brave right now. ||mara:here
+hurt pip | night | Ow! I cannot see my own feet!
+hurt pip | at=marsh | Something bit me! Something with an opinion!
+hurt sable | | Tsk.
+hurt sable | health<50 | ...That one I felt. ||pip:sablehurt
+hurt sable | wolves | Behind us! They are testing us!
+lean odo | | Lean on me. I am very stable. It is the pans.
+nodying mara | | Nobody dies on my road. Up.
+rock sable | | The mountain. About a thousand years ago.
+here mara | | I am here. Look at me. One step, then another.
+sablehurt pip | | Sable said it hurts. Mara! SABLE said it HURTS!
+
+# ---- wolves
+howl mara | | Close up. Backs together.| howls+1
+howl odo | food>3 | They can smell the sausages. I can smell the sausages. | howls+1 |mara:throwit
+howl pip | | That was a dog. A big, sad dog. | howls+1 |sable:dog
+howl sable | night howls>0 | Same pack. They have been counting us. | howls+1
+howl pip | friend_health<45 | They know one of us is hurt, do they not? | howls+1 |mara:notalone
+howl sable | at=forest | Trees on every side and wolves behind them. Draw. | howls+1
+howl odo | at=village | They are coming into the VILLAGE? | howls+1
+howl mara | !night | Wolves in daylight. They must be starving. | howls+1
+throwit mara | | Nobody throws the sausages. Yet.
+dog sable | | A dog. Yes. Several.
+notalone mara | | Then they know there are three more standing next to them.
+wolves_gone mara | | They have gone. Keep walking anyway.
+wolves_gone pip | | Bye, big sad dogs.
+wolves_gone odo | food>3 | And the sausages are safe. We too, I mean. We too.
+wolves_gone sable | friend_health<45 | They gave up. Lucky for us.
+
+# ---- findings
+find odo | item=food | Turnips! Whoever lost these is a poorer man.
+find odo | item=food food<4 | Food! Real food! I am not crying, it is the onions. ||pip:onions
+find pip | item=coins | Shiny! Two of them!
+find sable | item=coins | Coins on a road. Somebody left in a hurry.
+find sable | item=coins bones>0 | First bones, now coins. I see how this story went.
+find mara | item=coins at=village | Somebody here is missing these. We ask first. ||sable:askfirst
+find pip | item=bones | I found a leg! | bones+1 |mara:putdown
+find sable | item=bones | Old bones. Clean cut. | bones+1
+find odo | item=bones | Those are not for soup. I checked. | bones+1 |pip:checked
+find mara | item=bones at=ruins king>0 | Put a stone back on top. That may be him. | bones+1
+find sable | item=bones wolves | Fresh bones and wolves. You do the sum. | bones+1
+onions pip | | We do not have any onions.
+askfirst sable | | You ask. I will hold them.
+putdown mara | | Put the leg down, Pip.
+checked pip | | How did he check?
+
+# ---- needs
+hungry odo | | My stomach just said a word I would not repeat.
+hungry odo | food<1 | Empty bag, empty me. I am a drum.
+hungry odo | at=village | We are in a village. With food. And we are WALKING PAST IT.
+hungry pip | | How long can a person live on snow and jokes?
+hungry pip | food>3 | There is a sausage in that bag with my name on it. ||odo:sausage
+hungry mara | | We eat when we stop.
+hungry sable | | I have been hungrier. I was ruder about it, too.
+sausage odo | | They all have names. None of them is Pip.
+rest mara | | We stop here. Ten minutes.
+rest odo | food>0.9 | Pot on, boots off!
+rest odo | food<1 | I will boil some water and we will all be very polite about it.
+rest pip | | I was not tired. My legs were.
+rest sable | night | I take the first watch.
+rest mara | rain | Under that branch, all of you. It is the least wet place there is.
+rest pip | at=ruins king>0 | Can we sit on the king?
+rest mara | friend_health<50 | Sit. Let me see that wound.
+go_on mara | | Up. The road does not come to us.
+go_on odo | food<1 | That was the last of it. From here on we hunt turnips.
+go_on pip | | Best stew ever!
+go_on sable | night | Moving again in the dark. Why not.
+
+# ---- nobody has said anything for a while
+quiet pip | | Are we nearly there? | asked+1 |mara:nearly
+quiet pip | asked>0 | Are we nearly there NOW? | asked+1 |any:nearly
+quiet pip | asked>2 | I am not going to ask. ... Are we? | asked+1 |sable:nearly
+quiet odo | | My mother put honey in everything. Even arguments.
+quiet odo | rain | I once made soup in the rain. It never ended.
+quiet odo | hunger>0.7 | Think of a pie. No, do not. Stop. Too late.
+quiet sable | | It is too quiet. | hush+1 |pip:tooquiet
+quiet sable | night !wolves | Listen. Nothing. I never trust nothing.
+quiet sable | friend_health<45 | You are slowing down. Give me your pack.
+quiet mara | lap>0 | I walk this road every year. It is never the same road.
+quiet mara | night | Count your steps. It keeps the dark busy.
+quiet mara | at=pass | From up here you can see everywhere we have been tired.
+quiet pip | at=lake !night | I can see my face in it! And Odo's! Odo's is bigger!
+quiet pip | bones>0 | I keep thinking about that leg. ||odo:leg
+quiet odo | king>0 !night | What do you think he ate? The king. ||sable:kingate
+quiet sable | crossed>0 broken | I crossed that bridge for twenty years. I should have said thank you.
+quiet mara | mushrooms>0 at=forest | Odo. Leave the red ones.
+nearly mara | | There is no "there", Pip. There is the road.
+nearly mara | asked>2 | Pip.
+nearly odo | | Nearer than breakfast, further than lunch.
+nearly sable | asked>1 | Ask again and we go round once more.
+tooquiet pip | | I can sing!
+leg odo | | Everybody has two, Pip. One was bound to turn up.
+kingate sable | | Whatever he wanted. That is why he is under a stone.

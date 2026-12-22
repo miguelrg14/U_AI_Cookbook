@@ -83,5 +83,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/24_MultiAgentPathfinding/Scenes/MAPF_Warehouse.unity
     guid: 588da5b27ce293abd51a67cd3b908b15
+  - enabled: 1
+    path: Assets/25_DialogueRules/Scenes/DR_Travellers.unity
+    guid: a0708993b82ae1896ccb3919b6008226
+  - enabled: 1
+    path: Assets/26_AdaptiveOpponent/Scenes/AO_Duel.unity
+    guid: b386e3ca431f671cb83d819480dcd4f5
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

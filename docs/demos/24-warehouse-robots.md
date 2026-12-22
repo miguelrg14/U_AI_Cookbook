@@ -52,4 +52,4 @@ Planning ahead wins while there is room. Beyond that, robots find no free way wi
 
 ---
 
-← [23 · Hex · Monte Carlo Tree Search](23-hex-monte-carlo-tree-search.md) · [All demos](README.md)
+← [23 · Hex · Monte Carlo Tree Search](23-hex-monte-carlo-tree-search.md) · [All demos](README.md) · [25 · Travellers · Rule-Based Dialogue](25-travellers-dialogue-rules.md) →
