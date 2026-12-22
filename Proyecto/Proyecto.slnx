@@ -24,6 +24,7 @@
   <Project Path="AICookbook.UtilityAI.csproj" />
   <Project Path="AICookbook.Squad.Tests.csproj" />
   <Project Path="AICookbook.NeuralNetworks.Tests.csproj" />
+  <Project Path="AICookbook.MonteCarloTreeSearch.csproj" />
   <Project Path="AICookbook.Stealth.Tests.csproj" />
   <Project Path="AICookbook.NavMesh.csproj" />
   <Project Path="AICookbook.FlowFields.csproj" />
@@ -35,11 +36,14 @@
   <Project Path="AICookbook.InfluenceMaps.Tests.csproj" />
   <Project Path="AICookbook.Neuroevolution.Tests.csproj" />
   <Project Path="AICookbook.FlowFields.Tests.csproj" />
+  <Project Path="AICookbook.MonteCarloTreeSearch.Tests.csproj" />
   <Project Path="AICookbook.Goap.Tests.csproj" />
   <Project Path="AICookbook.UtilityAI.Tests.csproj" />
   <Project Path="AICookbook.Shared.Tests.csproj" />
   <Project Path="AICookbook.Htn.Tests.csproj" />
+  <Project Path="AICookbook.MultiAgentPathfinding.csproj" />
   <Project Path="AICookbook.Director.Tests.csproj" />
   <Project Path="AICookbook.GeneticAlgorithms.Tests.csproj" />
+  <Project Path="AICookbook.MultiAgentPathfinding.Tests.csproj" />
   <Project Path="AICookbook.NavMesh.Tests.csproj" />
 </Solution>

@@ -42,4 +42,4 @@ Two small networks (7-24-24, tanh) from demo 21: the actor gives the chances of 
 
 ---
 
-← [21 · Digit Reader · Backpropagation](21-digit-reader-backpropagation.md) · [All demos](README.md)
+← [21 · Digit Reader · Backpropagation](21-digit-reader-backpropagation.md) · [All demos](README.md) · [23 · Hex · Monte Carlo Tree Search](23-hex-monte-carlo-tree-search.md) →

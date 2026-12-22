@@ -1,0 +1,16 @@
+{
+    "name": "AICookbook.MultiAgentPathfinding",
+    "rootNamespace": "AICookbook.MultiAgentPathfinding",
+    "references": [
+        "AICookbook.Shared"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

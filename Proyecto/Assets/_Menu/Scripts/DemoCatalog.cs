@@ -255,6 +255,29 @@ namespace AICookbook.Menu
                 "learned: green where it expects a landing. Then add wind: they don't know about it and miss, until they learn again. " +
                 "Compare PPO with the two simpler algorithms it comes from."),
 
+            new DemoInfo("23", "Hex · Monte Carlo Tree Search", "Game Tree Search",
+                "A player that only knows the rules of Hex finishes the game at random thousands of times and plays what wins most.",
+                "MCTS_Hex",
+                new[] { "Click on a cell: play there, taking over the side to move",
+                        "Right panel: who plays each colour, games per move and size of the board",
+                        "T: where it looks  ·  E: the game it expects  ·  V: who ends up with each cell",
+                        "U: undo  ·  P: pause  ·  R: new game",
+                        "G: AI debug view (games spent on each cell and size of the tree)" },
+                "Red joins left and right, Blue joins top and bottom. The strip below the board is the tree: each block is a move, " +
+                "as wide as the games spent on it, with the replies under it. See how it narrows as the search makes up its mind. " +
+                "Then click on a cell and try to beat it."),
+
+            new DemoInfo("24", "Warehouse Robots", "Multi-Agent Pathfinding",
+                "Up to 220 robots share corridors one robot wide. Compare each one for itself, booked routes and robots that push.",
+                "MAPF_Warehouse",
+                new[] { "1, 2, 3: how the robots agree", "Click on a robot: follow it and see its route",
+                        "Right mouse: turn the view  ·  Wheel: zoom",
+                        "V: where they wait  ·  L: every route  ·  P: pause  ·  R: restart",
+                        "G: AI debug view (what the robot is doing and who pushes whom)" },
+                "Start with each one for itself and see the jams grow until nothing moves. Then change to pushing: the same robots in " +
+                "the same jam get out of it. With 100 robots booking routes delivers most; with 200 there is no room to plan and " +
+                "pushing wins."),
+
             new DemoInfo("07", "Q-Learning & SARSA in a Maze", "Reinforcement Learning",
                 "Q-Learning, SARSA and two variants learn by trial and error which way to go; watch the values spread from the goal.",
                 "RL_GridWorld",

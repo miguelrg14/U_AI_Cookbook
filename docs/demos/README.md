@@ -28,3 +28,5 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 20 | [Squad · Coordinated Tactics](20-squad-coordinated-tactics.md) | Squad Tactics | Four soldiers take a position as one: support pins the defenders down while the flankers go round the sandbags. |
 | 21 | [Digit Reader · Backpropagation](21-digit-reader-backpropagation.md) | Neural Networks | A network written from scratch learns to read digits in front of you by backpropagation. Then draw one yourself. |
 | 22 | [Rocket Landing · PPO](22-rocket-landing-ppo.md) | Deep Reinforcement Learning | Rockets learn to land by trial and error with an actor and a critic, both neural networks written from scratch. |
+| 23 | [Hex · Monte Carlo Tree Search](23-hex-monte-carlo-tree-search.md) | Game Tree Search | A player that only knows the rules of Hex finishes the game at random thousands of times and plays what wins most. |
+| 24 | [Warehouse Robots](24-warehouse-robots.md) | Multi-Agent Pathfinding | Up to 220 robots share corridors one robot wide. Compare each one for itself, booked routes and robots that push. |
