@@ -124,7 +124,7 @@ namespace AICookbook.Menu
             GUILayout.Space(10 * scale);
             GUILayout.Label("CONTROLS", headerStyle);
             foreach (string control in currentDemo.Controls)
-                GUILayout.Label("•  " + control, textStyle);
+                GUILayout.Label("·  " + control, textStyle);
 
             GUILayout.Space(10 * scale);
             GUILayout.Label("WHAT TO WATCH", headerStyle);
