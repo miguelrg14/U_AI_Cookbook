@@ -158,8 +158,8 @@ namespace AICookbook.MultiAgentPathfinding
             zoom = Mathf.Clamp(zoom * (1f - Input.mouseScrollDelta.y * 0.08f), 0.35f, 1.2f);
             if (Input.GetMouseButton(1))
             {
-                yaw += Input.GetAxis("Mouse X") * 3f;
-                pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * 3f, 25f, 89f);
+                yaw += MouseLook.X * 3f;
+                pitch = Mathf.Clamp(pitch - MouseLook.Y * 3f, 25f, 89f);
             }
             if (!Input.GetMouseButtonDown(0)) return;
             Ray ray = cam.ScreenPointToRay(Input.mousePosition);

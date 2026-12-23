@@ -243,6 +243,16 @@ namespace AICookbook.Menu
                         "G: AI debug view (the threat, or what the composer is trying)" },
                 "Ask it to compose and watch the board: most of what it tries is worthless, then a position has a single solution, and from there it only gets better. Then try the obvious move in a problem and see how Black gets out."),
 
+            new DemoInfo("31", "The Bell Warden", "Behaviour Trees",
+                "A duel against a great keeper of bells whose behaviour tree you watch thinking: what it does, what it refused and why, and what it has noticed about you.",
+                "BW_Warden",
+                new[] { "WASD: move  ·  Space: roll  ·  J / left click: light blow  ·  K / right click: heavy",
+                        "L or Shift: block (just in time: parry)  ·  E: drink",
+                        "Tab: who plays (you or a bot)  ·  P: pause  ·  , and . : step  ·  R: again",
+                        "Click a node: force it  ·  Right click: forbid it  ·  Drag the strip: go back",
+                        "T: tree panel  ·  B: lab  ·  G: AI debug view (what the boss sees)" },
+                "The bot plays; watch the lit branch move and the rings of the cooldowns run out. Switch off Wind-ups or Budget and see the fight stop being fair. Press Tab to take the sword, roll always to one side and it starts aiming there. The lab runs thousands of fights and shows what each of these is worth."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",

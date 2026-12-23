@@ -101,5 +101,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/30_ChessProblems/Scenes/CP_Problems.unity
     guid: a9fe58871513865900b6c1d9b7eb80e6
+  - enabled: 1
+    path: Assets/31_BellWarden/Scenes/BW_Warden.unity
+    guid: 820cef62c2b9ba7bcb50420b05d41b20
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

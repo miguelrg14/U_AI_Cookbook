@@ -98,7 +98,7 @@ namespace AICookbook.Shared
             transform.Translate(p);
         }
 
-        Vector3 GetMouseInput() => new Vector3(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+        Vector3 GetMouseInput() => new Vector3(MouseLook.X, MouseLook.Y);
         Vector3 GetKeyboardInput()
         {
             Vector3 p_Velocity = new Vector3();

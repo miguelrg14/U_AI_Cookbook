@@ -7,6 +7,7 @@
   <Project Path="AICookbook.FiniteStateMachines.csproj" />
   <Project Path="AICookbook.Pathfinding.Tests.csproj" />
   <Project Path="AICookbook.Minimax.Tests.csproj" />
+  <Project Path="AICookbook.BellWarden.csproj" />
   <Project Path="AICookbook.Director.csproj" />
   <Project Path="AICookbook.Chess.Tests.csproj" />
   <Project Path="AICookbook.Pathfinding.csproj" />
@@ -26,6 +27,7 @@
   <Project Path="AICookbook.Htn.csproj" />
   <Project Path="AICookbook.UtilityAI.csproj" />
   <Project Path="AICookbook.Squad.Tests.csproj" />
+  <Project Path="AICookbook.BellWarden.Tests.csproj" />
   <Project Path="AICookbook.NeuralNetworks.Tests.csproj" />
   <Project Path="AICookbook.AdaptiveOpponent.csproj" />
   <Project Path="AICookbook.ChessProblems.csproj" />
@@ -46,10 +48,10 @@
   <Project Path="AICookbook.Neuroevolution.Tests.csproj" />
   <Project Path="AICookbook.AdaptiveOpponent.Tests.csproj" />
   <Project Path="AICookbook.FlowFields.Tests.csproj" />
+  <Project Path="AICookbook.Shared.Tests.csproj" />
   <Project Path="AICookbook.MonteCarloTreeSearch.Tests.csproj" />
   <Project Path="AICookbook.Goap.Tests.csproj" />
   <Project Path="AICookbook.UtilityAI.Tests.csproj" />
-  <Project Path="AICookbook.Shared.Tests.csproj" />
   <Project Path="AICookbook.Htn.Tests.csproj" />
   <Project Path="AICookbook.MultiAgentPathfinding.csproj" />
   <Project Path="AICookbook.SmartObjects.Tests.csproj" />
