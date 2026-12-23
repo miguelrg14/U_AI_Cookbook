@@ -54,4 +54,4 @@ Nobody has a timetable, but the bed gives far more in the dark: they sleep 9 hou
 
 ---
 
-← [26 · Duel · Adaptive Opponent](26-duel-adaptive-opponent.md) · [All demos](README.md)
+← [26 · Duel · Adaptive Opponent](26-duel-adaptive-opponent.md) · [All demos](README.md) · [28 · Ant Colony · Stigmergy](28-ant-colony.md) →

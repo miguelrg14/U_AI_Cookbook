@@ -213,6 +213,16 @@ namespace AICookbook.Menu
                 "Take the well away and see who suffers. Then make them forget the clock when they choose and watch how well they are " +
                 "go down: a good thing far away is not such a good thing."),
 
+            new DemoInfo("28", "Ant Colony · Stigmergy", "Swarm Intelligence",
+                "Hundreds of ants find food and agree on the shortest way with nothing but the scent they leave on the floor.",
+                "ACO_Ants",
+                new[] { "1 to 4 and left drag: food, wall, dig, wipe  ·  Wheel: size",
+                        "Right drag: wipe the scent  ·  Tab: what one ant smells",
+                        "T: ants that cannot smell  ·  V: hide the scents",
+                        "P: pause  ·  R: start again",
+                        "G: AI debug view (what the chosen ant is doing)" },
+                "Each ant smells three spots ahead and turns to the strongest. In Two bridges they start on both and in half a minute they are all on the short one. Build a wall across it: the road fades, and another one grows on the long bridge. Then make them unable to smell and see how little comes home."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -359,7 +369,7 @@ namespace AICookbook.Menu
 
         public static string CategoryOf(DemoInfo demo) => demo.Technique switch
         {
-            "Pathfinding" or "Multi-Agent Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" => "Moving",
+            "Pathfinding" or "Multi-Agent Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" or "Swarm Intelligence" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" or "Dialogue Rules" or "Player Modelling" or "Smart Objects" => "Deciding",
             "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" => "Searching & learning",
             _ => "Generating",

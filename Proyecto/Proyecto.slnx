@@ -35,6 +35,7 @@
   <Project Path="AICookbook.ReinforcementLearning.csproj" />
   <Project Path="AICookbook.BehaviourTrees.Tests.csproj" />
   <Project Path="AICookbook.Menu.Tests.csproj" />
+  <Project Path="AICookbook.AntColony.Tests.csproj" />
   <Project Path="AICookbook.InfluenceMaps.csproj" />
   <Project Path="AICookbook.Goap.csproj" />
   <Project Path="AICookbook.InfluenceMaps.Tests.csproj" />
@@ -51,6 +52,7 @@
   <Project Path="AICookbook.Director.Tests.csproj" />
   <Project Path="AICookbook.GeneticAlgorithms.Tests.csproj" />
   <Project Path="AICookbook.MultiAgentPathfinding.Tests.csproj" />
+  <Project Path="AICookbook.AntColony.csproj" />
   <Project Path="AICookbook.NavMesh.Tests.csproj" />
   <Project Path="AICookbook.DialogueRules.Tests.csproj" />
 </Solution>
