@@ -36,12 +36,16 @@
   <Project Path="AICookbook.BehaviourTrees.Tests.csproj" />
   <Project Path="AICookbook.Menu.Tests.csproj" />
   <Project Path="AICookbook.AntColony.Tests.csproj" />
+  <Project Path="AICookbook.PlanetRoutes.csproj" />
   <Project Path="AICookbook.InfluenceMaps.csproj" />
+  <Project Path="AICookbook.PlanetRoutes.Tests.csproj" />
   <Project Path="AICookbook.Goap.csproj" />
   <Project Path="AICookbook.InfluenceMaps.Tests.csproj" />
   <Project Path="AICookbook.Neuroevolution.Tests.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="AICookbook.AdaptiveOpponent.Tests.csproj" />
   <Project Path="AICookbook.FlowFields.Tests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="AICookbook.MonteCarloTreeSearch.Tests.csproj" />
   <Project Path="AICookbook.Goap.Tests.csproj" />
   <Project Path="AICookbook.UtilityAI.Tests.csproj" />

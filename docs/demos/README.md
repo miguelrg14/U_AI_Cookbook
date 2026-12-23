@@ -34,3 +34,4 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 26 | [Duel · Adaptive Opponent](26-duel-adaptive-opponent.md) | Player Modelling | A fencer that learns your habits as you fight, plays against them, and can hold back to keep the fight even. |
 | 27 | [Village · Smart Objects](27-village-smart-objects.md) | Smart Objects | Twelve people with needs in a village where each object says what it gives. Put a new one and they use it: nobody has to be told. |
 | 28 | [Ant Colony · Stigmergy](28-ant-colony.md) | Swarm Intelligence | Hundreds of ants find food and agree on the shortest way with nothing but the scent they leave on the floor. |
+| 29 | [Round the World · Routes on a Planet](29-planet-routes.md) | Pathfinding on a Sphere | Shortest ways on a round world: from hexagon to hexagon, and then a string pulled tight. |

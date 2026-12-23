@@ -95,5 +95,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/28_AntColony/Scenes/ACO_Ants.unity
     guid: 014d92199db49e00329b34304c9e20b9
+  - enabled: 1
+    path: Assets/29_PlanetRoutes/Scenes/PR_Planet.unity
+    guid: e196eb17d8b2014ece79e8af0d5cc946
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

@@ -55,4 +55,4 @@ With the short bridge cut, the colony goes back to between 335 and 380 pieces a 
 
 ---
 
-← [27 · Village · Smart Objects](27-village-smart-objects.md) · [All demos](README.md)
+← [27 · Village · Smart Objects](27-village-smart-objects.md) · [All demos](README.md) · [29 · Round the World · Routes on a Planet](29-planet-routes.md) →
