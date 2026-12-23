@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-More than twenty game AI demos implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, a chess engine, genetic algorithms and evolutionary optimization, reinforcement learning, steering behaviours, pathfinding, utility AI, neuroevolution, goal-oriented action planning, flow fields and crowds, perception and stealth, influence maps, hierarchical task networks, an AI director, a navigation mesh, squad tactics, neural networks, deep reinforcement learning, Monte Carlo tree search, multi-agent pathfinding, rule-based dialogue, an opponent that learns your habits, objects that advertise what they give, ants that agree on the shortest way and ships that sail around a planet. Each technique is written from scratch, measured and covered by tests.
+More than twenty game AI demos implemented in Unity (C#), all in one project and all launched from one menu: behaviour trees, decision trees, state machines, procedural generation, adversarial search, a chess engine, genetic algorithms and evolutionary optimization, reinforcement learning, steering behaviours, pathfinding, utility AI, neuroevolution, goal-oriented action planning, flow fields and crowds, perception and stealth, influence maps, hierarchical task networks, an AI director, a navigation mesh, squad tactics, neural networks, deep reinforcement learning, Monte Carlo tree search, multi-agent pathfinding, rule-based dialogue, an opponent that learns your habits, objects that advertise what they give, ants that agree on the shortest way, ships that sail around a planet and a composer that invents chess problems. Each technique is written from scratch, measured and covered by tests.
 
 ### ▶ [Play it in the browser](https://miguelrg14.github.io/U_AI_Cookbook/)
 
@@ -44,6 +44,7 @@ More than twenty game AI demos implemented in Unity (C#), all in one project and
 | [27](docs/demos/27-village-smart-objects.md) | Smart objects · Needs | Village | Put a pond or a tavern and people use it though nobody told them; click on somebody to see what they were offered and what it was worth |
 | [28](docs/demos/28-ant-colony.md) | Swarm intelligence · Stigmergy | Ants | Build a wall across the road of the ants and watch another one grow; take away their sense of smell and see how little comes home |
 | [29](docs/demos/29-planet-routes.md) | Pathfinding on a sphere · A* with landmarks | Planet | Ask where a canal would save the most sailing, dig it and watch forty ships change their course |
+| [30](docs/demos/30-chess-problems.md) | Problem composition · exact mate solver | Problems | Ask for a new mate in one, two or three, watch it being composed and try to solve it |
 
 Every demo has a help panel (**H**) explaining what is happening and its controls, an AI debug view (**G**) showing each agent's current decision, detection ranges and target, and **Esc** to return to the menu.
 
@@ -76,8 +77,8 @@ Every demo has a help panel (**H**) explaining what is happening and its control
 | ![Four travellers on a road, one of them speaking, and the lines that lost with the conditions they missed](docs/media/25_dialogue_rules.png) | ![Two fencers on a bridge at sunset, with what each one did and how much it was expected](docs/media/26_adaptive_opponent.png) |
 | **27 · Smart objects** | **28 · Ant colony** |
 | ![A village seen from above with people at a bench, a pond and a forge, and lines from one of them to what she was offered](docs/media/27_smart_objects.png) | ![Ants from above on sand, carrying green crumbs along orange trails between five piles of food and the nest](docs/media/28_ant_colony.png) |
-| **29 · Planet routes** | |
-| ![A planet of hexagons with green and snowy land, an orange route between two ports, and three pink dots where a canal would help the most](docs/media/29_planet_routes.png) | |
+| **29 · Planet routes** | **30 · Chess problems** |
+| ![A planet of hexagons with green and snowy land, an orange route between two ports, and three pink dots where a canal would help the most](docs/media/29_planet_routes.png) | ![A chess problem with six men, White mates in three; the panel says why it is a good one and lists the answer to each defence](docs/media/30_chess_problems.png) |
 
 The reinforcement learning clip is sped up ×5.
 
@@ -112,8 +113,9 @@ The reinforcement learning clip is sped up ×5.
 - **Smart objects (27).** Each object carries adverts: what it gives in an hour for each need, for how long, what it costs and when it is open. A villager only ever sees that list. For each offer it works out how much better it would be afterwards, with a curve where the first bite matters more than the last, and divides by the hours it takes to walk there and to do it. The best one wins, or one nearly as good, so that not all go to the same place at once. Things with somebody already there give more company, so people gather by themselves. An advert for something nobody has seen before works the first day, without touching the villagers. Over ten days they are well 88% of the time choosing the best per hour, 83% if they forget how long things take, 74% if they always see to the worst need and 48% by lot.
 - **Ant colony (28).** Each ant smells three spots ahead and turns to the strongest: that is all it knows. Those who search leave a scent of home and those who carry leave one of food, weaker the longer they have been walking, and each spot keeps only the strongest. So the scent says how far it is by the best way anybody has walked, and it goes on improving. With two bridges to the same food, in a minute more than 95% are on the short one. In open ground they bring 16 times more than ants that cannot smell, and in a maze 73 times.
 - **Planet routes (29).** The planet has 16,002 cells, hexagons and the twelve pentagons a ball cannot do without. A* goes from cell to cell and a string pulled over what it finds leaves arcs of great circles: on open sea exactly the straight line, where the cells alone give 6.6% more. With the distances from fourteen ports known beforehand, a search between two of them looks at about 80 cells instead of 1,400, or 5,600 without any guess, and the way is the same. Those same distances say at once what every possible canal would save.
+- **Chess problems (30).** It does not take problems from a book. It moves, adds and removes men at random and keeps what brings it closer to a position with a single solution; about one candidate in four gets there. From then on it looks for beauty: a quiet first move, a sacrifice, many different mates. A solver that looks at every defence proves each one, so there are no opinions about whether it is right. A mate in two takes about 3,400 moves to prove and a mate in three about 91,000.
 - **Shared agent architecture (01–03).** The three agent demos are built from the same pieces: stats, a two-range target detector with hysteresis so agents don't flicker between behaviours, a motor and a wander routine. Only the decision layer changes between them (behaviour tree, decision tree or state machine), and each one draws its decision live in the panel: the result of every behaviour tree node, the path through the decision tree, the state diagram with the conditions of each transition.
-- **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace. Demos only depend on `AICookbook.Shared`, never on each other.
+- **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace. Demos only depend on `AICookbook.Shared`, except two that build on another one: 22 on the networks of 21 and 30 on the chess rules of 12.
 - **Tested and built automatically.** EditMode tests run on every push with GitHub Actions ([GameCI](https://game.ci)), and pushes to `main` build the WebGL player and publish it to GitHub Pages.
 
 ## How to run
@@ -156,6 +158,7 @@ Window → General → Test Runner → EditMode → Run All.
 | `AICookbook.SmartObjects.Tests` | Counting the time it takes is the best of the four ways, with at most 70% of the time in need of any other; an object of a kind nobody has seen is used the same day, and left when it goes; nobody shares a spot, spends what they do not have or stays behind a closed door, in four days of the four ways; they sleep at night though nobody tells them; the same offer is worth less further away and more the more it is needed; company calls for company; without the well, washing is what goes wrong; the same seed lives the same life |
 | `AICookbook.AntColony.Tests` | With scents they bring over five times more food than without, in open ground and in a maze; at least 95% agree on the short bridge with five seeds; when it is cut they find the long one and go back to over 100 pieces a minute; no piece of food is lost or made up; nobody is ever inside a wall, even when walls are built on top of them; scents fade by half in the time said; the colony grows with what it eats; the same seed is the same colony |
 | `AICookbook.PlanetRoutes.Tests` | The ball is hexagons and twelve pentagons, with the neighbours in order; every point is in its nearest cell; with nothing in the way the route is a great circle with no corners; the three guesses find ways of the same length and each looks at less than the one before; the pulled string is shorter and touches land at most at the very edge of a cell; those on foot go around a mountain; a canal saves what it promises; ships arrive, stay on the water and find a new way when the ground changes |
+| `AICookbook.ChessProblems.Tests` | On 300 random positions the solver finds the same solutions as a plain search without shortcuts; stalemate is not mate; every wrong try has an answer that saves Black; the longest defence lasts exactly the moves promised; every stored problem has one solution and no shorter mate; in a newly composed one no man can be taken away; the same seed composes the same problem; the knight reaches 1, 2, 9, 20, 21, 10 and 1 squares in 0 to 6 jumps from a corner; there is a tour from every square |
 | `AICookbook.SteeringBehaviours.Tests` | Each steering behaviour and flocking rule, force and speed limits, forces added by priority, boids never entering an obstacle in any mode (even pulled straight at one by the mouse), the spatial grid against brute force, and whole-flock runs (stays in its area, aligns, the predator catches boids, same seed gives the same result) |
 
 ## Project structure
@@ -205,6 +208,7 @@ AICookbook.AdaptiveOpponent       ─┤
 AICookbook.SmartObjects           ─┤
 AICookbook.AntColony              ─┤
 AICookbook.PlanetRoutes           ─┤
+AICookbook.ChessProblems          ─┤ (uses the rules of demo 12)
 AICookbook.NeuralNetworks         ─┤◄─┐
 AICookbook.DeepReinforcementLearning ─┴──┘ (uses the networks of demo 21)
 ```
@@ -253,6 +257,8 @@ These demos started as assignments for the game AI course of my degree in game d
 - Kenneth Forbus and Will Wright, "Some notes on programming objects in The Sims" (2001): objects that carry what can be done with them and advertise it.
 - Dave Mark, "Behavioral Mathematics for Game AI" (2009): the curves that turn a need into a worth.
 - Andrew Goldberg and Chris Harrelson, "Computing the Shortest Path: A* Search Meets Graph Theory" (2005): the landmarks of demo 29.
+- H. C. von Warnsdorff, "Des Rösselsprungs einfachste und allgemeinste Lösung" (1823): the rule for the tour of demo 30.
+- Sebastian Lague, "Knight Jump Visualization" and "Mate in one Generator": the ideas behind demo 30. The code is our own.
 - Sebastian Lague, "Sphere Pathfinding" (2019): the idea of finding ways on a planet. The code is our own.
 - Simon Goss, Serge Aron, Jean-Louis Deneubourg and Jacques Pasteels, "Self-organized shortcuts in the Argentine ant" (1989): the experiment of the two bridges.
 - Marco Dorigo, Vittorio Maniezzo and Alberto Colorni, "Ant System: optimization by a colony of cooperating agents" (1996): the same idea used to solve problems.

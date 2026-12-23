@@ -233,6 +233,16 @@ namespace AICookbook.Menu
                         "R: another world  ·  G: AI debug view (where the chosen ship goes)" },
                 "The white line goes from cell to cell and the orange one is the same way pulled tight: it touches the coast only at its corners. Change what the search goes by and see how little of the world it needs to look at. Then ask for a canal and watch the ships find out."),
 
+            new DemoInfo("30", "Chess Problems · A Composer of Mates", "Problem Composition",
+                "A program that invents chess problems. It moves men about until White has one way, and only one, to force mate, and then keeps looking for something more beautiful. Solve what it finds, or see how far a knight can go.",
+                "CP_Problems",
+                new[] { "Drag a man, or click it and click where it goes",
+                        "1, 2, 3: mate in one, two or three  ·  N: next  ·  C: compose a new one",
+                        "I: hint  ·  Z: take back  ·  S: solution",
+                        "Tab: the knight page  ·  Click a square: block it or put a guard  ·  T: knight's tour",
+                        "G: AI debug view (the threat, or what the composer is trying)" },
+                "Ask it to compose and watch the board: most of what it tries is worthless, then a position has a single solution, and from there it only gets better. Then try the obvious move in a problem and see how Black gets out."),
+
             new DemoInfo("08", "Flocking Boids", "Steering Behaviours",
                 "Boids that only see their neighbours form a flock. Tune each rule live, unleash a predator or lead them with the mouse.",
                 "SB_Flocking",
@@ -381,7 +391,7 @@ namespace AICookbook.Menu
         {
             "Pathfinding" or "Multi-Agent Pathfinding" or "Steering Behaviours" or "Flow Fields" or "Navigation Mesh" or "Swarm Intelligence" or "Pathfinding on a Sphere" => "Moving",
             "Behaviour Trees" or "Finite State Machines" or "Utility AI" or "Decision Trees" or "GOAP" or "Perception" or "Influence Maps" or "HTN" or "AI Director" or "Squad Tactics" or "Dialogue Rules" or "Player Modelling" or "Smart Objects" => "Deciding",
-            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" => "Searching & learning",
+            "Adversarial Search" or "Game Tree Search" or "Reinforcement Learning" or "Genetic Algorithms" or "Evolutionary Optimization" or "Neuroevolution" or "Neural Networks" or "Deep Reinforcement Learning" or "Problem Composition" => "Searching & learning",
             _ => "Generating",
         };
 

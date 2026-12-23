@@ -60,6 +60,23 @@ namespace AICookbook.Chess
             return copy;
         }
 
+        /// <summary> Puts these pieces on the board without going through FEN (for composing problems): no castling, no en passant </summary>
+        public void Set(int[] board, int sideToMove)
+        {
+            Array.Copy(board, Board, 64);
+            for (int i = 0; i < 64; i++)
+                if (Piece.Type(Board[i]) == Piece.King) kingSquare[Board[i] > 0 ? 0 : 1] = i;
+            SideToMove = sideToMove;
+            CastlingRights = 0;
+            EnPassantSquare = -1;
+            HalfmoveClock = 0;
+            FullmoveNumber = 1;
+            Hash = ComputeHash();
+            undos.Clear();
+            hashes.Clear();
+            hashes.Add(Hash);
+        }
+
         // ---------------------------------------------------------------- making moves
 
         public void MakeMove(Move move)
@@ -551,7 +568,7 @@ namespace AICookbook.Chess
     }
 
     /// <summary> Squares each piece reaches from every square, computed once </summary>
-    static class Attacks
+    public static class Attacks
     {
         // declared first: static fields are initialised in order and BuildRays needs it
         static readonly (int file, int rank)[] Directions = { (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1) };

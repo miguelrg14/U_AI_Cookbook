@@ -35,3 +35,4 @@ One page per demo: what it shows, how it works, what was measured, its tests and
 | 27 | [Village · Smart Objects](27-village-smart-objects.md) | Smart Objects | Twelve people with needs in a village where each object says what it gives. Put a new one and they use it: nobody has to be told. |
 | 28 | [Ant Colony · Stigmergy](28-ant-colony.md) | Swarm Intelligence | Hundreds of ants find food and agree on the shortest way with nothing but the scent they leave on the floor. |
 | 29 | [Round the World · Routes on a Planet](29-planet-routes.md) | Pathfinding on a Sphere | Shortest ways on a round world: from hexagon to hexagon, and then a string pulled tight. |
+| 30 | [Chess Problems · A Composer of Mates](30-chess-problems.md) | Problem Composition | A program that invents chess problems: White has one way to force mate, and only one. |

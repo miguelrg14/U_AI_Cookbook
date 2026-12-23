@@ -56,4 +56,4 @@ The last one is called *landmarks*. If a port is 5 from here and 9 from there, t
 
 ---
 
-← [28 · Ant Colony · Stigmergy](28-ant-colony.md) · [All demos](README.md)
+← [28 · Ant Colony · Stigmergy](28-ant-colony.md) · [All demos](README.md) · [30 · Chess Problems · A Composer of Mates](30-chess-problems.md) →
